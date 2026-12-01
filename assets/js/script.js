@@ -213,26 +213,217 @@ $(document).ready(function () {
       priceLH: "fa-arrow-up-wide-short",
     };
 
-    // Remove previous icon classes
     sortIcon.removeClass(
       "fa-arrow-down-short-wide fa-arrow-down-a-z fa-arrow-down-z-a fa-arrow-down-wide-short fa-arrow-up-wide-short",
     );
 
-    // Add selected icon
     sortIcon.addClass(icons[selectedValue] || "fa-arrow-down-short-wide");
   });
 });
 
 // product area
+// $(function () {
+//   const $gallery = $(".product-gallery");
+//   if (!$gallery.length) return;
 
+//   const $track = $gallery.find(".thumbnail-track");
+//   const $viewport = $gallery.find(".product-thumbnails");
+//   const $mainImage = $gallery.find("#productMainImage");
+//   const $prev = $gallery.find(".gallery-prev");
+//   const $next = $gallery.find(".gallery-next");
+
+//   const $originalThumbs = $track.children(".product-thumb");
+
+//   if (
+//     !$track.length ||
+//     !$viewport.length ||
+//     !$mainImage.length ||
+//     !$originalThumbs.length
+//   ) {
+//     return;
+//   }
+
+//   const totalItems = $originalThumbs.length;
+//   const desktopVisibleItems = 5;
+//   const mobileVisibleItems = 3;
+
+//   let visibleItems = desktopVisibleItems;
+//   const animationSpeed = 350;
+
+//   let currentIndex = totalItems;
+//   let itemSize = 0;
+//   let gap = 10;
+//   let isMobile = false;
+//   let isAnimating = false;
+//   let resizeTimer;
+
+//   function updateMainImage($thumb) {
+//     const imageSrc = $thumb.data("image");
+//     const imageAlt = $thumb.find("img").attr("alt") || "Product image";
+
+//     if (!imageSrc) return;
+
+//     $mainImage.attr({
+//       src: imageSrc,
+//       alt: imageAlt,
+//     });
+
+//     $originalThumbs.removeClass("active").attr("aria-pressed", "false");
+
+//     $thumb.addClass("active").attr("aria-pressed", "true");
+//   }
+
+//   function setTrackPosition(animate = false) {
+//     const offset = currentIndex * (itemSize + gap);
+//     const direction = isMobile ? "X" : "Y";
+
+//     $track.css({
+//       transition: animate ? `transform ${animationSpeed}ms ease` : "none",
+//       transform: `translate${direction}(-${offset}px)`,
+//     });
+//   }
+
+//   function initializeGallery() {
+//     isMobile = window.innerWidth <= 991;
+//     visibleItems = isMobile ? mobileVisibleItems : desktopVisibleItems;
+
+//     isAnimating = false;
+
+//     $track.children(".clone").remove();
+
+//     $originalThumbs.css({
+//       width: "",
+//       height: "",
+//     });
+
+//     if (totalItems > visibleItems) {
+//       const $leadingClones = $originalThumbs.clone().addClass("clone").attr({
+//         "aria-hidden": "true",
+//         tabindex: "-1",
+//       });
+
+//       const $trailingClones = $originalThumbs.clone().addClass("clone").attr({
+//         "aria-hidden": "true",
+//         tabindex: "-1",
+//       });
+
+//       $track.prepend($leadingClones);
+//       $track.append($trailingClones);
+//     }
+
+//     gap =
+//       parseFloat(isMobile ? $track.css("column-gap") : $track.css("row-gap")) ||
+//       10;
+
+//     if (isMobile) {
+//       const viewportWidth = $viewport.width();
+
+//       itemSize = (viewportWidth - gap * (visibleItems - 1)) / visibleItems;
+
+//       $track.children(".product-thumb").css({
+//         width: itemSize + "px",
+//         height: itemSize + "px",
+//       });
+
+//       $viewport.css({
+//         height: itemSize + "px",
+//       });
+
+//       $prev.attr("aria-label", "Previous product images");
+//       $next.attr("aria-label", "Next product images");
+
+//       $prev.find("i").removeClass("fa-chevron-up").addClass("fa-chevron-left");
+
+//       $next
+//         .find("i")
+//         .removeClass("fa-chevron-down")
+//         .addClass("fa-chevron-right");
+//     } else {
+//       itemSize = 73;
+
+//       $track.children(".product-thumb").css({
+//         width: "76px",
+//         height: itemSize + "px",
+//       });
+
+//       $viewport.css({
+//         width: "76px",
+//         height: `${itemSize * visibleItems + gap * (visibleItems - 1)}px`,
+//       });
+
+//       $prev.attr("aria-label", "Previous product images");
+//       $next.attr("aria-label", "Next product images");
+
+//       $prev.find("i").removeClass("fa-chevron-left").addClass("fa-chevron-up");
+
+//       $next
+//         .find("i")
+//         .removeClass("fa-chevron-right")
+//         .addClass("fa-chevron-down");
+//     }
+
+//     const hasNavigation = totalItems > visibleItems;
+
+//     $prev.toggle(hasNavigation);
+//     $next.toggle(hasNavigation);
+
+//     currentIndex = totalItems;
+
+//     setTrackPosition(false);
+//   }
+
+//   function moveGallery(direction) {
+//     if (isAnimating || totalItems <= visibleItems || !itemSize) {
+//       return;
+//     }
+
+//     isAnimating = true;
+
+//     currentIndex += direction;
+
+//     setTrackPosition(true);
+//   }
+
+//   $track.on("transitionend", function (event) {
+//     if (event.target !== $track[0]) return;
+
+//     if (currentIndex >= totalItems * 2) {
+//       currentIndex = totalItems;
+//       setTrackPosition(false);
+//     } else if (currentIndex < totalItems) {
+//       currentIndex = totalItems * 2 - 1;
+//       setTrackPosition(false);
+//     }
+
+//     isAnimating = false;
+//   });
+
+//   $gallery.on("click", ".product-thumb:not(.clone)", function () {
+//     updateMainImage($(this));
+//   });
+
+//   $prev.on("click", function () {
+//     moveGallery(-1);
+//   });
+
+//   $next.on("click", function () {
+//     moveGallery(1);
+//   });
+
+//   initializeGallery();
+
+//   $(window).on("resize", function () {
+//     clearTimeout(resizeTimer);
+
+//     resizeTimer = setTimeout(function () {
+//       initializeGallery();
+//     }, 150);
+//   });
+// });
+
+// Product Gallery
 $(function () {
-  // ==========================================
-  // PRODUCT IMAGE GALLERY
-  // ==========================================
-
   const $gallery = $(".product-gallery");
-
-  // Prevent errors on pages without a product gallery
   if (!$gallery.length) return;
 
   const $track = $gallery.find(".thumbnail-track");
@@ -256,19 +447,16 @@ $(function () {
   const desktopVisibleItems = 5;
   const mobileVisibleItems = 3;
 
-  let visibleItems = desktopVisibleItems;
   const animationSpeed = 350;
 
-  let currentIndex = totalItems;
+  let visibleItems = desktopVisibleItems;
+  let currentIndex = 0;
   let itemSize = 0;
   let gap = 10;
   let isMobile = false;
   let isAnimating = false;
+  let maxIndex = 0;
   let resizeTimer;
-
-  // ==========================================
-  // UPDATE MAIN PRODUCT IMAGE
-  // ==========================================
 
   function updateMainImage($thumb) {
     const imageSrc = $thumb.data("image");
@@ -286,10 +474,6 @@ $(function () {
     $thumb.addClass("active").attr("aria-pressed", "true");
   }
 
-  // ==========================================
-  // RESET THUMBNAIL POSITION
-  // ==========================================
-
   function setTrackPosition(animate = false) {
     const offset = currentIndex * (itemSize + gap);
     const direction = isMobile ? "X" : "Y";
@@ -300,9 +484,10 @@ $(function () {
     });
   }
 
-  // ==========================================
-  // INITIALIZE GALLERY
-  // ==========================================
+  function updateNavigation() {
+    $prev.prop("disabled", currentIndex === 0);
+    $next.prop("disabled", currentIndex >= maxIndex);
+  }
 
   function initializeGallery() {
     isMobile = window.innerWidth <= 991;
@@ -310,46 +495,26 @@ $(function () {
 
     isAnimating = false;
 
-    // Remove previously created clones
-    $track.children(".clone").remove();
+    $track.css({
+      transition: "none",
+      transform: "none",
+    });
 
-    // Reset original thumbnail styles
     $originalThumbs.css({
       width: "",
       height: "",
     });
 
-    // Create clones for infinite scrolling
-    if (totalItems > visibleItems) {
-      const $leadingClones = $originalThumbs.clone().addClass("clone").attr({
-        "aria-hidden": "true",
-        tabindex: "-1",
-      });
-
-      const $trailingClones = $originalThumbs.clone().addClass("clone").attr({
-        "aria-hidden": "true",
-        tabindex: "-1",
-      });
-
-      $track.prepend($leadingClones);
-      $track.append($trailingClones);
-    }
-
-    // Get thumbnail spacing
     gap =
       parseFloat(isMobile ? $track.css("column-gap") : $track.css("row-gap")) ||
       10;
-
-    // ======================================
-    // MOBILE / TABLET
-    // ======================================
 
     if (isMobile) {
       const viewportWidth = $viewport.width();
 
       itemSize = (viewportWidth - gap * (visibleItems - 1)) / visibleItems;
 
-      $track.children(".product-thumb").css({
+      $originalThumbs.css({
         width: itemSize + "px",
         height: itemSize + "px",
       });
@@ -358,7 +523,6 @@ $(function () {
         height: itemSize + "px",
       });
 
-      // Change arrows to horizontal
       $prev.attr("aria-label", "Previous product images");
       $next.attr("aria-label", "Next product images");
 
@@ -368,15 +532,10 @@ $(function () {
         .find("i")
         .removeClass("fa-chevron-down")
         .addClass("fa-chevron-right");
-    }
-
-    // ======================================
-    // DESKTOP
-    // ======================================
-    else {
+    } else {
       itemSize = 73;
 
-      $track.children(".product-thumb").css({
+      $originalThumbs.css({
         width: "76px",
         height: itemSize + "px",
       });
@@ -385,7 +544,7 @@ $(function () {
         width: "76px",
         height: `${itemSize * visibleItems + gap * (visibleItems - 1)}px`,
       });
-      // Change arrows to vertical
+
       $prev.attr("aria-label", "Previous product images");
       $next.attr("aria-label", "Next product images");
 
@@ -397,63 +556,44 @@ $(function () {
         .addClass("fa-chevron-down");
     }
 
-    // Show arrows only when needed
+    maxIndex = Math.max(0, totalItems - visibleItems);
+
+    currentIndex = 0;
+
     const hasNavigation = totalItems > visibleItems;
 
     $prev.toggle(hasNavigation);
     $next.toggle(hasNavigation);
 
-    // Start at the original first thumbnail
-    currentIndex = totalItems;
-
     setTrackPosition(false);
+    updateNavigation();
   }
-
-  // ==========================================
-  // INFINITE THUMBNAIL NAVIGATION
-  // ==========================================
 
   function moveGallery(direction) {
-    if (isAnimating || totalItems <= visibleItems || !itemSize) {
-      return;
-    }
+    if (isAnimating || !itemSize) return;
 
+    const nextIndex = currentIndex + direction;
+
+    // Stop at the first and last available positions.
+    if (nextIndex < 0 || nextIndex > maxIndex) return;
+
+    currentIndex = nextIndex;
     isAnimating = true;
 
-    currentIndex += direction;
-
     setTrackPosition(true);
+    updateNavigation();
   }
-
-  // ==========================================
-  // HANDLE INFINITE LOOP
-  // ==========================================
 
   $track.on("transitionend", function (event) {
     if (event.target !== $track[0]) return;
 
-    if (currentIndex >= totalItems * 2) {
-      currentIndex = totalItems;
-      setTrackPosition(false);
-    } else if (currentIndex < totalItems) {
-      currentIndex = totalItems * 2 - 1;
-      setTrackPosition(false);
-    }
-
     isAnimating = false;
+    updateNavigation();
   });
 
-  // ==========================================
-  // THUMBNAIL CLICK
-  // ==========================================
-
-  $gallery.on("click", ".product-thumb:not(.clone)", function () {
+  $gallery.on("click", ".product-thumb", function () {
     updateMainImage($(this));
   });
-
-  // ==========================================
-  // PREVIOUS / NEXT BUTTONS
-  // ==========================================
 
   $prev.on("click", function () {
     moveGallery(-1);
@@ -463,15 +603,7 @@ $(function () {
     moveGallery(1);
   });
 
-  // ==========================================
-  // INITIALIZE
-  // ==========================================
-
   initializeGallery();
-
-  // ==========================================
-  // RESPONSIVE RESIZE
-  // ==========================================
 
   $(window).on("resize", function () {
     clearTimeout(resizeTimer);
@@ -481,6 +613,99 @@ $(function () {
     }, 150);
   });
 });
+
+// Product information tabs / mobile accordion
+(function () {
+  var tabBox = document.getElementById("product-info-tabs");
+  if (!tabBox) return;
+
+  var tabList = tabBox.querySelector(".tab-list");
+  var tabPanelsContainer = tabBox.querySelector(".tab-panels");
+  var buttons = Array.from(tabBox.querySelectorAll(".tab-button"));
+  var panels = Array.from(tabBox.querySelectorAll(".tab-panel"));
+  var desktopQuery = window.matchMedia("(min-width: 992px)");
+  var activeName = "features";
+
+  function setDesktopLayout() {
+    tabPanelsContainer.style.display = "";
+    panels.forEach(function (panel) {
+      tabPanelsContainer.appendChild(panel);
+    });
+
+    buttons.forEach(function (button) {
+      button.setAttribute("role", "tab");
+      button.removeAttribute("aria-expanded");
+    });
+    panels.forEach(function (panel) {
+      panel.setAttribute("role", "tabpanel");
+    });
+  }
+
+  function setMobileLayout() {
+    buttons.forEach(function (button) {
+      var name = button.dataset.tab;
+      var panel = tabBox.querySelector('[data-panel="' + name + '"]');
+      button.setAttribute("role", "button");
+      button.setAttribute(
+        "aria-expanded",
+        name === activeName ? "true" : "false",
+      );
+      tabList.appendChild(button);
+      tabList.appendChild(panel);
+      panel.setAttribute("role", "region");
+    });
+  }
+
+  function activate(name, allowToggle) {
+    if (allowToggle && desktopQuery.matches === false && activeName === name) {
+      activeName = null;
+    } else {
+      activeName = name;
+    }
+
+    buttons.forEach(function (button) {
+      var selected = button.dataset.tab === activeName;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-selected", selected ? "true" : "false");
+      if (!desktopQuery.matches) {
+        button.setAttribute("aria-expanded", selected ? "true" : "false");
+      }
+    });
+
+    panels.forEach(function (panel) {
+      var selected = panel.dataset.panel === activeName;
+      panel.classList.toggle("is-active", selected);
+      panel.hidden = !selected;
+    });
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      activate(button.dataset.tab, true);
+    });
+
+    button.addEventListener("keydown", function (event) {
+      if (!desktopQuery.matches) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+      event.preventDefault();
+      var index = buttons.indexOf(button);
+      var direction = event.key === "ArrowRight" ? 1 : -1;
+      var next = (index + direction + buttons.length) % buttons.length;
+      activate(buttons[next].dataset.tab, false);
+      buttons[next].focus();
+    });
+  });
+
+  function updateLayout() {
+    if (desktopQuery.matches) setDesktopLayout();
+    else setMobileLayout();
+    activate(activeName || "description", false);
+  }
+
+  desktopQuery.addEventListener("change", updateLayout);
+  updateLayout();
+})();
 
 $(document).on("click", ".quantity-plus", function () {
   let input = $(this).siblings('input[type="number"]');
@@ -499,5 +724,26 @@ $(document).on("click", ".quantity-minus", function () {
 
   if (value > min) {
     input.val(value - 1).trigger("change");
+  }
+});
+
+$(".shareBtn").on("click", function () {
+  const shareData = {
+    title: document.title,
+    text: "Check out this page!",
+    url: window.location.href,
+  };
+
+  if (navigator.share) {
+    navigator
+      .share(shareData)
+      .then(() => console.log("Shared successfully"))
+      .catch((error) => console.log("Sharing cancelled:", error));
+  } else {
+    // Fallback: Copy URL
+    navigator.clipboard
+      .writeText(window.location.href)
+      .then(() => alert("Link copied to clipboard!"))
+      .catch(() => alert("Unable to copy link."));
   }
 });

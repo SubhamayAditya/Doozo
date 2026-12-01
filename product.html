@@ -244,7 +244,11 @@
 
                                 <button type="button" class="product-wishlist"
                                     aria-label="Add Rockstar Trucker to wishlist">
-                                    <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                                    <i class="far fa-heart" aria-hidden="true"></i>
+                                </button>
+                                <button type="button" class="product-link-share shareBtn"
+                                    aria-label="Share this product">
+                                    <i class="fas fa-share" aria-hidden="true"></i>
                                 </button>
 
                                 <img src="assets/images/products/product/product.png" alt="Rockstar Trucker cap"
@@ -276,38 +280,27 @@
                             <span class="old-price">₹1,299</span>
                             <span class="discount">30% OFF</span>
                         </div>
-                        <div class="feature-box">
-                            <h2>Core Features</h2>
-                            <ul class="feature-list">
-                                <li>
-                                    <strong class="text-black">Composition:</strong> 90% Polyester + 10% Spandex
-                                </li>
-                                <li>
-                                    <strong class="text-black">Color:</strong> Brown
-                                </li>
-                                <li>
-                                    <strong class="text-black">Design:</strong> Bold embroidered DOOZO logo on the front
-                                </li>
-                                <li>
-                                    <strong class="text-black">Construction:</strong> Premium suede construction with a
-                                    structured front panel and unstructured back
-                                </li>
-                                <li>
-                                    <strong class="text-black">Fit:</strong> Adjustable strap for a custom fit
-                                    (53.5–59.5 cm)
-                                </li>
-                                <li>
-                                    <strong class="text-black">Style Name:</strong> Super Suede Baseball Cap
-                                </li>
-                                <li>
-                                    <strong class="text-black">Warranty:</strong> 1-year stitching warranty
-                                </li>
-                                <li>
-                                    <strong class="text-black">Fit Type:</strong> Unisex fit
-                                </li>
-                            </ul>
+                        <div class="product-description-area">
+                            <p>
+                                Turn heads with the Rockstar Trucker Cap, designed for Gen Z streetwear with an edgy,
+                                rebellious attitude. Featuring a woven canvas patch with a bold "Rockstar Trucker"
+                                graphic against an Ash Blue cotton twill front and beige brim, this cap adds an instant
+                                dose of personality to your everyday look.
+                            </p>
+                            <p>
+                                Built for both style and comfort, the structured cotton twill front provides a clean
+                                silhouette while the breathable mesh back and stitched ventilation eyelets keep you
+                                cool, and the curved visor offers everyday sun protection. Whether you're heading out
+                                with friends, exploring the city, or simply elevating a casual outfit, the Rockstar
+                                Trucker Cap brings effortless attitude to your streetwear rotation.
+                            </p>
+                            <p>
+                                Pair it with an oversized white tee, relaxed high-waisted denim or cargo pants, a
+                                classic bomber jacket, and clean white sneakers for a complete street-ready look.
+                            </p>
+
                         </div>
-                        <div class="product-cta-box pt-3">
+                        <div class="product-cta-box pt-3 my-2">
                             <div class="d-flex flex-column flex-sm-row gap-2">
                                 <div class="count-box ">
                                     <button type="button" class="quantity-minus" aria-label="Decrease quantity">
@@ -334,16 +327,215 @@
                                 </button>
                             </div>
                         </div>
+                        <div class="product-description-area">
+                            <p><strong class="text-muted">Country of origin:</strong> India</p>
+                            <div class="mt-2 fw-bold">Actual product color may vary slightly depending on your screen
+                                display and lighting conditions.</div>
+                            <ul class="ms-0 ps-0 mt-3 d-flex gap-2 flex-wrap">
+                                <li class="d-flex align-items-center gap-2 product-tag w-auto">
+                                    <i class="fa fa-check"></i>
+                                    <span>Cash on Delivery available</span>
+                                </li>
+                                <li class="d-flex align-items-center gap-2 product-tag w-auto">
+                                    <i class="fa fa-check"></i>
+                                    <span>Free <a href="shipping.html"
+                                            class="text-muted fw-bold text-decoration-none">Shipping</a></span>
+                                </li>
+                                <li class="d-flex align-items-center gap-2 product-tag w-auto">
+                                    <button class="w-100 border-0 bg-transparent text-muted shareBtn">
+                                        <i class="fas fa-share" aria-hidden="true"></i> Share
+                                    </button>
+                                </li>
+                            </ul>
+
+                        </div>
                     </div>
 
-                    <div>
+                    <div class="tab-box col-12 border-lg-bottom" id="product-info-tabs">
+                        <div class="tab-list" role="tablist" aria-label="Product information">
+                            <button type="button" class="tab-button is-active" id="features-tab" role="tab"
+                                aria-selected="true" aria-controls="features-panel" data-tab="features">
+                                Core Features
+                            </button>
+                            <button type="button" class="tab-button" id="shipping-tab" role="tab" aria-selected="false"
+                                aria-controls="shipping-panel" data-tab="shipping">
+                                Shipping
+                            </button>
+                            <button type="button" class="tab-button" id="returns-tab" role="tab" aria-selected="false"
+                                aria-controls="returns-panel" data-tab="returns">
+                                Returns
+                            </button>
+                            <button type="button" class="tab-button" id="care-tab" role="tab" aria-selected="false"
+                                aria-controls="care-panel" data-tab="care">
+                                Care Guide
+                            </button>
+                        </div>
 
+                        <div class="tab-panels">
+                            <section class="tab-panel is-active" id="features-panel" role="tabpanel"
+                                aria-labelledby="features-tab" data-panel="features">
+                                <div class="product-description-area">
+                                    <ul class="feature-list">
+                                        <li>
+                                            <strong class="text-muted">Material:</strong> Structured premium cotton
+                                            twill
+                                            front panel with a breathable beige mesh back
+                                        </li>
+                                        <li>
+                                            <strong class="text-muted">Color:</strong> Ash Blue crown front (a soft
+                                            blend of ash
+                                            grey and light blue) with a beige brim and beige mesh back
+                                        </li>
+                                        <li>
+                                            <strong class="text-muted">Design:</strong> Front woven patch — a stitched
+                                            rectangular beige woven canvas patch with rounded corners, a tonal merrowed
+                                            border,
+                                            and a contrasting "Rockstar Trucker" graphic design
+                                        </li>
+                                        <li>
+                                            <strong class="text-muted">Construction:</strong> Stitched ventilation
+                                            eyelets for
+                                            enhanced breathability and a curved visor for a classic baseball-cap
+                                            silhouette
+                                        </li>
+                                        <li>
+                                            <strong class="text-muted">Fit:</strong> Adjustable buckle strap closure —
+                                            one size
+                                            fits most
+                                        </li>
+                                        <li>
+                                            <strong class="text-muted">Style It With:</strong> Pair it with an oversized
+                                            white
+                                            tee,
+                                            relaxed high-waisted denim or cargo pants, a classic bomber jacket, and
+                                            clean white
+                                            sneakers for an effortlessly cool streetwear look
+                                        </li>
+                                        <li>
+                                            <strong class="text-muted">Style Name:</strong> Rockstar Trucker
+                                        </li>
+                                        <li>
+                                            <strong class="text-muted">Warranty:</strong> 1 year stitching warranty
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
+
+                            <section class="tab-panel" id="shipping-panel" role="tabpanel"
+                                aria-labelledby="shipping-tab" data-panel="shipping" hidden>
+                                <div class="product-description-area">
+                                    <p>Enjoy FREE PAN-INDIA SHIPPING on orders of ₹499+.</p>
+                                    <p>Once your order is confirmed, we’ll get it packed and ready to ship within 1 to 2
+                                        business days.</p>
+                                    <p>After your package leaves our warehouse, delivery generally takes:</p>
+                                    <ul class="feature-list mt-2">
+                                        <li>
+                                            2 to 5 business days for metro locations
+                                        </li>
+                                        <li>
+                                            4 to 7 business days for other parts of India
+                                        </li>
+                                    </ul>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="fa-solid fa-angles-right"></i>
+                                        <p><strong>Shipping from:</strong> Mumbai, Maharashtra</p>
+                                    </div>
+                                    <p>Please note that delivery timelines may vary slightly depending on the
+                                        destination and courier service.</p>
+                                </div>
+                            </section>
+
+                            <section class="tab-panel" id="returns-panel" role="tabpanel" aria-labelledby="returns-tab"
+                                data-panel="returns" hidden>
+                                <div class="product-description-area">
+                                    <p>We carefully check every order before it leaves our warehouse. If there’s an
+                                        issue with your purchase, please reach out to us within <strong>7 days of
+                                            delivery</strong>.</p>
+                                    <p class="mt-3">
+                                        <i class="fa-regular fa-hand-point-right"></i>
+                                        <strong>Eligible Returns</strong>
+                                    </p>
+                                    <ul class="feature-list mt-2">
+                                        <li>
+                                            Return requests must be raised within <strong>7 days of receiving the
+                                                order</strong>.
+                                        </li>
+                                        <li>
+                                            Products purchased as <strong>packs or bundles are not eligible for
+                                                return</strong>.
+                                        </li>
+                                        <li>
+                                            Items that are <strong>damaged, defective, or incorrectly delivered</strong>
+                                            may qualify for
+                                            a return or replacement, subject to verification.
+                                        </li>
+                                    </ul>
+                                    <p class="mt-3"><i class="fa-regular fa-hand-point-right"></i>
+                                        <strong>Sale & Discounted Products</strong>
+                                    </p>
+                                    <ul class="feature-list mt-2">
+                                        <li>
+                                            <strong>Sale and discounted products are eligible for return under the same
+                                                7-day policy above.</strong>.
+                                        </li>
+                                        <li>
+                                            In case of a damaged, defective, or incorrect item, please contact us within
+                                            7 days so we can review the issue.
+                                        </li>
+                                    </ul>
+                                    <p class="mt-3"><i class="fa-regular fa-hand-point-right"></i>
+                                        <strong>Please Note</strong>
+                                    </p>
+                                    <ul class="feature-list mt-2">
+                                        <li>
+                                            Items must be returned in their <strong>original condition, unused and with
+                                                all original tags/packaging intact</strong>.
+                                        </li>
+                                        <li>
+                                            Returns that do not meet our eligibility requirements may be rejected.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </section>
+
+                            <section class="tab-panel" id="care-panel" role="tabpanel" aria-labelledby="care-tab"
+                                data-panel="care" hidden>
+                                <div class="product-description-area">
+                                    <p>
+                                        Spot clean gently with a damp cloth. Use a soft brush to remove surface dust. Do
+                                        not machine wash.
+                                    </p>
+                                </div>
+                            </section>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
         <!-- product details end -->
 
+        <!-- review area  -->
+        <section class="review-section">
+            <div class="container">
+                <h2 class="section-heading fs-2 text-center">Customer Reviews</h2>
+                <div>
+                    <div class="mt-3 d-flex gap-2">
+                        <div class="review-point fs-3 fw-bold">
+                            4.5
+                        </div>
+                        <div class="stars  d-flex align-items-center" aria-label="4 out of 5 stars">
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    2 Reviews
+                </div>
+            </div>
+        </section>
+        <!-- review area end -->
         <!-- subscription area  -->
         <section class="subscription-section bg-black d-none border-bottom border-black">
             <div class="container">
