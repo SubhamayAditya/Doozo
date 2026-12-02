@@ -1,0 +1,190 @@
+{
+  "reviews": [
+    {
+      "id": 1,
+      "customer": {
+        "name": "John Doe",
+        "avatar": "JD"
+      },
+      "rating": 5,
+      "description": "Amazing quality and comfortable fitting. I really love this cap!",
+      "date": "2026-10-12",
+      "media": [
+        {
+          "id": 1,
+          "type": "image",
+          "src": "assets/images/products/review/review1.webp",
+          "poster": null
+        },
+        {
+          "id": 2,
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=600",
+          "poster": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "customer": {
+        "name": "Sarah Miller",
+        "avatar": "SM"
+      },
+      "rating": 5,
+      "description": "Absolutely love the design! The material feels premium and looks stylish.",
+      "date": "2026-10-15",
+      "media": [
+        {
+          "id": 3,
+          "type": "image",
+          "src": "assets/images/products/review/review2.webp",
+          "poster": null
+        },
+        {
+          "id": 4,
+          "type": "image",
+          "src": "assets/images/products/review/review3.webp",
+          "poster": null
+        },
+        {
+          "id": 5,
+          "type": "image",
+          "src": "assets/images/products/review/review4.webp",
+          "poster": null
+        },
+        {
+          "id": 6,
+          "type": "image",
+          "src": "assets/images/products/review/review5.webp",
+          "poster": null
+        },
+        {
+          "id": 7,
+          "type": "image",
+          "src": "assets/images/products/review/review6.webp",
+          "poster": null
+        },
+        {
+          "id": 8,
+          "type": "video",
+          "src": "assets/video/doozo.mp4",
+          "poster": null
+        },
+         {
+          "id": 12,
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?w=700",
+          "poster": null
+        }
+        ,
+         {
+          "id": 13,
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1588117305388-c2631a279f82?w=700",
+          "poster": null
+        }
+        ,
+         {
+          "id": 14,
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=700",
+          "poster": null
+        }
+        ,
+         {
+          "id": 15,
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700",
+          "poster": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "customer": {
+        "name": "Michael Smith",
+        "avatar": "MS"
+      },
+      "rating": 4,
+      "description": "Good product overall. The fitting is perfect and delivery was quick.",
+      "date": "2026-10-18",
+      "media": [
+        {
+          "id": 9,
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600",
+          "poster": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "customer": {
+        "name": "Emily Wilson",
+        "avatar": "EW"
+      },
+      "rating": 5,
+      "description": "This is my new favourite cap. Great quality and beautiful packaging!",
+      "date": "2026-10-20",
+      "media": []
+    },
+    {
+      "id": 5,
+      "customer": {
+        "name": "David Brown",
+        "avatar": "DB"
+      },
+      "rating": 5,
+      "description": "The cap looks exactly like the pictures. Highly recommended!",
+      "date": "2026-10-22",
+      "media": [
+        {
+          "id": 10,
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?w=600",
+          "poster": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "customer": {
+        "name": "Olivia Martin",
+        "avatar": "OM"
+      },
+      "rating": 4,
+      "description": "Nice quality and comfortable to wear. Would definitely buy again.",
+      "date": "2026-10-26",
+      "media": []
+    },
+    {
+      "id": 7,
+      "customer": {
+        "name": "James Wilson",
+        "avatar": "JW"
+      },
+      "rating": 5,
+      "description": "Perfect everyday cap. The stitching and finishing are excellent.",
+      "date": "2026-10-28",
+      "media": [
+        {
+          "id": 11,
+          "type": "image",
+          "src": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600",
+          "poster": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "customer": {
+        "name": "Sophia Taylor",
+        "avatar": "ST"
+      },
+      "rating": 5,
+      "description": "Loved the overall experience. The cap is stylish and fits perfectly.",
+      "date": "2026-10-30",
+      "media": []
+    }
+  ]
+}

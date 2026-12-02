@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="DOOZO caps: baseball, trucker and hip-hop styles. Easy 7-day returns." />
 
     <!-- css  -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
@@ -15,9 +14,8 @@
 
     <link rel="stylesheet" href="assets/css/style.css" />
 
-    <title>DOOZO | Premium Streetwear from India</title>
-    <meta name="description"
-        content="Bold streetwear from India by DOOZO. Premium streetwear and lifestyle essentials with embroidered and woven designs. Free shipping and cash on delivery across India." />
+    <title>Rockstar trucker | DOOZO | Premium Streetwear from India</title>
+    <meta name="description" content="DOOZO caps: baseball, trucker and hip-hop styles. Easy 7-day returns." />
 </head>
 
 <body>
@@ -514,30 +512,93 @@
         </section>
         <!-- product details end -->
 
-        <!-- review area  -->
+        <!-- review top area  -->
         <section class="review-section">
             <div class="container">
                 <h2 class="section-heading fs-2 text-center">Customer Reviews</h2>
-                <div>
-                    <div class="mt-3 d-flex gap-2">
-                        <div class="review-point fs-3 fw-bold">
-                            4.5
-                        </div>
-                        <div class="stars  d-flex align-items-center" aria-label="4 out of 5 stars">
-                            <i class="fas fa-star" aria-hidden="true"></i>
-                            <i class="fas fa-star" aria-hidden="true"></i>
-                            <i class="fas fa-star" aria-hidden="true"></i>
-                            <i class="fas fa-star" aria-hidden="true"></i>
-                            <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-4">
+                    <div>
+                        <div class="mt-3 d-flex gap-2 align-items-center">
+                            <div class="review-point fs-1 fw-bold">
+                                3.5
+                            </div>
+                            <div>
+                                <div class="stars review-rating d-flex align-items-center"
+                                    aria-label="3.5 out of 5 stars">
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                    <i class="fas fa-star" aria-hidden="true"></i>
+                                    <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                                    <i class="far fa-star" aria-hidden="true"></i>
+                                </div>
+                                <div class="review-count text-center" id="reviewCount">0 Reviews</div>
+                            </div>
                         </div>
                     </div>
-                    2 Reviews
+                    <div
+                        class="d-flex justify-content-between justify-content-sm-end w-100 align-items-center mt-3 mt-sm-0">
+                        <div class="sort d-flex align-items-center gap-2 me-0 me-sm-3">
+                            <label for="productShort">
+                                <i class="fa-solid fa-arrow-down-short-wide" id="sortIcon" aria-hidden="true"></i>
+                            </label>
+                            <select class="form-select form-select-sm" aria-label="Sort products" id="productShort">
+                                <option value="" selected disabled>Select</option>
+                                <option value="recent">Most Recent</option>
+                                <option value="h-l">Highest Rated</option>
+                                <option value="l-h">Lowest Rated</option>
+                            </select>
+                        </div>
+                        <button class="btn doozoBtn1 px-4 revBtn" type="button" data-bs-toggle="modal"
+                            data-bs-target="#makeReviewModal" aria-label=" Write review">
+                            Write a review
+                        </button>
+                    </div>
                 </div>
-            </div>
+                <div class="review-gallery" aria-labelledby="reviewGalleryTitle">
+                    <div class="review-gallery__header">
+                        <div>
+                            <h3 class="review-gallery__title" id="reviewGalleryTitle">
+                                Uploaded Media
+                                <span class="review-gallery__count" id="galleryCount">0</span>
+                            </h3>
+                            <p class="review-gallery__subtitle">
+                                Real moments shared by customers.
+                            </p>
+                        </div>
+                        <button class="review-gallery__view-all" id="viewAllPhotos" type="button">
+                            View all photos
+                            <span><i class="fa fa-arrow-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="review-image-box" id="reviewImageBox"></div>
+                </div>
+
+                <div class="reviews mt-4">
+                    <div class="reviews mt-4" id="customerReviews">
+                    </div>
+
+                    <nav class="paginationBox py-4" id="reviewPagination" aria-label="Customer reviews pagination">
+
+                        <button type="button" class="prevPage" id="reviewPrev" disabled>
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            <span>Previous</span>
+                        </button>
+
+                        <div class="PageNumbs d-flex align-items-center justify-content-center gap-2"
+                            id="reviewPageNumbers">
+                        </div>
+
+                        <button type="button" class="prevPage" id="reviewNext" disabled>
+                            <span>Next</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </nav>
+                </div>
         </section>
-        <!-- review area end -->
+        <!-- review top area end -->
+
         <!-- subscription area  -->
-        <section class="subscription-section bg-black d-none border-bottom border-black">
+        <section class="subscription-section bg-black border-bottom border-black">
             <div class="container">
                 <div class="subscribe-box bg-dark">
                     <div class="row">
@@ -775,7 +836,8 @@
                     <h2 class="modal-title fs-5" id="searchBoxLabel">
                         Search for caps
                     </h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close review-modal__close p-0 mt-0" data-bs-dismiss="modal"
+                        aria-label="Close review"></button>
                 </div>
                 <div class="modal-body">
                     <form class="navSearch mx-0" role="search">
@@ -785,6 +847,374 @@
                         <input class="form-control ms-3 p-0 bg-transparent border-0" type="search"
                             placeholder="Type here..." aria-label="Search" />
                     </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- review modal -->
+    <div class="modal fade" id="makeReviewModal" tabindex="-1" aria-labelledby="makeReviewModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header border-0 pb-3">
+                    <button type="button" class="btn-close review-modal__close p-0" data-bs-dismiss="modal"
+                        aria-label="Close review"></button>
+                </div>
+
+                <div class="modal-body px-4 pb-4">
+
+                    <!-- REVIEW FORM -->
+                    <div id="reviewFormWrapper">
+
+                        <!-- Progress -->
+                        <div class="review-progress mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="review-step-text" id="reviewStepTitle">Write your review</span>
+                                <span class="review-step-text" id="reviewProgressText">Step 1 of 2</span>
+                            </div>
+
+                            <div class="progress" style="height: 5px;">
+                                <div class="progress-bar" id="reviewProgress" role="progressbar" style="width: 50%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <form class="reviewForm" id="reviewForm" novalidate>
+                            <!-- STEP 1 -->
+                            <div class="review-slide active" id="reviewStep1">
+                                <h2 class="fs-5 mb-2 text-center" id="makeReviewModalLabel">
+                                    How would you rate this product?
+                                </h2>
+                                <h3 class="fs-3 review-product-title text-center fw-bold mt-3 mb-4">
+                                    Rockstar Trucker Cap
+                                </h3>
+                                <div class="d-flex align-items-center gap-3 justify-content-center">
+                                    <img src="assets/images/products/Rockstar Trucker/Rockstar_02.png"
+                                        alt="Rockstar Trucker Cap" class="productReviewImg shadow">
+                                    <div class="w-100">
+                                        <div class="rating">
+                                            <input value="5" name="rating" id="star5" type="radio" required>
+                                            <label for="star5" title="Excellent"></label>
+
+                                            <input value="4" name="rating" id="star4" type="radio">
+                                            <label for="star4" title="Very Good"></label>
+
+                                            <input value="3" name="rating" id="star3" type="radio">
+                                            <label for="star3" title="Good"></label>
+
+                                            <input value="2" name="rating" id="star2" type="radio">
+                                            <label for="star2" title="Fair"></label>
+
+                                            <input value="1" name="rating" id="star1" type="radio">
+                                            <label for="star1" title="Poor"></label>
+                                        </div>
+                                        <small id="ratingError" class="text-danger text-center d-block -mt-1"></small>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <label for="reviewDescription" class="form-label fw-semibold">
+                                        Your Review
+                                    </label>
+
+                                    <textarea class="form-control" id="reviewDescription" name="comment"
+                                        placeholder="What did you like or dislike about this product?" rows="4"
+                                        minlength="10" maxlength="1000" required></textarea>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small id="reviewDescriptionError" class="text-danger d-block mt-1"></small>
+                                        <div class="text-end mt-1">
+                                            <small class="text-muted">
+                                                <span id="reviewCharCount">0</span>/1000
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3">
+                                    <label for="reviewMedia" class="form-label fw-semibold">
+                                        Add Photos or Video
+                                        <span class="text-muted fw-normal">(Optional)</span>
+                                    </label>
+
+                                    <input type="file" class="form-control" id="reviewMedia" name="media"
+                                        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple>
+
+                                    <small class="text-muted d-block mt-2">
+                                        Supported: JPG, PNG, WEBP, MP4, WEBM.
+                                    </small>
+
+                                    <!-- Upload Error -->
+                                    <small class="text-danger d-block mt-1" id="reviewMediaError" role="alert"
+                                        aria-live="polite"></small>
+
+                                    <!-- Selected Files -->
+                                    <small class="text-muted d-block mt-1" id="reviewMediaInfo"></small>
+
+                                </div>
+
+                                <!-- Next -->
+                                <div class="mt-4">
+                                    <button type="button" class="btn doozoBtn1 w-100" id="reviewNext">
+                                        Continue
+                                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <!-- STEP 2 -->
+                            <div class="review-slide" id="reviewStep2">
+                                <h2 class="fs-5 text-center mb-2">
+                                    Almost there!
+                                </h2>
+                                <p class="text-muted text-center mb-4">
+                                    Tell us a little about yourself.
+                                </p>
+                                <!-- Name -->
+                                <div class="mb-3">
+                                    <label for="reviewerName" class="form-label fw-semibold">
+                                        Display Name
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="reviewerName" name="name"
+                                        placeholder="Enter your name" maxlength="100" required>
+                                    <small id="reviewerNameError" class="text-danger d-block mt-1"></small>
+                                    <small class="text-muted">
+                                        We respect your privacy.
+                                    </small>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="mb-3">
+                                    <label for="reviewerEmail" class="form-label fw-semibold">
+                                        Email Address
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="email" class="form-control" id="reviewerEmail" name="email"
+                                        placeholder="Enter your email address" required>
+                                    <small id="reviewerEmailError" class="text-danger d-block mt-1"></small>
+                                    <small class="text-muted">
+                                        Your email will not be displayed publicly.
+                                    </small>
+                                </div>
+
+                                <!-- Anonymous -->
+                                <div class="anonymous-review p-3 rounded-3 mt-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="anonymousReview"
+                                            name="isAnonymous" value="true">
+                                        <label class="form-check-label fw-semibold" for="anonymousReview">
+                                            Submit review anonymously
+                                        </label>
+                                    </div>
+                                    <small class="text-muted d-block mt-2">
+                                        Your name will not be displayed publicly.
+                                    </small>
+                                </div>
+
+                                <!-- Terms -->
+                                <div class="form-check mt-3">
+                                    <input class="form-check-input" type="checkbox" id="reviewAgreement" required>
+                                    <label class="form-check-label small" for="reviewAgreement">
+                                        I confirm this review reflects my honest product experience.
+                                    </label>
+                                    <small id="reviewAgreementError" class="text-danger d-block mt-1"></small>
+                                </div>
+
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="button" class="btn btn-doozo shadow-none border-1 border-black w-50"
+                                        id="reviewBack">
+                                        <i class="fa-solid fa-arrow-left me-2"></i>
+                                        Back
+                                    </button>
+                                    <button type="submit" class="btn doozoBtn1 w-50" id="reviewSubmit">
+                                        Submit Review
+                                    </button>
+                                    <small id="reviewSubmitError" class="text-danger d-block mt-2" role="alert"></small>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+
+                    <!-- SUCCESS SCREEN -->
+                    <div class="review-success text-center py-4 d-none" id="reviewSuccess">
+                        <div class="success-checkmark">
+                            <svg viewBox="0 0 52 52" aria-hidden="true">
+                                <circle class="success-circle" cx="26" cy="26" r="24" fill="none" />
+                                <path class="success-check" fill="none" d="M14 27l8 8 16-18" />
+                            </svg>
+                        </div>
+                        <h2 class="fs-4 fw-bold mt-4 mb-2">
+                            Thank You!
+                        </h2>
+                        <p class="text-muted mb-4">
+                            Your review has been submitted successfully.
+                            We appreciate you sharing your experience with us.
+                        </p>
+                        <button type="button" class="btn mx-auto doozoBtn1 px-5" data-bs-dismiss="modal">
+                            Done
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Media Modal -->
+    <div class="modal fade review-modal" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+
+            <div class="modal-content review-modal__content">
+
+                <!-- Close Button -->
+                <button type="button" class="btn-close review-modal__close" data-bs-dismiss="modal"
+                    aria-label="Close gallery"></button>
+
+                <div class="review-modal__container">
+
+                    <!-- Media Preview -->
+                    <div class="review-modal__media">
+                        <div class="review-modal__counter" id="mediaCounter">
+                            1 / 12
+                        </div>
+                        <button class="review-modal__nav review-modal__nav--prev" id="prevMedia" type="button"
+                            aria-label="Previous media">
+                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="review-modal__preview" id="mediaPreview">
+                        </div>
+
+                        <button class="review-modal__nav review-modal__nav--next" id="nextMedia" type="button"
+                            aria-label="Next media">
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Review Information -->
+                    <aside class="review-modal__details">
+                        <div class="d-flex justify-content-between flex-column-reverse flex-sm-row gap-2 gap-sm-0">
+                            <div class="review-modal__details-header d-flex align-items-center gap-2">
+                                <span class="review-modal__eyebrow fw-bold" id="reviewRatingValue">
+                                    5
+                                </span>
+                                <div class="review-modal__rating" id="reviewRating" aria-label="5 out of 5 stars">
+                                    ★★★★★
+                                </div>
+                            </div>
+
+                            <div class="review-modal__customer">
+                                <div class="review-modal__avatar" id="reviewAvatar">
+                                    JD
+                                </div>
+                                <div class="review-modal__customer-info">
+                                    <h4 id="reviewCustomer">John Doe</h4>
+                                    <span class="review-modal__date" id="reviewDate">
+                                        12 October 2026
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="galleryReviewDescription" class="my-3">
+                            Really happy with the quality and fitting.
+                            Definitely recommended!
+                        </p>
+
+                        <!-- Modal Footer -->
+                        <div class="review-modal__footer">
+                            <span id="reviewMediaPosition">
+                                Photo 1 of 12
+                            </span>
+                        </div>
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Customer Review Gallery Modal -->
+    <div class="modal fade review-modal" id="customerGalleryModal" tabindex="-1"
+        aria-labelledby="customerGalleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content review-modal__content">
+
+                <!-- Close Button -->
+                <button type="button" class="btn-close review-modal__close" data-bs-dismiss="modal"
+                    aria-label="Close gallery"></button>
+
+                <div class="review-modal__container">
+
+                    <!-- Media Preview -->
+                    <div class="review-modal__media">
+
+                        <div class="review-modal__counter" id="customerGalleryCounter" aria-live="polite">
+                            1 / 1
+                        </div>
+
+                        <button class="review-modal__nav review-modal__nav--prev" id="customerGalleryPrev" type="button"
+                            aria-label="Previous media">
+                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="review-modal__preview" id="customerGalleryPreview"></div>
+
+                        <button class="review-modal__nav review-modal__nav--next" id="customerGalleryNext" type="button"
+                            aria-label="Next media">
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Review Information -->
+                    <aside class="review-modal__details">
+                        <div class="d-flex justify-content-between flex-column-reverse flex-sm-row gap-2 gap-sm-0">
+
+                            <div class="review-modal__details-header d-flex align-items-center gap-2">
+                                <span class="review-modal__eyebrow fw-bold" id="customerGalleryRatingValue">5.0</span>
+
+                                <div class="review-modal__rating" id="customerGalleryRatingStars"></div>
+                            </div>
+
+                            <div class="review-modal__customer">
+
+                                <div class="review-modal__avatar" id="customerGalleryAvatar"></div>
+
+                                <div class="review-modal__customer-info">
+                                    <h4 id="customerGalleryCustomer">
+                                        Customer
+                                    </h4>
+
+                                    <span class="review-modal__date" id="customerGalleryDate"></span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <p class="my-3" id="customerGalleryDescription"></p>
+
+                        <!-- Media Position -->
+                        <div class="review-modal__footer">
+
+                            <span id="customerGalleryMediaPosition">
+                                Photo 1 of 1
+                            </span>
+
+                        </div>
+
+                    </aside>
+
                 </div>
             </div>
         </div>
