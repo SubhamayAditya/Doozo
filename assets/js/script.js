@@ -160,6 +160,270 @@
     });
   }
 
+  // footer current link active
+  function setActiveFooterLink() {
+    let currentPage = window.location.pathname.split("/").pop();
+    currentPage = currentPage || "index.html";
+
+    $(".siteFooter nav a").each(function () {
+      let linkPage = $(this).attr("href").split("/").pop();
+
+      if (linkPage === currentPage) {
+        $(this).addClass("active");
+        $(this).attr("aria-current", "page");
+      }
+    });
+  }
+
+  // promotional offer
+  function initPromotionModal() {
+    const promotionModal = document.getElementById("promotionModal");
+
+    if (!promotionModal) return;
+
+    const modalInstance = bootstrap.Modal.getOrCreateInstance(promotionModal, {
+      backdrop: true,
+      keyboard: true,
+      focus: true,
+    });
+
+    setTimeout(function () {
+      modalInstance.show();
+    }, 2500);
+  }
+
+  // login modal
+  function initDoozoAuth() {
+    const $modal = $("#loginModal");
+
+    $(document).on("click", "[data-auth-action]", function (e) {
+      e.preventDefault();
+
+      const action = $(this).data("auth-action");
+
+      if (action === "register") {
+        $modal.addClass("is-register");
+      } else if (action === "login") {
+        $modal.removeClass("is-register");
+      } else if (action === "forgot") {
+        alert("Forgot password functionality coming soon!");
+      }
+    });
+
+    $(document).on("click", ".password-toggle", function () {
+      const $input = $("#" + $(this).data("target"));
+      const $icon = $(this).find("i");
+
+      const isPassword = $input.attr("type") === "password";
+
+      $input.attr("type", isPassword ? "text" : "password");
+
+      $icon.toggleClass("fa-eye fa-eye-slash");
+
+      $(this).attr(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password",
+      );
+    });
+
+    function validateField($field) {
+      const $input = $field.find("input").first();
+
+      if (!$input.length) return true;
+
+      const value = $input.val().trim();
+      const name = $input.attr("name");
+
+      let error = "";
+
+      if ($input.attr("type") === "checkbox") {
+        if ($input.prop("required") && !$input.is(":checked")) {
+          error = "Please accept the terms and conditions.";
+        }
+      } else if ($input.prop("required") && !value) {
+        error = "This field is required.";
+      }
+
+      if (!error && $input.attr("type") === "email" && value) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(value)) {
+          error = "Please enter a valid email address.";
+        }
+      }
+
+      if (!error && $input.attr("minlength") && value) {
+        const minLength = Number($input.attr("minlength"));
+
+        if (value.length < minLength) {
+          error = `Minimum ${minLength} characters required.`;
+        }
+      }
+
+      if (!error && ["firstName", "lastName"].includes(name) && value) {
+        if (value.length < 2) {
+          error = "Please enter at least 2 characters.";
+        }
+      }
+
+      if (!error && name === "confirmPassword" && value) {
+        if (value !== $("#registerPassword").val()) {
+          error = "Passwords do not match.";
+        }
+      }
+
+      const $error = $field.find(".field-error");
+
+      if (error) {
+        $field.removeClass("is-valid").addClass("is-invalid");
+
+        $error.text(error);
+
+        $input.attr("aria-invalid", "true");
+
+        return false;
+      }
+
+      $field.removeClass("is-invalid");
+
+      $error.text("");
+
+      if (value || $input.attr("type") === "checkbox") {
+        $field.addClass("is-valid");
+      } else {
+        $field.removeClass("is-valid");
+      }
+
+      $input.attr("aria-invalid", "false");
+
+      return true;
+    }
+
+    $(document).on(
+      "input change",
+      "#loginForm input, #registerForm input",
+      function () {
+        const $field = $(this).closest(".auth-field");
+
+        if ($field.hasClass("is-invalid") || $field.hasClass("is-valid")) {
+          validateField($field);
+        }
+
+        // Revalidate confirm password
+        if (this.id === "registerPassword") {
+          const $confirm = $("#confirmPassword").closest(".auth-field");
+
+          if ($("#confirmPassword").val()) {
+            validateField($confirm);
+          }
+        }
+      },
+    );
+
+    $("#loginForm, #registerForm").on("submit", function (e) {
+      e.preventDefault();
+
+      const form = this;
+      const $form = $(form);
+
+      const $fields = $form.find(".auth-field");
+      const $button = $form.find(".auth-submit");
+      const $message = $form.find(".auth-message");
+
+      const isLogin = form.id === "loginForm";
+
+      let isValid = true;
+
+      $message.removeClass("is-success is-error").hide();
+
+      if ($button.prop("disabled")) return;
+
+      $fields.each(function () {
+        if (!validateField($(this))) {
+          isValid = false;
+        }
+      });
+
+      if (!isValid) {
+        $form
+          .find(".is-invalid")
+          .first()
+          .find("input")
+          .first()
+          .trigger("focus");
+
+        return;
+      }
+
+      const originalText = $button.html();
+
+      $button.prop("disabled", true);
+
+      $button.html(`
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            ${isLogin ? "Logging in..." : "Creating account..."}
+        `);
+
+      setTimeout(function () {
+        $button.prop("disabled", false);
+
+        $button.html(originalText);
+
+        $message
+          .removeClass("is-error")
+          .addClass("is-success")
+          .html(
+            `
+                    <i class="fa-solid fa-circle-check"></i>
+                    ${
+                      isLogin
+                        ? "Login successful! Welcome back to Doozo."
+                        : "Account created successfully! Welcome to Doozo."
+                    }
+                `,
+          )
+          .fadeIn(200);
+
+        form.reset();
+
+        $fields.removeClass("is-valid is-invalid");
+
+        $fields.find(".field-error").text("");
+
+        $fields.find("input").removeAttr("aria-invalid");
+      }, 2000);
+    });
+
+    $modal.on("hidden.bs.modal", function () {
+      $modal.removeClass("is-register");
+
+      $(this)
+        .find("form")
+        .each(function () {
+          this.reset();
+
+          $(this).find(".auth-field").removeClass("is-valid is-invalid");
+
+          $(this).find(".field-error").text("");
+
+          $(this)
+            .find(".auth-message")
+            .removeClass("is-success is-error")
+            .hide();
+
+          $(this).find(".auth-submit").prop("disabled", false);
+        });
+
+      $(".password-toggle").each(function () {
+        const target = $(this).data("target");
+
+        $("#" + target).attr("type", "password");
+
+        $(this).find("i").removeClass("fa-eye-slash").addClass("fa-eye");
+      });
+    });
+  }
+
   //   Sliders
   function initSliders() {
     if (!$.fn.slick) return;
@@ -587,7 +851,6 @@
     $form.attr("novalidate", true);
     $description.attr("maxlength", MAX_CHARS);
 
-    /* ---- UI helpers ---- */
     function showStep(step) {
       $step1.toggleClass("active", step === 1);
       $step2.toggleClass("active", step === 2);
@@ -618,7 +881,6 @@
         );
     }
 
-    /* ---- Validation ---- */
     function validateMedia() {
       const files = Array.from($media[0].files);
 
@@ -730,13 +992,11 @@
       return valid;
     }
 
-    /* ---- Events ---- */
     $description.on("input", () =>
       $("#reviewCharCount").text($description.val().length),
     );
     $media.on("change", validateMedia);
 
-    // Clear a field's error as soon as the user edits it
     [
       [$description, "reviewDescriptionError"],
       [$name, "reviewerNameError"],
@@ -874,9 +1134,9 @@
       typeof bootstrap === "undefined" ||
       !bootstrap.Modal
     ) {
-      console.error(
-        "Review gallery: Required elements or Bootstrap are missing.",
-      );
+      // console.error(
+      //   "Review gallery: Required elements or Bootstrap are missing.",
+      // );
       return;
     }
 
@@ -1326,7 +1586,7 @@
     loadCustomerMedia();
   }
 
-  // customer review list
+  //   customer review list
   function customerReviewList() {
     const CONFIG = {
       dataUrl: "assets/js/customer-media.json",
@@ -1363,7 +1623,7 @@
       );
     }
     if (!$container.length) {
-      console.error("Customer reviews: Container not found.");
+      // console.error("Customer reviews: Container not found.");
       return;
     }
 
@@ -1372,12 +1632,10 @@
     let currentPage = 1;
     let resizeTimer;
 
-    // Check whether slider layout is required
     function isSliderLayout() {
       return window.innerWidth <= CONFIG.sliderBreakpoint;
     }
 
-    // Format date
     function formatDate(date) {
       if (!date) return "";
 
@@ -1392,7 +1650,6 @@
       });
     }
 
-    // Generate stars
     function getStars(rating) {
       const value = Math.max(0, Math.min(5, Number(rating) || 0));
 
@@ -1409,7 +1666,6 @@
       );
     }
 
-    // Validate review
     function isValidReview(review) {
       return (
         review &&
@@ -1419,7 +1675,6 @@
       );
     }
 
-    // Validate media
     function isValidMedia(media) {
       return (
         media &&
@@ -1429,8 +1684,6 @@
       );
     }
 
-    // Create media item
-    // Create media item
     function createMediaItem(media, index, reviewMedia, review) {
       const thumbnail = media.type === "video" ? media.poster || "" : media.src;
 
@@ -1460,12 +1713,10 @@
         );
       }
 
-      // Open gallery on click
       $item.on("click.customerGallery", function () {
         openCustomerGallery(review, reviewMedia, index);
       });
 
-      // Keyboard accessibility
       $item.on("keydown.customerGallery", function (event) {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
@@ -1476,7 +1727,6 @@
       return $item;
     }
 
-    // Destroy all existing Slick sliders
     function destroySliders() {
       $container.find(".review-media-slider").each(function () {
         const $slider = $(this);
@@ -1487,14 +1737,11 @@
       });
     }
 
-    // Render review media
-    // Render review media
     function renderReviewMedia($card, media, review) {
       const validMedia = media.filter(isValidMedia);
 
       if (!validMedia.length) return;
 
-      // Below 1200px: Slick Slider
       if (isSliderLayout()) {
         const $slider = $("<div>", {
           class: "review-media-slider",
@@ -1509,7 +1756,6 @@
         return;
       }
 
-      // Above 1200px: Normal media grid
       const visibleMedia = validMedia.slice(0, CONFIG.mediaLimits.desktop);
 
       const $mediaBox = $("<div>", {
@@ -1523,7 +1769,6 @@
       $card.append($mediaBox);
     }
 
-    // Open customer gallery
     function openCustomerGallery(review, media, selectedIndex = 0) {
       if (!galleryModalInstance) {
         console.error("Customer gallery: Bootstrap modal is not available.");
@@ -1555,7 +1800,6 @@
 
       const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
 
-      // Review information
       $("#customerGalleryAvatar").text(avatar);
 
       $("#customerGalleryCustomer").text(name);
@@ -1568,20 +1812,16 @@
 
       $("#customerGalleryDescription").text(review.description || "");
 
-      // Show selected media
       renderGalleryMedia();
 
-      // Open modal
       galleryModalInstance.show();
     }
 
-    // Render selected gallery media
     function renderGalleryMedia() {
       if (!galleryMedia.length) return;
 
       const media = galleryMedia[galleryIndex];
 
-      // Stop previous video before changing media
       $galleryPreview.find("video").each(function () {
         this.pause();
         this.removeAttribute("src");
@@ -1620,7 +1860,6 @@
         $galleryPreview.append($video);
       }
 
-      // Update counter
       const total = galleryMedia.length;
       const position = galleryIndex + 1;
 
@@ -1630,13 +1869,11 @@
         `${media.type === "video" ? "Video" : "Photo"} ${position} of ${total}`,
       );
 
-      // Hide arrows if only one media item
       $galleryPrev.prop("disabled", galleryIndex === 0);
 
       $galleryNext.prop("disabled", galleryIndex === total - 1);
     }
 
-    // Previous media
     function showPreviousGalleryMedia() {
       if (galleryIndex > 0) {
         galleryIndex--;
@@ -1644,7 +1881,6 @@
       }
     }
 
-    // Next media
     function showNextGalleryMedia() {
       if (galleryIndex < galleryMedia.length - 1) {
         galleryIndex++;
@@ -1652,17 +1888,14 @@
       }
     }
 
-    // Previous button
     $galleryPrev
       .off("click.customerGallery")
       .on("click.customerGallery", showPreviousGalleryMedia);
 
-    // Next button
     $galleryNext
       .off("click.customerGallery")
       .on("click.customerGallery", showNextGalleryMedia);
 
-    // Stop video when modal closes
     $galleryModal
       .off("hidden.bs.modal.customerGallery")
       .on("hidden.bs.modal.customerGallery", function () {
@@ -1679,7 +1912,6 @@
         galleryReview = null;
       });
 
-    // Create review card
     function createReviewCard(review) {
       const customer = review.customer;
       const name = customer.name;
@@ -1700,7 +1932,6 @@
         class: "customer-review",
       });
 
-      // Customer information
       const $customer = $("<div>", {
         class: "review-modal__customer",
       });
@@ -1723,7 +1954,6 @@
 
       $customer.append($avatar, $customerInfo);
 
-      // Rating
       const $rating = $("<div>", {
         class:
           "customer-review__rating d-flex align-items-center gap-2 fw-bold",
@@ -1742,7 +1972,6 @@
         "aria-label": `${rating} out of 5 stars`,
       }).appendTo($rating);
 
-      // Description
       const $description = $("<div>", {
         class: "customer-review__description",
       });
@@ -1753,13 +1982,10 @@
 
       $card.append($customer, $rating, $description);
 
-      // Customer media
       renderReviewMedia($card, review.media, review);
 
       return $card;
     }
-
-    // Initialize Slick sliders
 
     function initializeSliders() {
       if (!isSliderLayout()) return;
@@ -1816,7 +2042,6 @@
       });
     }
 
-    // Render pagination
     function renderPagination() {
       const totalPages = Math.ceil(
         filteredReviews.length / CONFIG.reviewsPerPage,
@@ -1880,7 +2105,6 @@
       $next.prop("disabled", currentPage === totalPages);
     }
 
-    // Render current page reviews
     function renderReviews() {
       destroySliders();
 
@@ -1909,13 +2133,11 @@
         $container.append(createReviewCard(review));
       });
 
-      // Initialize after all cards are rendered
       initializeSliders();
 
       renderPagination();
     }
 
-    // Sort reviews
     function sortReviews(sortValue) {
       filteredReviews = [...reviews];
 
@@ -1942,7 +2164,6 @@
       renderReviews();
     }
 
-    // Previous page
     $prev.off("click.customerReviews").on("click.customerReviews", function () {
       if (currentPage > 1) {
         currentPage--;
@@ -1950,7 +2171,6 @@
       }
     });
 
-    // Next page
     $next.off("click.customerReviews").on("click.customerReviews", function () {
       const totalPages = Math.ceil(
         filteredReviews.length / CONFIG.reviewsPerPage,
@@ -1962,7 +2182,6 @@
       }
     });
 
-    // Sorting event
     $sort
       .off("change.customerReviews")
       .on("change.customerReviews", function () {
@@ -1994,7 +2213,6 @@
         $pagination.hide();
       });
 
-    // Responsive layout handling
     $(window)
       .off("resize.customerReviews")
       .on("resize.customerReviews", function () {
@@ -2003,7 +2221,6 @@
         resizeTimer = setTimeout(function () {
           if (!reviews.length) return;
 
-          // Re-render only when needed
           renderReviews();
         }, 200);
       });
@@ -2018,6 +2235,9 @@
       initDrawer,
       initNavbarLinks,
       initMisc,
+      setActiveFooterLink,
+      initPromotionModal,
+      initDoozoAuth,
       initSliders,
       initVideoControl,
       initSortIcon,
