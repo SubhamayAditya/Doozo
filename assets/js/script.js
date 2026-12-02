@@ -2236,7 +2236,7 @@
       initNavbarLinks,
       initMisc,
       setActiveFooterLink,
-      initPromotionModal,
+      // initPromotionModal,
       initDoozoAuth,
       initSliders,
       initVideoControl,

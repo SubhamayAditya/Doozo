@@ -1028,67 +1028,84 @@
         </div>
     </div>
 
-
+    <!-- login modal  -->
     <div class="modal fade auth-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel"
         aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content p-3">
 
+                <!-- Close Button -->
                 <button type="button" class="btn-close review-modal__close" data-bs-dismiss="modal"
-                    aria-label="Close gallery"></button>
+                    aria-label="Close authentication dialog">
+                </button>
 
                 <div class="auth-modal__inner">
 
-                    <!-- LOGIN FORM -->
-                    <div class="auth-panel auth-panel--login">
+                    <!-- LOGIN SECTION -->
+                    <section class="auth-panel auth-panel--login" aria-labelledby="loginModalLabel">
 
-                        <div class="auth-modal__header">
+                        <header class="auth-modal__header">
                             <h2 id="loginModalLabel">Welcome Back!</h2>
                             <p>Login to continue your journey with Doozo.</p>
-                        </div>
+                        </header>
 
-                        <form id="loginForm" novalidate>
+                        <form id="loginForm" novalidate aria-label="Login form">
 
+                            <!-- Email -->
                             <div class="auth-field">
                                 <div class="input-form form-control">
-                                    <label for="loginEmail">
-                                        <i class="fa-regular fa-envelope"></i>
+                                    <label for="loginEmail" aria-label="Email address">
+                                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
                                     </label>
+
                                     <input type="email" id="loginEmail" name="email" placeholder="Enter your email"
-                                        required>
+                                        autocomplete="email" aria-describedby="loginEmailError" required>
                                 </div>
-                                <small class="text-danger d-block mt-1 field-error"></small>
+
+                                <small id="loginEmailError" class="text-danger d-block mt-1 field-error"
+                                    aria-live="polite"></small>
                             </div>
 
+                            <!-- Password -->
                             <div class="auth-field">
                                 <div class="input-form form-control">
-                                    <label for="loginPassword">
-                                        <i class="fa-solid fa-lock"></i>
+                                    <label for="loginPassword" aria-label="Password">
+                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
                                     </label>
+
                                     <input type="password" id="loginPassword" name="password"
-                                        placeholder="Enter your password" minlength="8" required>
+                                        placeholder="Enter your password" autocomplete="current-password" minlength="8"
+                                        aria-describedby="loginPasswordError" required>
 
                                     <button type="button" class="password-toggle" data-target="loginPassword"
-                                        aria-label="Show password">
-                                        <i class="fa-regular fa-eye"></i>
+                                        aria-label="Show password" aria-controls="loginPassword">
+
+                                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
                                     </button>
                                 </div>
-                                <small class="text-danger d-block mt-1 field-error"></small>
+
+                                <small id="loginPasswordError" class="text-danger d-block mt-1 field-error"
+                                    aria-live="polite"></small>
                             </div>
 
+                            <!-- Remember Me / Forgot Password -->
                             <div class="auth-form__options">
-                                <label class="auth-checkbox">
-                                    <input type="checkbox" name="rememberMe">
+
+                                <label class="auth-checkbox" for="rememberMe">
+                                    <input type="checkbox" id="rememberMe" name="rememberMe">
+
                                     <span>Remember me</span>
                                 </label>
 
                                 <a href="#" class="auth-link" data-auth-action="forgot">
                                     Forgot password?
                                 </a>
+
                             </div>
 
-                            <div class="auth-message" role="status" aria-live="polite"></div>
+                            <div class="auth-message" role="status" aria-live="polite">
+                            </div>
 
                             <button type="submit" class="doozoBtn1 w-100 auth-submit">
                                 Login
@@ -1096,136 +1113,199 @@
 
                         </form>
 
-
-                        <div class="auth-divider">
+                        <!-- Social Login -->
+                        <div class="auth-divider" aria-hidden="true">
                             <span>OR CONTINUE WITH</span>
                         </div>
 
-                        <div class="auth-social">
-                            <button type="button" class="btn btn-doozo shadow-none border-1 border-black w-50">
-                                <i class="fa-brands fa-google"></i>
-                                Google
+                        <div class="auth-social" role="group" aria-label="Social login options">
+
+                            <button type="button" class="btn btn-doozo shadow-none border-1 border-black w-50 fs-5"
+                                aria-label="Continue with Google">
+
+                                <i class="fa-brands fa-google" aria-hidden="true"></i>
                             </button>
 
-                            <button type="button" class="btn btn-doozo shadow-none border-1 border-black w-50">
-                                <i class="fa-brands fa-apple"></i>
-                                Apple
+                            <button type="button" class="btn btn-doozo shadow-none border-1 border-black w-50 fs-5"
+                                aria-label="Continue with Apple">
+
+                                <i class="fa-brands fa-apple" aria-hidden="true"></i>
                             </button>
+
                         </div>
 
-                        <p class="auth-switch">
-                            Don't have an account?
-                            <a href="#" data-auth-action="register">Create account</a>
-                        </p>
+                        <footer class="auth-switch">
+                            <p class="my-0">
+                                Don't have an account?
+                                <button class="m-0 p-0 border-0 bg-transparent fw-bold" data-auth-action="register">
+                                    Create account
+                                </button>
+                            </p>
+                        </footer>
 
-                    </div>
+                    </section>
 
 
-                    <!-- REGISTER FORM -->
-                    <div class="auth-panel auth-panel--register">
+                    <!-- REGISTER SECTION -->
+                    <section class="auth-panel auth-panel--register" aria-labelledby="registerModalLabel"
+                        aria-hidden="true">
 
-                        <div class="auth-modal__header">
-                            <h2>Create Account</h2>
+                        <header class="auth-modal__header">
+                            <h2 id="registerModalLabel">Create Account</h2>
                             <p>Join Doozo and discover something new.</p>
-                        </div>
+                        </header>
 
+                        <form id="registerForm" novalidate aria-label="Registration form">
 
-                        <form id="registerForm" novalidate>
+                            <fieldset class="border-0 p-0 m-0">
 
-                            <div class="row g-2">
+                                <legend class="visually-hidden">
+                                    Personal and account information
+                                </legend>
 
-                                <div class="col-6">
-                                    <div class="auth-field">
-                                        <div class="input-form form-control">
-                                            <label for="registerFirstName">
-                                                <i class="fa-regular fa-user"></i>
-                                            </label>
-                                            <input type="text" id="registerFirstName" name="firstName"
-                                                placeholder="First name" required>
+                                <div class="row g-2">
+
+                                    <!-- First Name -->
+                                    <div class="col-6">
+                                        <div class="auth-field">
+                                            <div class="input-form form-control">
+
+                                                <label for="registerFirstName" aria-label="First name">
+                                                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                                                </label>
+
+                                                <input type="text" id="registerFirstName" name="firstName"
+                                                    placeholder="First name" autocomplete="given-name"
+                                                    aria-describedby="registerFirstNameError" required>
+                                            </div>
+
+                                            <small id="registerFirstNameError"
+                                                class="text-danger d-block mt-1 field-error" aria-live="polite"></small>
                                         </div>
-                                        <small class="text-danger d-block mt-1 field-error"></small>
                                     </div>
+
+                                    <!-- Last Name -->
+                                    <div class="col-6">
+                                        <div class="auth-field">
+                                            <div class="input-form form-control">
+
+                                                <label for="registerLastName" aria-label="Last name">
+                                                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                                                </label>
+
+                                                <input type="text" id="registerLastName" name="lastName"
+                                                    placeholder="Last name" autocomplete="family-name"
+                                                    aria-describedby="registerLastNameError" required>
+                                            </div>
+
+                                            <small id="registerLastNameError"
+                                                class="text-danger d-block mt-1 field-error" aria-live="polite"></small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div class="col-12">
+                                        <div class="auth-field">
+                                            <div class="input-form form-control">
+
+                                                <label for="registerEmail" aria-label="Email address">
+                                                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                                </label>
+
+                                                <input type="email" id="registerEmail" name="email"
+                                                    placeholder="Enter your email" autocomplete="email"
+                                                    aria-describedby="registerEmailError" required>
+                                            </div>
+
+                                            <small id="registerEmailError" class="text-danger d-block mt-1 field-error"
+                                                aria-live="polite"></small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Password -->
+                                    <div class="col-12">
+                                        <div class="auth-field">
+                                            <div class="input-form form-control">
+
+                                                <label for="registerPassword" aria-label="Password">
+                                                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                                </label>
+
+                                                <input type="password" id="registerPassword" name="password"
+                                                    placeholder="Create password" autocomplete="new-password"
+                                                    minlength="8" aria-describedby="registerPasswordError" required>
+
+                                                <button type="button" class="password-toggle"
+                                                    data-target="registerPassword" aria-label="Show password"
+                                                    aria-controls="registerPassword">
+
+                                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+
+                                            <small id="registerPasswordError"
+                                                class="text-danger d-block mt-1 field-error" aria-live="polite"></small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Confirm Password -->
+                                    <div class="col-12">
+                                        <div class="auth-field">
+                                            <div class="input-form form-control">
+
+                                                <label for="confirmPassword" aria-label="Confirm password">
+                                                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                                </label>
+
+                                                <input type="password" id="confirmPassword" name="confirmPassword"
+                                                    placeholder="Confirm password" autocomplete="new-password"
+                                                    aria-describedby="confirmPasswordError" required>
+
+                                                <button type="button" class="password-toggle"
+                                                    data-target="confirmPassword" aria-label="Show password"
+                                                    aria-controls="confirmPassword">
+
+                                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+
+                                            <small id="confirmPasswordError"
+                                                class="text-danger d-block mt-1 field-error" aria-live="polite"></small>
+                                        </div>
+                                    </div>
+
                                 </div>
 
-                                <div class="col-6">
-                                    <div class="auth-field">
-                                        <div class="input-form form-control">
-                                            <label for="registerLastName">
-                                                <i class="fa-regular fa-user"></i>
-                                            </label>
-                                            <input type="text" id="registerLastName" name="lastName"
-                                                placeholder="Last name" required>
-                                        </div>
-                                        <small class="text-danger d-block mt-1 field-error"></small>
-                                    </div>
-                                </div>
+                            </fieldset>
 
-                                <div class="col-12">
-                                    <div class="auth-field">
-                                        <div class="input-form form-control">
-                                            <label for="registerEmail">
-                                                <i class="fa-regular fa-envelope"></i>
-                                            </label>
-                                            <input type="email" id="registerEmail" name="email"
-                                                placeholder="Enter your email" required>
-                                        </div>
-                                        <small class="text-danger d-block mt-1 field-error"></small>
-                                    </div>
-                                </div>
-
-                                <div class="col-12">
-                                    <div class="auth-field">
-                                        <div class="input-form form-control">
-                                            <label for="registerPassword">
-                                                <i class="fa-solid fa-lock"></i>
-                                            </label>
-                                            <input type="password" id="registerPassword" name="password"
-                                                placeholder="Create password" minlength="8" required>
-
-                                            <button type="button" class="password-toggle"
-                                                data-target="registerPassword">
-                                                <i class="fa-regular fa-eye"></i>
-                                            </button>
-                                        </div>
-                                        <small class="text-danger d-block mt-1 field-error"></small>
-                                    </div>
-                                </div>
-
-                                <div class="col-12">
-                                    <div class="auth-field">
-                                        <div class="input-form form-control">
-                                            <label for="confirmPassword">
-                                                <i class="fa-solid fa-lock"></i>
-                                            </label>
-                                            <input type="password" id="confirmPassword" name="confirmPassword"
-                                                placeholder="Confirm password" required>
-
-                                            <button type="button" class="password-toggle" data-target="confirmPassword">
-                                                <i class="fa-regular fa-eye"></i>
-                                            </button>
-                                        </div>
-                                        <small class="text-danger d-block mt-1 field-error"></small>
-                                    </div>
-                                </div>
-
-                            </div>
-
+                            <!-- Privacy Agreement -->
                             <div class="auth-field">
-                                <label class="auth-checkbox auth-terms">
-                                    <input type="checkbox" name="agreeTerms" required>
+
+                                <label class="auth-checkbox auth-terms" for="agreeTerms">
+
+                                    <input type="checkbox" id="agreeTerms" name="agreeTerms"
+                                        aria-describedby="agreeTermsError" required>
+
                                     <span class="text-muted">
                                         I agree to the
-                                        <a href="/privacy-policy" target="_blank">Privacy Policy</a>
+                                        <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                                            Privacy Policy
+                                        </a>
                                         and
-                                        <a href="/terms-and-conditions" target="_blank">
+                                        <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">
                                             Terms & Conditions
                                         </a>.
                                     </span>
+
                                 </label>
-                                <small class="text-danger d-block mt-1 field-error"></small>
+
+                                <small id="agreeTermsError" class="text-danger d-block mt-1 field-error"
+                                    aria-live="polite"></small>
+
                             </div>
 
-                            <div class="auth-message" role="status" aria-live="polite"></div>
+                            <div class="auth-message" role="status" aria-live="polite">
+                            </div>
 
                             <button type="submit" class="doozoBtn1 w-100 auth-submit">
                                 Create Account
@@ -1233,18 +1313,22 @@
 
                         </form>
 
+                        <footer class="auth-switch">
+                            <p class="my-0">
+                                Already have an account?
+                                <button class="m-0 p-0 border-0 bg-transparent fw-bold" data-auth-action="login">
+                                    Login
+                                </button>
+                            </p>
+                        </footer>
 
-                        <p class="auth-switch">
-                            Already have an account?
-                            <a href="#" data-auth-action="login">Login</a>
-                        </p>
-
-                    </div>
+                    </section>
 
                 </div>
             </div>
         </div>
     </div>
+
 
     <!-- promotional offer  -->
     <div class="modal fade" id="promotionModal" tabindex="-1" aria-labelledby="promotionLabel" aria-hidden="true">
