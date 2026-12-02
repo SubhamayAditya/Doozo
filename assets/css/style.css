@@ -998,7 +998,7 @@ header.is-scrolled {
     aspect-ratio: 1/1;
     background-color: #F0EEED;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 5px;
 }
 
 .product-box .product-name {
@@ -1027,16 +1027,16 @@ header.is-scrolled {
 
 .product-rating i {
     color: var(--rating);
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .product-rating-number {
-    font-size: 14px;
+    font-size: 12px;
     margin-left: 10px;
 }
 
 .product-details-box .product-price {
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -1062,7 +1062,7 @@ header.is-scrolled {
 }
 
 .product-details-box:hover .product-img {
-    transform: scale(1.2);
+    transform: scale(1.08);
     transition: transform 0.2s ease-in-out;
 }
 
@@ -1079,15 +1079,17 @@ header.is-scrolled {
     background-color: var(--ink);
     color: #fff;
     border-radius: 62px;
-    height: 52px;
+    height: 40px;
     display: flex;
+    width: 58%;
     align-items: center;
     justify-content: center;
-    padding: 16px 54px;
+    padding: 16px;
     gap: 10px;
     margin: auto;
     z-index: 10;
     text-decoration: none;
+    font-size: 14px;
 }
 
 .product-details-box .add-to-cart:hover {
@@ -1161,10 +1163,10 @@ header.is-scrolled {
 }
 
 .btn-doozo {
-    padding: 16px;
+    padding: 10px 16px;
     border-radius: 62px;
     border: 1px solid #0000001A;
-    max-width: 218px;
+    max-width: 170px;
     font-weight: 500;
     display: flex;
     align-items: center;
@@ -2847,7 +2849,7 @@ input[type="number"] {
     }
 
     .product-details-box .product-price {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .section-heading-1 {
@@ -2855,7 +2857,8 @@ input[type="number"] {
     }
 
     .product-details-box .add-to-cart {
-        padding: 15px 30px;
+        padding: 15px;
+        width: 88%;
     }
 
     .productHeading {
@@ -3028,8 +3031,9 @@ input[type="number"] {
     }
 
     .product-details-box .add-to-cart {
-        height: 50px;
-        padding: 14px 24px;
+        height: 40px;
+        padding: 10px;
+        width: 74%;
     }
 
     .categoryBox {
@@ -3242,9 +3246,6 @@ input[type="number"] {
         justify-content: space-between;
     }
 
-    .product-img-box {
-        border-radius: 13px;
-    }
 
     .product-img-box,
     .product-details-box {
@@ -3256,7 +3257,7 @@ input[type="number"] {
     }
 
     .product-details-box .product-price {
-        font-size: 18px;
+        font-size: 16px;
         flex-wrap: wrap;
         gap: 5px;
     }
@@ -3266,7 +3267,7 @@ input[type="number"] {
     }
 
     .product-details-box .add-to-cart {
-        height: 42px;
+        height: 40px;
         padding: 12px 25px;
     }
 
@@ -3369,7 +3370,7 @@ input[type="number"] {
 
     .scroll-top {
         right: 6px;
-        bottom: 16px;
+        bottom: 60px;
         width: 42px;
         height: 42px;
         font-size: 16px;
@@ -3407,15 +3408,12 @@ input[type="number"] {
 
     .product-details-box .product-price .discount {
         padding: 4px;
-        font: 10px;
-    }
-
-    .product-img-box {
-        border-radius: 8px;
+        font-size: 10px;
     }
 
     .btn-doozo {
-        padding: 12px;
+        padding: 8px;
+        width: 150px;
     }
 
     .categoryBox {
