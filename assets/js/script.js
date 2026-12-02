@@ -572,6 +572,7 @@
     const $submitError = $("#reviewSubmitError");
     const $step1 = $("#reviewStep1");
     const $step2 = $("#reviewStep2");
+    const $modal = $("#makeReviewModal");
 
     const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
     const VIDEO_TYPES = ["video/mp4", "video/webm"];
@@ -762,7 +763,7 @@
       }
     });
 
-    $("#reviewNext").on("click", (e) => {
+    $("#reviewFormNext").on("click", (e) => {
       e.preventDefault();
       if (validateStep1()) showStep(2);
     });
@@ -823,9 +824,7 @@
         });
     });
 
-    $("#reviewDone").on("click", () => $("#reviewModal").modal("hide"));
-
-    $("#reviewModal").on("hidden.bs.modal", () => {
+    $modal.on("hidden.bs.modal", () => {
       $form[0].reset();
 
       $wrapper.removeClass("d-none").show();
@@ -1328,7 +1327,6 @@
   }
 
   // customer review list
-
   function customerReviewList() {
     const CONFIG = {
       dataUrl: "assets/js/customer-media.json",

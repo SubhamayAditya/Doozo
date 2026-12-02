@@ -3242,6 +3242,10 @@ input[type="number"] {
         min-height: 150px;
         padding: 20px;
     }
+
+    .review-media-slider.slick-slider {
+        width: 85%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
