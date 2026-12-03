@@ -2193,6 +2193,190 @@
       });
   }
 
+  // contact form validation
+  function initContact() {
+    const $form = $("#formContact");
+
+    if (!$form.length) return;
+
+    const $button = $("#contactSubmit");
+    const $message = $("#contactMessage");
+    const $charCount = $("#contactCharCount");
+
+    let messageTimer;
+    let submitTimer;
+
+    function validateField($input) {
+      const value = $input.val().trim();
+      const name = $input.attr("name");
+      const type = $input.attr("type");
+
+      let error = "";
+
+      if ($input.prop("required") && !value) {
+        error = "This field is required.";
+      }
+
+      if (!error && name === "name" && value.length < 2 && value) {
+        error = "Please enter at least 2 characters.";
+      }
+
+      if (!error && type === "email" && value) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(value)) {
+          error = "Please enter a valid email address.";
+        }
+      }
+
+      if (!error && name === "phone" && value) {
+        const phone = value.replace(/[\s()-]/g, "");
+
+        if (!/^\+?\d{8,15}$/.test(phone)) {
+          error = "Please enter a valid phone number.";
+        }
+      }
+
+      if (!error && name === "message" && value) {
+        if (value.length < 10) {
+          error = "Message must contain at least 10 characters.";
+        } else if (value.length > 1000) {
+          error = "Message cannot exceed 1000 characters.";
+        }
+      }
+
+      const $field = $input.closest(".auth-field");
+      const $error = $("#" + $input.attr("id") + "Error");
+
+      if (error) {
+        $field.removeClass("is-valid").addClass("is-invalid");
+        $error.text(error);
+        $input.attr("aria-invalid", "true");
+
+        return false;
+      }
+
+      $field.removeClass("is-invalid");
+      $error.text("");
+
+      $field.toggleClass("is-valid", !!value);
+
+      $input.attr("aria-invalid", "false");
+
+      return true;
+    }
+    $form.on("input blur", "input, textarea", function () {
+      const $input = $(this);
+      const $field = $input.closest(".auth-field");
+
+      if ($field.hasClass("is-invalid") || $field.hasClass("is-valid")) {
+        validateField($input);
+      }
+    });
+
+    $("#contactComment").on("input", function () {
+      $charCount.text(this.value.length);
+    });
+
+    $form.on("submit", function (e) {
+      e.preventDefault();
+
+      if ($button.prop("disabled")) return;
+
+      clearTimeout(messageTimer);
+      clearTimeout(submitTimer);
+
+      $message
+        .stop(true, true)
+        .hide()
+        .empty()
+        .removeClass("is-success is-error")
+        .prop("hidden", true);
+
+      let isValid = true;
+
+      $form.find("input[required], textarea[required]").each(function () {
+        if (!validateField($(this))) {
+          isValid = false;
+        }
+      });
+
+      if (!isValid) {
+        $form
+          .find(".is-invalid")
+          .first()
+          .find("input, textarea")
+          .first()
+          .trigger("focus");
+
+        return;
+      }
+
+      const originalText = $button.html();
+
+      $button.prop("disabled", true);
+
+      $button.html(`
+            <i class="fa-solid fa-spinner fa-spin"
+                aria-hidden="true"></i>
+            Sending...
+        `);
+
+      submitTimer = setTimeout(function () {
+        $button.prop("disabled", false);
+        $button.html(originalText);
+
+        $form[0].reset();
+
+        $form.find(".auth-field").removeClass("is-valid is-invalid");
+
+        $form.find("input, textarea").removeAttr("aria-invalid");
+
+        $form.find(".field-error").text("");
+
+        $charCount.text("0");
+
+        $message
+          .html(
+            `
+                    <i class="fa-solid fa-circle-check"
+                        aria-hidden="true"></i>
+                    Thank you! Our team will contact you soon.
+                `,
+          )
+          .removeClass("is-error")
+          .addClass("is-success")
+          .prop("hidden", false)
+          .stop(true, true)
+          .hide()
+          .fadeIn(300);
+
+        messageTimer = setTimeout(function () {
+          $message.fadeOut(300, function () {
+            $(this)
+              .empty()
+              .removeClass("is-success is-error")
+              .prop("hidden", true);
+          });
+        }, 5000);
+      }, 1000);
+    });
+
+    $form.on("reset", function () {
+      clearTimeout(messageTimer);
+
+      setTimeout(function () {
+        $form.find(".auth-field").removeClass("is-valid is-invalid");
+
+        $form.find(".field-error").text("");
+
+        $form.find("input, textarea").removeAttr("aria-invalid");
+
+        $charCount.text("0");
+      }, 0);
+    });
+  }
+
   //   Boot
   $(function () {
     [
@@ -2215,6 +2399,7 @@
       initReviewForm,
       reviewGallery,
       customerReviewList,
+      initContact,
     ].forEach((init) => {
       try {
         init();

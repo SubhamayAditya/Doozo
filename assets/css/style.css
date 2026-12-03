@@ -1818,7 +1818,7 @@ header.is-scrolled {
 .tab-button.is-active {
     color: #fff;
     font-weight: 600;
-    background-color: var(--accent-dark);
+    background-color: #aa2e00;
 }
 
 .tab-button.is-active::after {
@@ -2346,6 +2346,7 @@ input[type="number"] {
     border-color: #212529;
 }
 
+textarea,
 #reviewForm #reviewDescription {
     padding: 11px 13px;
     resize: none;
@@ -2871,6 +2872,59 @@ input[type="number"] {
     color: #a32c00;
 }
 
+.contactForm {
+    padding: 30px 20px;
+    background-color: #e6e6e6;
+    border-radius: 10px;
+}
+
+.policy-section,
+.contact-section {
+    padding-bottom: 130px;
+    background-color: #fff;
+}
+
+.contact-links a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.contact-links a:hover {
+    color: var(--accent-dark);
+}
+
+.contact-links i {
+    color: var(--accent-dark);
+}
+
+.policy-box {
+    max-width: 900px;
+    margin: auto;
+}
+
+.policy-box h3 {
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.policy-box p {
+    margin-bottom: 5px;
+}
+
+.policy-box li {
+    display: flex;
+    gap: 7px;
+}
+
+.policy-box li i {
+    color: var(--accent-dark);
+    margin-top: 5px;
+}
+
+.policy-box li::marker {
+    content: '';
+}
 
 /* ---------- Responsive ---------- */
 
@@ -3585,6 +3639,10 @@ input[type="number"] {
 
     .review-media-slider.slick-slider {
         width: 85%;
+    }
+
+    .contactForm {
+        padding: 10px;
     }
 }
 
