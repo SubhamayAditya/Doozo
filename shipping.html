@@ -34,7 +34,7 @@
                 <a class="navbar-brand" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
 
 
-                <div class="mobileDrawer" id="mainMenu" aria-label="Mobile menu">
+                <div class="mobileDrawer" id="mainMenu" role="region" aria-label="Mobile menu">
                     <div class="drawerHead">
                         <a class="navbar-brand m-0" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
                         <button type="button" class="drawerClose d-flex align-items-center justify-content-center"
@@ -62,11 +62,17 @@
                                     </li>
                                 </ul>
                             </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <a class="nav-link" href="about.html">About Us</a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="blogs.html">Blogs</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="orders.html">Orders</a>
+                            </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <a class="nav-link" href="contact.html">Contact Us</a>
                             </li>
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
@@ -145,7 +151,7 @@
                         </span>
                     </a>
                     <button class="btn p-0 position-relative" type="button" data-bs-toggle="modal"
-                        data-bs-target="#contactModal" aria-label="contact">
+                        data-bs-target="#contactModal" aria-label="Profile">
                         <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
                         <span class="menu-name text-dark">Profile</span>
                     </button>
@@ -217,7 +223,7 @@
                     <h3>Shipping From</h3>
                     <p>All domestic orders are shipped from Mumbai, Maharashtra, India.</p>
                     <h3>Cash on Delivery (COD)</h3>
-                    <p>DOOZO offers Cash on Delivery (COD) on eligible orders and locations. Availability and applicable
+                    <p>DOOZO<sup>®</sup> offers Cash on Delivery (COD) on eligible orders and locations. Availability and applicable
                         charges will be displayed during checkout.</p>
                     <h3>Order Tracking</h3>
                     <p>Once your package has been shipped, you will receive tracking details through the contact
@@ -250,9 +256,11 @@
                     <p>If a shipment is returned to us due to an incorrect address, refusal to accept the package,
                         repeated failed delivery attempts, or other reasons attributable to the customer, please contact
                         our support team for assistance regarding the next steps.</p>
-                    <p class="mb-4">For returns and refunds, please see our Return and Refund Policy.</p>
+                    <p>For returns and refunds, please see our Return and Refund Policy.</p>
 
-                    <strong class="fw-bold text-black">DOOZO<sup>®</sup></strong> — A Dhiya Fashion Brand
+                    <p class="mt-4">
+                        <strong class="fw-bold text-black">DOOZO<sup>®</sup></strong> — A Dhiya Fashion Brand
+                    </p>
                 </div>
             </div>
         </section>
@@ -310,7 +318,7 @@
                             <li><a href="contact.html">Contact Us</a></li>
                             <li><a href="faqs.html">FAQs</a></li>
                             <li><a href="shipping.html">Shipping Policy</a></li>
-                            <li><a href="returns.html">Returns Policy</a></li>
+                            <li><a href="return.html">Return Policy</a></li>
                             <li><a href="orders.html">Track Your Order</a></li>
                         </ul>
                     </nav>

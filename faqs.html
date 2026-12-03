@@ -34,7 +34,7 @@
                 <a class="navbar-brand" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
 
 
-                <div class="mobileDrawer" id="mainMenu" aria-label="Mobile menu">
+                <div class="mobileDrawer" id="mainMenu" role="region" aria-label="Mobile menu">
                     <div class="drawerHead">
                         <a class="navbar-brand m-0" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
                         <button type="button" class="drawerClose d-flex align-items-center justify-content-center"
@@ -62,11 +62,17 @@
                                     </li>
                                 </ul>
                             </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <a class="nav-link" href="about.html">About Us</a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="blogs.html">Blogs</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="orders.html">Orders</a>
+                            </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <a class="nav-link" href="contact.html">Contact Us</a>
                             </li>
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
@@ -182,14 +188,14 @@
                     <div class="col-lg-6">
                         <div class="d-flex h-100 align-items-center">
                             <p class="">
-                                Welcome to DOOZO — a DHIYA FASHION brand, where style meets comfort and quality. We're
+                                Welcome to DOOZO<sup>®</sup> — a DHIYA FASHION brand, where style meets comfort and quality. We're
                                 committed to making your shopping experience simple, enjoyable, and hassle-free. Whether
                                 you're exploring our latest cap collections, placing an order, or looking for
                                 information
                                 about shipping, returns, and payments, we're here to help. Browse through the frequently
                                 asked questions below to find quick answers to common queries and learn more about
                                 shopping
-                                with DOOZO.
+                                with DOOZO<sup>®</sup>.
                             </p>
                         </div>
                     </div>
@@ -289,7 +295,7 @@
                                     <div id="faqFive" class="accordion-collapse collapse"
                                         aria-labelledby="faqHeadingFive" data-bs-parent="#faqAccordion">
                                         <div class="accordion-body">
-                                            Yes. DOOZO offers Cash on Delivery (COD) on eligible orders and locations.
+                                            Yes. DOOZO<sup>®</sup> offers Cash on Delivery (COD) on eligible orders and locations.
                                             Availability and applicable charges will be displayed during checkout.
                                         </div>
                                     </div>
@@ -358,7 +364,7 @@
                             </div>
                         </div>
                         <div class="col-lg-6 mt-0">
-                            <div class="accordion" id="faqAccordion">
+                            <div class="accordion" id="faqAccordionSecondary">
 
                                 <!-- FAQ 9 -->
                                 <div class="accordion-item faq-box">
@@ -370,7 +376,7 @@
                                         </button>
                                     </h3>
                                     <div id="faqNine" class="accordion-collapse collapse"
-                                        aria-labelledby="faqHeadingNine" data-bs-parent="#faqAccordion">
+                                        aria-labelledby="faqHeadingNine" data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
                                             Please contact our customer support team as soon as possible after delivery
                                             with your order details and clear photos/videos of the product and
@@ -389,7 +395,7 @@
                                         </button>
                                     </h3>
                                     <div id="faqTen" class="accordion-collapse collapse" aria-labelledby="faqHeadingTen"
-                                        data-bs-parent="#faqAccordion">
+                                        data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
                                             Please refer to the size guide available on the relevant product page before
                                             placing your order. If you need further assistance, our support team can
@@ -408,9 +414,9 @@
                                         </button>
                                     </h3>
                                     <div id="faqEleven" class="accordion-collapse collapse"
-                                        aria-labelledby="faqHeadingEleven" data-bs-parent="#faqAccordion">
+                                        aria-labelledby="faqHeadingEleven" data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
-                                            Some DOOZO products may be released in limited quantities. If an item is out
+                                            Some DOOZO<sup>®</sup> products may be released in limited quantities. If an item is out
                                             of stock, check back later or follow our social media channels for updates
                                             on upcoming drops and restocks.
                                         </div>
@@ -423,13 +429,13 @@
                                         <button class="accordion-button collapsed" type="button"
                                             data-bs-toggle="collapse" data-bs-target="#faqTwelve" aria-expanded="false"
                                             aria-controls="faqTwelve">
-                                            Are DOOZO products available in limited quantities?
+                                            Are DOOZO<sup>®</sup> products available in limited quantities?
                                         </button>
                                     </h3>
                                     <div id="faqTwelve" class="accordion-collapse collapse"
-                                        aria-labelledby="faqHeadingTwelve" data-bs-parent="#faqAccordion">
+                                        aria-labelledby="faqHeadingTwelve" data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
-                                            Selected DOOZO drops may be produced in limited quantities. Product
+                                            Selected DOOZO<sup>®</sup> drops may be produced in limited quantities. Product
                                             availability and quantity may vary by design and collection.
                                         </div>
                                     </div>
@@ -445,7 +451,7 @@
                                         </button>
                                     </h3>
                                     <div id="faqThirteen" class="accordion-collapse collapse"
-                                        aria-labelledby="faqHeadingThirteen" data-bs-parent="#faqAccordion">
+                                        aria-labelledby="faqHeadingThirteen" data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
                                             If your order has not yet been shipped, contact our customer support team
                                             immediately with your order details. We will try to assist with the address
@@ -464,7 +470,7 @@
                                         </button>
                                     </h3>
                                     <div id="faqFourteen" class="accordion-collapse collapse"
-                                        aria-labelledby="faqHeadingFourteen" data-bs-parent="#faqAccordion">
+                                        aria-labelledby="faqHeadingFourteen" data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
                                             Yes. Once your order is successfully placed, you will receive an order
                                             confirmation through the contact details provided during checkout.
@@ -482,7 +488,7 @@
                                         </button>
                                     </h3>
                                     <div id="faqFifteen" class="accordion-collapse collapse"
-                                        aria-labelledby="faqHeadingFifteen" data-bs-parent="#faqAccordion">
+                                        aria-labelledby="faqHeadingFifteen" data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
                                             Delivery may occasionally be delayed due to courier operations, weather,
                                             holidays, high order volumes, or circumstances beyond our control. Please
@@ -501,10 +507,10 @@
                                         </button>
                                     </h3>
                                     <div id="faqSixteen" class="accordion-collapse collapse"
-                                        aria-labelledby="faqHeadingSixteen" data-bs-parent="#faqAccordion">
+                                        aria-labelledby="faqHeadingSixteen" data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
                                             We use third-party payment service providers and appropriate security
-                                            measures to process payments. DOOZO does not intentionally store your
+                                            measures to process payments. DOOZO<sup>®</sup> does not intentionally store your
                                             complete card or payment credentials.
                                         </div>
                                     </div>
@@ -516,11 +522,11 @@
                                         <button class="accordion-button collapsed" type="button"
                                             data-bs-toggle="collapse" data-bs-target="#faqSeventeen"
                                             aria-expanded="false" aria-controls="faqSeventeen">
-                                            How can I contact DOOZO?
+                                            How can I contact DOOZO<sup>®</sup>?
                                         </button>
                                     </h3>
                                     <div id="faqSeventeen" class="accordion-collapse collapse"
-                                        aria-labelledby="faqHeadingSeventeen" data-bs-parent="#faqAccordion">
+                                        aria-labelledby="faqHeadingSeventeen" data-bs-parent="#faqAccordionSecondary">
                                         <div class="accordion-body">
                                             For questions regarding orders, products, shipping, returns, or other
                                             assistance, please contact our customer support team through the contact
@@ -594,7 +600,7 @@
                             <li><a href="contact.html">Contact Us</a></li>
                             <li><a href="faqs.html">FAQs</a></li>
                             <li><a href="shipping.html">Shipping Policy</a></li>
-                            <li><a href="returns.html">Returns Policy</a></li>
+                            <li><a href="return.html">Return Policy</a></li>
                             <li><a href="orders.html">Track Your Order</a></li>
                         </ul>
                     </nav>

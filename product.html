@@ -34,7 +34,7 @@
                 <a class="navbar-brand" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
 
 
-                <div class="mobileDrawer" id="mainMenu" aria-label="Mobile menu">
+                <div class="mobileDrawer" id="mainMenu" role="region" aria-label="Mobile menu">
                     <div class="drawerHead">
                         <a class="navbar-brand m-0" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
                         <button type="button" class="drawerClose d-flex align-items-center justify-content-center"
@@ -62,11 +62,17 @@
                                     </li>
                                 </ul>
                             </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <a class="nav-link" href="about.html">About Us</a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="blogs.html">Blogs</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="orders.html">Orders</a>
+                            </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <a class="nav-link" href="contact.html">Contact Us</a>
                             </li>
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
@@ -546,7 +552,7 @@
                             </div>
                             <div>
                                 <div class="stars review-rating d-flex align-items-center"
-                                    aria-label="3.5 out of 5 stars">
+                                    role="img" aria-label="3.5 out of 5 stars">
                                     <i class="fas fa-star" aria-hidden="true"></i>
                                     <i class="fas fa-star" aria-hidden="true"></i>
                                     <i class="fas fa-star" aria-hidden="true"></i>
@@ -671,7 +677,7 @@
                             <li><a href="contact.html">Contact Us</a></li>
                             <li><a href="faqs.html">FAQs</a></li>
                             <li><a href="shipping.html">Shipping Policy</a></li>
-                            <li><a href="returns.html">Returns Policy</a></li>
+                            <li><a href="return.html">Return Policy</a></li>
                             <li><a href="orders.html">Track Your Order</a></li>
                         </ul>
                     </nav>
@@ -1085,7 +1091,7 @@
     </div>
 
     <!-- Customer Media Modal -->
-    <div class="modal fade review-modal" id="reviewModal" tabindex="-1" aria-labelledby="reviewModalLabel"
+    <div class="modal fade review-modal" id="reviewModal" tabindex="-1" aria-labelledby="reviewCustomer"
         aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered modal-xl">
@@ -1125,7 +1131,7 @@
                                 <span class="review-modal__eyebrow fw-bold" id="reviewRatingValue">
                                     5
                                 </span>
-                                <div class="review-modal__rating" id="reviewRating" aria-label="5 out of 5 stars">
+                                <div class="review-modal__rating" id="reviewRating" role="img" aria-label="5 out of 5 stars">
                                     ★★★★★
                                 </div>
                             </div>
@@ -1166,7 +1172,7 @@
 
     <!-- Customer Review Gallery Modal -->
     <div class="modal fade review-modal" id="customerGalleryModal" tabindex="-1"
-        aria-labelledby="customerGalleryModalLabel" aria-hidden="true">
+        aria-labelledby="customerGalleryCustomer" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-xl">
             <div class="modal-content review-modal__content">
 
@@ -1204,7 +1210,8 @@
                             <div class="review-modal__details-header d-flex align-items-center gap-2">
                                 <span class="review-modal__eyebrow fw-bold" id="customerGalleryRatingValue">5.0</span>
 
-                                <div class="review-modal__rating" id="customerGalleryRatingStars"></div>
+                                <div class="review-modal__rating" id="customerGalleryRatingStars" role="img"
+                                    aria-label="0 out of 5 stars"></div>
                             </div>
 
                             <div class="review-modal__customer">

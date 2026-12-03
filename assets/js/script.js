@@ -1775,7 +1775,9 @@
 
       $("#customerGalleryRatingValue").text(rating.toFixed(1));
 
-      $("#customerGalleryRatingStars").html(getStars(rating));
+      $("#customerGalleryRatingStars")
+        .html(getStars(rating))
+        .attr("aria-label", `${rating.toFixed(1)} out of 5 stars`);
 
       $("#customerGalleryDescription").text(review.description || "");
 

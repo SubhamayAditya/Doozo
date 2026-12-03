@@ -34,7 +34,7 @@
                 <a class="navbar-brand" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
 
 
-                <div class="mobileDrawer" id="mainMenu" aria-label="Mobile menu">
+                <div class="mobileDrawer" id="mainMenu" role="region" aria-label="Mobile menu">
                     <div class="drawerHead">
                         <a class="navbar-brand m-0" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
                         <button type="button" class="drawerClose d-flex align-items-center justify-content-center"
@@ -62,11 +62,17 @@
                                     </li>
                                 </ul>
                             </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <a class="nav-link" href="about.html">About Us</a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="blogs.html">Blogs</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="orders.html">Orders</a>
+                            </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <a class="nav-link" href="contact.html">Contact Us</a>
                             </li>
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
@@ -145,7 +151,7 @@
                         </span>
                     </a>
                     <button class="btn p-0 position-relative" type="button" data-bs-toggle="modal"
-                        data-bs-target="#contactModal" aria-label="contact">
+                        data-bs-target="#contactModal" aria-label="Profile">
                         <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
                         <span class="menu-name text-dark">Profile</span>
                     </button>
@@ -299,18 +305,18 @@
                                     401303
                                 </div>
                             </div>
-                            <p class="text-muted mt-2">
-                                For online queries, order assistance, product information, returns, exchanges, or
-                                general support, please reach out to our customer service team through WhatsApp or
-                                email.
-                            </p>
-                            <p>
-                                <strong> DOOZO<sup>®</sup></strong> — Built Different. Worn Different.
-                            </p>
-                            <p class="text-muted small">Thank you for choosing DOOZO. We appreciate your support and
-                                look
-                                forward to hearing from you.</p>
                         </div>
+                        <p class="text-muted mt-2">
+                            For online queries, order assistance, product information, returns, exchanges, or
+                            general support, please reach out to our customer service team through WhatsApp or
+                            email.
+                        </p>
+                        <p>
+                            <strong> DOOZO<sup>®</sup></strong> — Built Different. Worn Different.
+                        </p>
+                        <p class="text-muted small">Thank you for choosing DOOZO<sup>®</sup>. We appreciate your support and
+                            look
+                            forward to hearing from you.</p>
                     </div>
                 </div>
             </div>
@@ -369,7 +375,7 @@
                             <li><a href="contact.html">Contact Us</a></li>
                             <li><a href="faqs.html">FAQs</a></li>
                             <li><a href="shipping.html">Shipping Policy</a></li>
-                            <li><a href="returns.html">Returns Policy</a></li>
+                            <li><a href="return.html">Return Policy</a></li>
                             <li><a href="orders.html">Track Your Order</a></li>
                         </ul>
                     </nav>

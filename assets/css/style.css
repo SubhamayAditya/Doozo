@@ -2872,6 +2872,11 @@ textarea,
     color: #a32c00;
 }
 
+.section-faq .accordion-button::after {
+    transition: all 0.3s ease;
+}
+
+/* contact page  */
 .contactForm {
     padding: 30px 20px;
     background-color: #e6e6e6;
@@ -2895,8 +2900,11 @@ textarea,
 
 .contact-links i {
     color: var(--accent-dark);
+    min-width: 25px;
 }
 
+
+/* policy page  */
 .policy-box {
     max-width: 900px;
     margin: auto;
@@ -2912,6 +2920,11 @@ textarea,
     margin-bottom: 5px;
 }
 
+.policy-box ul,
+.policy-box ol {
+    padding-left: 12px;
+}
+
 .policy-box li {
     display: flex;
     gap: 7px;
@@ -2920,10 +2933,25 @@ textarea,
 .policy-box li i {
     color: var(--accent-dark);
     margin-top: 5px;
+    min-width: 20px;
 }
 
 .policy-box li::marker {
     content: '';
+}
+
+.policy-box li span {
+    display: flex;
+    min-width: 20px;
+    height: 20px;
+    background: var(--accent-dark);
+    font-size: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 600;
 }
 
 /* ---------- Responsive ---------- */
