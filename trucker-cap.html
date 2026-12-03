@@ -37,8 +37,9 @@
                 <div class="mobileDrawer" id="mainMenu" aria-label="Mobile menu">
                     <div class="drawerHead">
                         <a class="navbar-brand m-0" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
-                        <button type="button" class="drawerClose" id="menuClose" aria-label="Close menu">
-                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        <button type="button" class="drawerClose d-flex align-items-center justify-content-center"
+                            id="menuClose" aria-label="Close menu">
+                            <i aria-hidden="true" class="ph ph-x"></i>
                         </button>
                     </div>
                     <div class="drawerBody">
@@ -70,7 +71,7 @@
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
                             <button class="btn p-0 m-0" type="submit" aria-label="Search">
-                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                             <input class="form-control ms-3 p-0 bg-transparent border-0" type="search"
                                 placeholder="Search for caps" aria-label="Search" />
@@ -90,22 +91,22 @@
                 <div class="drawerScrim" id="menuScrim"></div>
 
                 <div class="d-flex align-items-center navLinks">
-                    <button class="btn d-lg-none d-block p-0" type="button" data-bs-toggle="modal"
+                    <button class="btn d-lg-none fs-5 d-block p-0" type="button" data-bs-toggle="modal"
                         data-bs-target="#searchBox" aria-label="Search">
-                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                     <a href="profile.html" aria-label="Profile" class="d-lg-flex d-none">
-                        <i class="fas fa-circle-user" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
                     </a>
                     <a href="cart.html" aria-label="Cart" class="position-relative d-lg-flex d-none">
-                        <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-bag" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
                             9
                             <span class="visually-hidden">Cart Items</span>
                         </span>
                     </a>
                     <a href="wishlist.html" aria-label="Wishlist" class="position-relative d-lg-flex d-none">
-                        <i class="fas fa-heart" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-heart" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
                             17
                             <span class="visually-hidden">Wishlisted Items</span>
@@ -118,30 +119,36 @@
         <nav class="navbar-mobile border-top d-lg-none bg-light" aria-label="Mobile">
             <div class="container">
                 <div class="mob-nav-box">
-                    <button class="navbar-toggler border-0" type="button" id="menuOpen" aria-controls="mainMenu"
-                        aria-expanded="false" aria-label="Open menu">
+                    <button class="navbar-toggler border-0 position-relative" type="button" id="menuOpen"
+                        aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
                         <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                        <span class="menu-name text-dark mt-1">Menu</span>
                     </button>
-                    <a href="./" aria-label="Home">
-                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <a href="./" class="position-relative" aria-label="Home">
+                        <i class="ph ph-house " aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Home</span>
                     </a>
                     <a href="cart.html" aria-label="Cart" class="position-relative">
-                        <i class="fas fa-bag-shopping" aria-hidden="true"></i>
-                        <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-black">
+                        <i class="ph-duotone ph-bag" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Bag</span>
+                        <span class="position-absolute start-100 translate-middle badge rounded-pill bg-black">
                             9
                             <span class="visually-hidden">Cart Items</span>
                         </span>
                     </a>
                     <a href="wishlist.html" aria-label="Wishlist" class="position-relative">
-                        <i class="fas fa-heart" aria-hidden="true"></i>
-                        <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-black">
+                        <i class="ph-duotone ph-heart" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Wishlist</span>
+                        <span class="position-absolute start-100 translate-middle badge rounded-pill bg-black">
                             17
                             <span class="visually-hidden">Wishlisted Items</span>
                         </span>
                     </a>
-                    <a href="profile.html" aria-label="Profile">
-                        <i class="fas fa-circle-user" aria-hidden="true"></i>
-                    </a>
+                    <button class="btn p-0 position-relative" type="button" data-bs-toggle="modal"
+                        data-bs-target="#loginModal" aria-label="login">
+                        <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Profile</span>
+                    </button>
                 </div>
             </div>
         </nav>
@@ -215,14 +222,14 @@
                                 </a>
                                 <div class="cart-btn">
                                     <a href="cart.html" class="add-to-cart">
-                                        <i class="fa fa-bag-shopping" aria-hidden="true"></i>
+                                        <i class="fa fa-bag-shopping"></i>
                                         Add to bag
                                     </a>
                                 </div>
                             </div>
                             <a href="product.html" class="product-link">
-                                <h2 class="product-name mt-3">Rockstar Trucker</h2>
-                                <div class="reviews-box d-flex align-items-center my-2">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
                                     <div class="product-rating" aria-hidden="true">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -260,8 +267,8 @@
                                 </div>
                             </div>
                             <a href="product-not-stock.html" class="product-link">
-                                <h2 class="product-name mt-3">Player by Passion</h2>
-                                <div class="reviews-box d-flex align-items-center my-2">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Player by Passion</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
                                     <div class="product-rating" aria-hidden="true">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -303,8 +310,8 @@
                                 </div>
                             </div>
                             <a href="product.html" class="product-link">
-                                <h2 class="product-name mt-3">Rockstar Trucker</h2>
-                                <div class="reviews-box d-flex align-items-center my-2">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
                                     <div class="product-rating" aria-hidden="true">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -346,8 +353,8 @@
                                 </div>
                             </div>
                             <a href="product.html" class="product-link">
-                                <h2 class="product-name mt-3">Rockstar Trucker</h2>
-                                <div class="reviews-box d-flex align-items-center my-2">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
                                     <div class="product-rating" aria-hidden="true">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -391,8 +398,8 @@
                                 </div>
                             </div>
                             <a href="product.html" class="product-link">
-                                <h2 class="product-name mt-3">Rockstar Trucker</h2>
-                                <div class="reviews-box d-flex align-items-center my-2">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
                                     <div class="product-rating" aria-hidden="true">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -434,8 +441,8 @@
                                 </div>
                             </div>
                             <a href="product.html" class="product-link">
-                                <h2 class="product-name mt-3">Rockstar Trucker</h2>
-                                <div class="reviews-box d-flex align-items-center my-2">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
                                     <div class="product-rating" aria-hidden="true">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -479,8 +486,8 @@
                                 </div>
                             </div>
                             <a href="product.html" class="product-link">
-                                <h2 class="product-name mt-3">Rockstar Trucker</h2>
-                                <div class="reviews-box d-flex align-items-center my-2">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
                                     <div class="product-rating" aria-hidden="true">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -500,6 +507,7 @@
                             </a>
                         </article>
                     </div>
+
                     <!-- 8th product -->
                     <div class="col-6 col-md-4 col-lg-3 product-box">
                         <article class="mx-auto product-details-box position-relative">
@@ -521,8 +529,96 @@
                                 </div>
                             </div>
                             <a href="product.html" class="product-link">
-                                <h2 class="product-name mt-3">Rockstar Trucker</h2>
-                                <div class="reviews-box d-flex align-items-center my-2">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
+                                    <div class="product-rating" aria-hidden="true">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <div class="product-rating-number text-black-50">
+                                        <span class="text-black">3</span> / 5
+                                    </div>
+                                </div>
+                                <div class="product-price">
+                                    <span class="new-price text-dark">₹899</span>
+                                    <span class="old-price">₹1,299</span>
+                                    <span class="discount">30% OFF</span>
+                                </div>
+                            </a>
+                        </article>
+                    </div>
+
+                    <!-- 9th product -->
+                    <div class="col-6 col-md-4 col-lg-3 product-box">
+                        <article class="mx-auto product-details-box position-relative">
+                            <div class="sale">
+                                <div class="tag">
+                                    Sale
+                                </div>
+                                <span></span>
+                            </div>
+                            <div class="product-img-box overflow-hidden position-relative">
+                                <a href="product.html">
+                                    <img src="assets/images/products/Rockstar Trucker/Rockstar_02.png"
+                                        alt="Rockstar Trucker" class="product-img w-100 h-100 object-fit-contain"
+                                        loading="lazy" width="300" height="300" />
+                                </a>
+                                <div class="cart-btn">
+                                    <a href="cart.html" class="add-to-cart">
+                                        <i class="fa fa-bag-shopping"></i>
+                                        Add to bag
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="product.html" class="product-link">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
+                                    <div class="product-rating" aria-hidden="true">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <div class="product-rating-number text-black-50">
+                                        <span class="text-black">3</span> / 5
+                                    </div>
+                                </div>
+                                <div class="product-price">
+                                    <span class="new-price text-dark">₹899</span>
+                                    <span class="old-price">₹1,299</span>
+                                    <span class="discount">30% OFF</span>
+                                </div>
+                            </a>
+                        </article>
+                    </div>
+
+                    <!-- 10th product -->
+                    <div class="col-6 col-md-4 col-lg-3 product-box">
+                        <article class="mx-auto product-details-box position-relative">
+                            <div class="new">
+                                <div class="tag">New Arrival</div>
+                                <span></span>
+                            </div>
+                            <div class="product-img-box overflow-hidden position-relative">
+                                <a href="product.html">
+                                    <img src="assets/images/products/Rockstar Trucker/Rockstar_02.png"
+                                        alt="Rockstar Trucker" class="product-img w-100 h-100 object-fit-contain"
+                                        loading="lazy" width="300" height="300" />
+                                </a>
+                                <div class="cart-btn">
+                                    <a href="cart.html" class="add-to-cart">
+                                        <i class="fa fa-bag-shopping"></i>
+                                        Add to bag
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="product.html" class="product-link">
+                                <h2 class="product-name mt-1 mt-lg-3 mb-0 mb-lg-2 ">Rockstar Trucker</h2>
+                                <div class="reviews-box d-flex align-items-center my-0">
                                     <div class="product-rating" aria-hidden="true">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -583,7 +679,7 @@
                                         class="form-control px-0 border-0 shadow-none"
                                         placeholder="Enter your email address" autocomplete="email" required>
                                 </div>
-                                <button type="submit" class="btn-doozo btn shadow-none subscBtn bg-white">
+                                <button type="submit" class="w-100 btn-doozo btn shadow-none subscBtn bg-white">
                                     Subscribe to Newsletter
                                 </button>
                             </form>
@@ -809,7 +905,7 @@
                 <div class="modal-body">
                     <form class="navSearch mx-0" role="search">
                         <button class="btn p-0 m-0" type="submit" aria-label="Search">
-                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
                         <input class="form-control ms-3 p-0 bg-transparent border-0" type="search"
                             placeholder="Type here..." aria-label="Search" />
@@ -818,7 +914,7 @@
             </div>
         </div>
     </div>
-
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="assets/js/jQuery.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/slick.min.js"></script>

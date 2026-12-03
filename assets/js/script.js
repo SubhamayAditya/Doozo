@@ -675,90 +675,57 @@
     if (!tabBox) return;
 
     const tabList = tabBox.querySelector(".tab-list");
-    const panelsContainer = tabBox.querySelector(".tab-panels");
     const buttons = Array.from(tabBox.querySelectorAll(".tab-button"));
     const panels = Array.from(tabBox.querySelectorAll(".tab-panel"));
-    if (!tabList || !panelsContainer || !buttons.length || !panels.length)
-      return;
 
-    const desktopQuery = window.matchMedia("(min-width: 992px)");
-    let activeName = "features";
+    if (!tabList || !buttons.length || !panels.length) return;
 
-    const panelFor = (name) => tabBox.querySelector(`[data-panel="${name}"]`);
+    const panelFor = (name) =>
+      panels.find((panel) => panel.dataset.panel === name);
 
-    function setDesktopLayout() {
-      panelsContainer.style.display = "";
-      panels.forEach((panel) => {
-        panelsContainer.appendChild(panel);
-        panel.setAttribute("role", "tabpanel");
-      });
+    function activate(name) {
       buttons.forEach((button) => {
-        button.setAttribute("role", "tab");
-        button.removeAttribute("aria-expanded");
-      });
-    }
+        const selected = button.dataset.tab === name;
 
-    function setMobileLayout() {
-      buttons.forEach((button) => {
-        const name = button.dataset.tab;
-        const panel = panelFor(name);
-        button.setAttribute("role", "button");
-        button.setAttribute("aria-expanded", String(name === activeName));
-        tabList.appendChild(button);
-        if (panel) {
-          tabList.appendChild(panel);
-          panel.setAttribute("role", "region");
-        }
-      });
-    }
-
-    function activate(name, allowToggle) {
-      activeName =
-        allowToggle && !desktopQuery.matches && activeName === name
-          ? null
-          : name;
-
-      buttons.forEach((button) => {
-        const selected = button.dataset.tab === activeName;
         button.classList.toggle("is-active", selected);
-        button.setAttribute("aria-selected", String(selected));
-        if (!desktopQuery.matches) {
-          button.setAttribute("aria-expanded", String(selected));
-        }
+        button.setAttribute("aria-expanded", String(selected));
       });
 
       panels.forEach((panel) => {
-        const selected = panel.dataset.panel === activeName;
+        const selected = panel.dataset.panel === name;
+
         panel.classList.toggle("is-active", selected);
         panel.hidden = !selected;
       });
     }
 
-    buttons.forEach((button, i) => {
-      button.addEventListener("click", () =>
-        activate(button.dataset.tab, true),
-      );
+    buttons.forEach((button) => {
+      const name = button.dataset.tab;
+      const panel = panelFor(name);
 
-      button.addEventListener("keydown", (event) => {
-        if (!desktopQuery.matches) return;
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (!panel) return;
 
-        event.preventDefault();
-        const dir = event.key === "ArrowRight" ? 1 : -1;
-        const target = buttons[(i + dir + buttons.length) % buttons.length];
-        activate(target.dataset.tab, false);
-        target.focus();
+      const panelId = panel.id || `product-panel-${name}`;
+      panel.id = panelId;
+
+      button.setAttribute("aria-controls", panelId);
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("role", "button");
+
+      tabList.appendChild(button);
+      tabList.appendChild(panel);
+
+      panel.setAttribute("role", "region");
+      panel.setAttribute("aria-labelledby", button.id || "");
+
+      button.addEventListener("click", () => {
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+
+        activate(isOpen ? null : name);
       });
     });
 
-    function updateLayout() {
-      if (desktopQuery.matches) setDesktopLayout();
-      else setMobileLayout();
-      activate(activeName || buttons[0].dataset.tab, false);
-    }
-
-    desktopQuery.addEventListener("change", updateLayout);
-    updateLayout();
+    activate(buttons[0].dataset.tab);
   }
 
   //   Quantity stepper

@@ -37,8 +37,9 @@
                 <div class="mobileDrawer" id="mainMenu" aria-label="Mobile menu">
                     <div class="drawerHead">
                         <a class="navbar-brand m-0" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
-                        <button type="button" class="drawerClose" id="menuClose" aria-label="Close menu">
-                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        <button type="button" class="drawerClose d-flex align-items-center justify-content-center"
+                            id="menuClose" aria-label="Close menu">
+                            <i aria-hidden="true" class="ph ph-x"></i>
                         </button>
                     </div>
                     <div class="drawerBody">
@@ -70,7 +71,7 @@
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
                             <button class="btn p-0 m-0" type="submit" aria-label="Search">
-                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                             <input class="form-control ms-3 p-0 bg-transparent border-0" type="search"
                                 placeholder="Search for caps" aria-label="Search" />
@@ -90,22 +91,22 @@
                 <div class="drawerScrim" id="menuScrim"></div>
 
                 <div class="d-flex align-items-center navLinks">
-                    <button class="btn d-lg-none d-block p-0" type="button" data-bs-toggle="modal"
+                    <button class="btn d-lg-none fs-5 d-block p-0" type="button" data-bs-toggle="modal"
                         data-bs-target="#searchBox" aria-label="Search">
-                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                     <a href="profile.html" aria-label="Profile" class="d-lg-flex d-none">
-                        <i class="fas fa-circle-user" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
                     </a>
                     <a href="cart.html" aria-label="Cart" class="position-relative d-lg-flex d-none">
-                        <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-bag" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
                             9
                             <span class="visually-hidden">Cart Items</span>
                         </span>
                     </a>
                     <a href="wishlist.html" aria-label="Wishlist" class="position-relative d-lg-flex d-none">
-                        <i class="fas fa-heart" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-heart" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
                             17
                             <span class="visually-hidden">Wishlisted Items</span>
@@ -118,30 +119,36 @@
         <nav class="navbar-mobile border-top d-lg-none bg-light" aria-label="Mobile">
             <div class="container">
                 <div class="mob-nav-box">
-                    <button class="navbar-toggler border-0" type="button" id="menuOpen" aria-controls="mainMenu"
-                        aria-expanded="false" aria-label="Open menu">
+                    <button class="navbar-toggler border-0 position-relative" type="button" id="menuOpen"
+                        aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
                         <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                        <span class="menu-name text-dark mt-1">Menu</span>
                     </button>
-                    <a href="./" aria-label="Home">
-                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <a href="./" class="position-relative" aria-label="Home">
+                        <i class="ph ph-house " aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Home</span>
                     </a>
                     <a href="cart.html" aria-label="Cart" class="position-relative">
-                        <i class="fas fa-bag-shopping" aria-hidden="true"></i>
-                        <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-black">
+                        <i class="ph-duotone ph-bag" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Bag</span>
+                        <span class="position-absolute start-100 translate-middle badge rounded-pill bg-black">
                             9
                             <span class="visually-hidden">Cart Items</span>
                         </span>
                     </a>
                     <a href="wishlist.html" aria-label="Wishlist" class="position-relative">
-                        <i class="fas fa-heart" aria-hidden="true"></i>
-                        <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-black">
+                        <i class="ph-duotone ph-heart" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Wishlist</span>
+                        <span class="position-absolute start-100 translate-middle badge rounded-pill bg-black">
                             17
                             <span class="visually-hidden">Wishlisted Items</span>
                         </span>
                     </a>
-                    <a href="profile.html" aria-label="Profile">
-                        <i class="fas fa-circle-user" aria-hidden="true"></i>
-                    </a>
+                    <button class="btn p-0 position-relative" type="button" data-bs-toggle="modal"
+                        data-bs-target="#loginModal" aria-label="login">
+                        <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Profile</span>
+                    </button>
                 </div>
             </div>
         </nav>
@@ -193,200 +200,337 @@
                         </div>
                     </div>
                 </div>
-                <div class="row mt-4 justify-content-center">
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                How do I place an order?
-                            </h2>
-                            <div class="answer">
-                                Browse our collections, select your favorite products, add them to your cart, and follow
-                                the checkout instructions to complete your purchase.
+
+                <div class=" mt-5 justify-content-center">
+                    <div class="row g-3">
+                        <div class="col-lg-6 mt-0">
+                            <div class="accordion" id="faqAccordion">
+                                <!-- FAQ 1 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingOne">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                                            How do I place an order?
+                                        </button>
+                                    </h3>
+                                    <div id="faqOne" class="accordion-collapse collapse show"
+                                        aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Browse our collections, select your favorite products, add them to your
+                                            cart, and follow the checkout instructions to complete your purchase.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 2 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingTwo">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false"
+                                            aria-controls="faqTwo">
+                                            Can I cancel or change my order?
+                                        </button>
+                                    </h3>
+                                    <div id="faqTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo"
+                                        data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Orders may be edited or canceled before they are shipped. Please contact our
+                                            customer support team as soon as possible. Once an order has been shipped,
+                                            changes or cancellations may no longer be possible.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 3 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingThree">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false"
+                                            aria-controls="faqThree">
+                                            How can I track my order?
+                                        </button>
+                                    </h3>
+                                    <div id="faqThree" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Use our Track Order page and enter your order ID and email address to check
+                                            your order status and shipment updates.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 4 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingFour">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false"
+                                            aria-controls="faqFour">
+                                            What payment methods do you accept?
+                                        </button>
+                                    </h3>
+                                    <div id="faqFour" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingFour" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            We accept major credit and debit cards, UPI, digital wallets, and other
+                                            payment options available at checkout.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 5 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingFive">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqFive" aria-expanded="false"
+                                            aria-controls="faqFive">
+                                            Do you offer Cash on Delivery (COD)?
+                                        </button>
+                                    </h3>
+                                    <div id="faqFive" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingFive" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Yes. DOOZO offers Cash on Delivery (COD) on eligible orders and locations.
+                                            Availability and applicable charges will be displayed during checkout.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 6 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingSix">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqSix" aria-expanded="false"
+                                            aria-controls="faqSix">
+                                            How long will my order take to arrive?
+                                        </button>
+                                    </h3>
+                                    <div id="faqSix" class="accordion-collapse collapse" aria-labelledby="faqHeadingSix"
+                                        data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Delivery timelines may vary depending on your location, product
+                                            availability, and courier service. The estimated delivery timeline will be
+                                            shown during checkout or in your order/shipping updates.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 7 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingSeven">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqSeven" aria-expanded="false"
+                                            aria-controls="faqSeven">
+                                            Do you ship internationally?
+                                        </button>
+                                    </h3>
+                                    <div id="faqSeven" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingSeven" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            We currently ship to select regions. Please refer to our Shipping Policy for
+                                            available destinations, shipping charges, and delivery timelines.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 8 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingEight">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqEight" aria-expanded="false"
+                                            aria-controls="faqEight">
+                                            Can I return or exchange a product?
+                                        </button>
+                                    </h3>
+                                    <div id="faqEight" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingEight" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Returns and exchanges are available for eligible products subject to our
+                                            Returns & Exchanges Policy. Please review the policy for eligibility,
+                                            timelines, and applicable conditions.
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+
                             </div>
                         </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                Can I cancel or change my order?
-                            </h2>
-                            <div class="answer">
-                                Orders may be edited or canceled before they are shipped. Please contact our customer
-                                support team as soon as possible. Once an order has been shipped, changes or
-                                cancellations may no longer be possible.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                How can I track my order?
-                            </h2>
-                            <div class="answer">
-                                A: Use our Track Order page and enter your order ID and email address to check your
-                                order status and shipment updates.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                What payment methods do you accept?
-                            </h2>
-                            <div class="answer">
-                                We accept major credit and debit cards, UPI, digital wallets, and other payment options
-                                available at checkout.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                Do you offer Cash on Delivery (COD)?
-                            </h2>
-                            <div class="answer">
-                                Yes. DOOZO offers Cash on Delivery (COD) on eligible orders and locations. Availability
-                                and applicable charges will be displayed during checkout.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                How long will my order take to arrive?
-                            </h2>
-                            <div class="answer">
-                                Delivery timelines may vary depending on your location, product availability, and
-                                courier service. The estimated delivery timeline will be shown during checkout or in
-                                your order/shipping updates.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                Do you ship internationally?
-                            </h2>
-                            <div class="answer">
-                                We currently ship to select regions. Please refer to our Shipping Policy for available
-                                destinations, shipping charges, and delivery timelines.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                Can I return or exchange a product?
-                            </h2>
-                            <div class="answer">
-                                Returns and exchanges are available for eligible products subject to our Returns &
-                                Exchanges Policy. Please review the policy for eligibility, timelines, and applicable
-                                conditions.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                What should I do if I receive a damaged or incorrect product?
-                            </h2>
-                            <div class="answer">
-                                Please contact our customer support team as soon as possible after delivery with your
-                                order details and clear photos/videos of the product and packaging. Our team will review
-                                the issue and assist you accordingly.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                How do I choose the right size?
-                            </h2>
-                            <div class="answer">
-                                Please refer to the size guide available on the relevant product page before placing
-                                your order. If you need further assistance, our support team can help you choose the
-                                appropriate size.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                What if the product I want is out of stock?
-                            </h2>
-                            <div class="answer">
-                                Some DOOZO products may be released in limited quantities. If an item is out of stock,
-                                check back later or follow our social media channels for updates on upcoming drops and
-                                restocks.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                Are DOOZO products available in limited quantities?
-                            </h2>
-                            <div class="answer">
-                                Selected DOOZO drops may be produced in limited quantities. Product availability and
-                                quantity may vary by design and collection.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                Can I modify my shipping address after placing an order?
-                            </h2>
-                            <div class="answer">
-                                If your order has not yet been shipped, contact our customer support team immediately
-                                with your order details. We will try to assist with the address update, subject to the
-                                order-processing status.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                Will I receive an order confirmation?
-                            </h2>
-                            <div class="answer">
-                                Yes. Once your order is successfully placed, you will receive an order confirmation
-                                through the contact details provided during checkout.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                What happens if my order is delayed?
-                            </h2>
-                            <div class="answer">
-                                Delivery may occasionally be delayed due to courier operations, weather, holidays, high
-                                order volumes, or circumstances beyond our control. Please use our Track Order page for
-                                the latest available updates.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                Is my payment information secure?
-                            </h2>
-                            <div class="answer">
-                                We use third-party payment service providers and appropriate security measures to
-                                process payments. DOOZO does not intentionally store your complete card or payment
-                                credentials.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="faq-box">
-                            <h2 class="question m-0 lh-base">
-                                How can I contact DOOZO?
-                            </h2>
-                            <div class="answer">
-                                For questions regarding orders, products, shipping, returns, or other assistance, please
-                                contact our customer support team through the contact details provided on our website.
+                        <div class="col-lg-6 mt-0">
+                            <div class="accordion" id="faqAccordion">
+
+                                <!-- FAQ 9 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingNine">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqNine" aria-expanded="false"
+                                            aria-controls="faqNine">
+                                            What should I do if I receive a damaged or incorrect product?
+                                        </button>
+                                    </h3>
+                                    <div id="faqNine" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingNine" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Please contact our customer support team as soon as possible after delivery
+                                            with your order details and clear photos/videos of the product and
+                                            packaging. Our team will review the issue and assist you accordingly.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 10 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingTen">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqTen" aria-expanded="false"
+                                            aria-controls="faqTen">
+                                            How do I choose the right size?
+                                        </button>
+                                    </h3>
+                                    <div id="faqTen" class="accordion-collapse collapse" aria-labelledby="faqHeadingTen"
+                                        data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Please refer to the size guide available on the relevant product page before
+                                            placing your order. If you need further assistance, our support team can
+                                            help you choose the appropriate size.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 11 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingEleven">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqEleven" aria-expanded="false"
+                                            aria-controls="faqEleven">
+                                            What if the product I want is out of stock?
+                                        </button>
+                                    </h3>
+                                    <div id="faqEleven" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingEleven" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Some DOOZO products may be released in limited quantities. If an item is out
+                                            of stock, check back later or follow our social media channels for updates
+                                            on upcoming drops and restocks.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 12 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingTwelve">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqTwelve" aria-expanded="false"
+                                            aria-controls="faqTwelve">
+                                            Are DOOZO products available in limited quantities?
+                                        </button>
+                                    </h3>
+                                    <div id="faqTwelve" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingTwelve" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Selected DOOZO drops may be produced in limited quantities. Product
+                                            availability and quantity may vary by design and collection.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 13 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingThirteen">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqThirteen"
+                                            aria-expanded="false" aria-controls="faqThirteen">
+                                            Can I modify my shipping address after placing an order?
+                                        </button>
+                                    </h3>
+                                    <div id="faqThirteen" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingThirteen" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            If your order has not yet been shipped, contact our customer support team
+                                            immediately with your order details. We will try to assist with the address
+                                            update, subject to the order-processing status.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 14 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingFourteen">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqFourteen"
+                                            aria-expanded="false" aria-controls="faqFourteen">
+                                            Will I receive an order confirmation?
+                                        </button>
+                                    </h3>
+                                    <div id="faqFourteen" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingFourteen" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Yes. Once your order is successfully placed, you will receive an order
+                                            confirmation through the contact details provided during checkout.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 15 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingFifteen">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqFifteen" aria-expanded="false"
+                                            aria-controls="faqFifteen">
+                                            What happens if my order is delayed?
+                                        </button>
+                                    </h3>
+                                    <div id="faqFifteen" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingFifteen" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Delivery may occasionally be delayed due to courier operations, weather,
+                                            holidays, high order volumes, or circumstances beyond our control. Please
+                                            use our Track Order page for the latest available updates.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 16 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingSixteen">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqSixteen" aria-expanded="false"
+                                            aria-controls="faqSixteen">
+                                            Is my payment information secure?
+                                        </button>
+                                    </h3>
+                                    <div id="faqSixteen" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingSixteen" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            We use third-party payment service providers and appropriate security
+                                            measures to process payments. DOOZO does not intentionally store your
+                                            complete card or payment credentials.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FAQ 17 -->
+                                <div class="accordion-item faq-box">
+                                    <h3 class="accordion-header" id="faqHeadingSeventeen">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#faqSeventeen"
+                                            aria-expanded="false" aria-controls="faqSeventeen">
+                                            How can I contact DOOZO?
+                                        </button>
+                                    </h3>
+                                    <div id="faqSeventeen" class="accordion-collapse collapse"
+                                        aria-labelledby="faqHeadingSeventeen" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            For questions regarding orders, products, shipping, returns, or other
+                                            assistance, please contact our customer support team through the contact
+                                            details provided on our website.
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
                             </div>
                         </div>
                     </div>
@@ -417,7 +561,7 @@
                                         class="form-control px-0 border-0 shadow-none"
                                         placeholder="Enter your email address" autocomplete="email" required>
                                 </div>
-                                <button type="submit" class="btn-doozo btn shadow-none subscBtn bg-white">
+                                <button type="submit" class="w-100 btn-doozo btn shadow-none subscBtn bg-white">
                                     Subscribe to Newsletter
                                 </button>
                             </form>
@@ -643,7 +787,7 @@
                 <div class="modal-body">
                     <form class="navSearch mx-0" role="search">
                         <button class="btn p-0 m-0" type="submit" aria-label="Search">
-                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
                         <input class="form-control ms-3 p-0 bg-transparent border-0" type="search"
                             placeholder="Type here..." aria-label="Search" />
@@ -652,7 +796,7 @@
             </div>
         </div>
     </div>
-
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="assets/js/jQuery.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/slick.min.js"></script>

@@ -14,36 +14,9 @@
     --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-@font-face {
-    font-family: 'Satoshi';
-    src: url('../font/Satoshi-Regular.otf') format('opentype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&display=swap');
 
-@font-face {
-    font-family: 'Satoshi';
-    src: url('../font/Satoshi-Medium.otf') format('opentype');
-    font-weight: 500;
-    font-display: swap;
-}
 
-@font-face {
-    font-family: 'Satoshi';
-    src: url('../font/Satoshi-Bold.otf') format('opentype');
-    font-weight: 700;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'IntegralCF';
-    src: url('../font/Fontspring-DEMO-integralcf-bold.otf') format('opentype');
-    font-weight: 700;
-    font-display: swap;
-}
-
-/* Global Scrollbar Styling */
 
 
 ::-webkit-scrollbar-thumb {
@@ -72,7 +45,7 @@ html {
 }
 
 body {
-    font-family: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: "Inter", sans-serif;
     color: var(--text);
     background: #fff;
     line-height: 1.6;
@@ -102,10 +75,9 @@ main {
 }
 
 .section-heading {
-    font-family: 'IntegralCF', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    font-weight: 700;
+    font-family: "Oswald", sans-serif;
+    font-weight: 800;
     font-size: 48px;
-    letter-spacing: 2px;
     line-height: 1.15;
     margin-bottom: 24px;
 }
@@ -151,6 +123,7 @@ header.is-scrolled {
 .navbar {
     min-height: var(--header-h);
     padding: 0;
+    box-shadow: 0px 0px 9px #717171;
 }
 
 .navbar .container-fluid {
@@ -308,6 +281,7 @@ header.is-scrolled {
     text-decoration: none;
     transition: background .2s, color .2s;
     background: #eaeaea;
+    font-size: 22px;
 }
 
 .mob-nav-box a:hover,
@@ -315,7 +289,7 @@ header.is-scrolled {
 .navLinks a:hover,
 .navLinks button:hover {
     background: var(--surface);
-    color: var(--accent);
+    color: var(--accent-dark);
 }
 
 .mobileDrawer {
@@ -345,11 +319,19 @@ header.is-scrolled {
     box-shadow: 0 -6px 24px rgba(0, 0, 0, .1);
 }
 
+.navbar-mobile button,
+.navbar-mobile a {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+}
+
 .mob-nav-box {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 5px 0;
+    padding-bottom: 15px;
 }
 
 .drawer-mobile-bottom a {
@@ -358,17 +340,34 @@ header.is-scrolled {
     justify-content: center;
     width: 40px;
     height: 40px;
-    border: 1px solid var(--accent-dark);
+    border: 1px solid var(--ink);
     border-radius: 50%;
     transition: background .2s, border-color .2s;
     text-decoration: none;
-    color: var(--accent-dark);
-    background-color: #0000001A;
+    color: #fff;
+    background-color: var(--ink);
 }
 
 .drawer-mobile-bottom a:hover {
     background-color: var(--accent-dark);
-    color: var(--line);
+    border-color: var(--accent-dark);
+    color: #fff;
+}
+
+.menu-name {
+    position: absolute;
+    top: 31px;
+    font-size: 13px;
+}
+
+.navbar-mobile .badge,
+.navbar .badge {
+    padding: 3px 7px;
+    font-size: 12px;
+}
+
+.navbar-mobile {
+    box-shadow: 0px 0px 9px #717171;
 }
 
 /* ---------- Search modal ---------- */
@@ -1003,7 +1002,7 @@ header.is-scrolled {
 
 .product-box .product-name {
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: capitalize;
     color: var(--ink);
     text-decoration: none;
@@ -1078,7 +1077,7 @@ header.is-scrolled {
     border: none;
     background-color: var(--ink);
     color: #fff;
-    border-radius: 62px;
+    border-radius: 10px;
     height: 40px;
     display: flex;
     width: 58%;
@@ -1162,9 +1161,10 @@ header.is-scrolled {
     background-color: #4caf50;
 }
 
+.btn-doozo1,
 .btn-doozo {
     padding: 10px 16px;
-    border-radius: 62px;
+    border-radius: 10px;
     border: 1px solid #0000001A;
     max-width: 170px;
     font-weight: 500;
@@ -1177,6 +1177,11 @@ header.is-scrolled {
     background-color: #fff;
 }
 
+.btn-doozo1 {
+    min-height: 52px;
+}
+
+.btn-doozo1:hover,
 .btn-doozo:hover {
     background-color: var(--text);
     color: var(--accent);
@@ -1647,7 +1652,7 @@ header.is-scrolled {
     gap: 10px;
     background: #fff;
     padding: 7px 12px;
-    border-radius: 62px;
+    border-radius: 10px;
     height: unset;
     font-size: 20px;
 }
@@ -1714,7 +1719,8 @@ header.is-scrolled {
 
 .paginationBox {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 20px;
     align-items: center;
 }
 
@@ -1722,20 +1728,25 @@ header.is-scrolled {
     display: flex;
     align-items: center;
     gap: 5px;
-    border: 1px solid #0000001A;
+    border: 1px solid #000000;
     border-radius: 5px;
     padding: 5px 10px;
     height: 40px;
+    color: #fff;
+    background-color: #000;
 }
 
 .paginationBox button:disabled {
     background-color: var(--muted) !important;
     color: #fff !important;
+    border: var(--muted) !important;
+    ;
     opacity: 0.5;
 }
 
 .paginationBox button:hover {
     background-color: var(--accent-dark);
+    border: 1px solid var(--accent-dark);
     color: #fff;
 }
 
@@ -1760,43 +1771,79 @@ header.is-scrolled {
     margin-top: 48px;
 }
 
-.tab-list {
-    display: flex;
-    border-bottom: 1px solid #dedede;
-    justify-content: space-between;
-}
-
-.tab-button {
-    position: relative;
-    min-height: 48px;
-    padding: 12px 24px;
-    border: 0;
-    background: transparent;
-    color: #696969;
-    font-weight: 600;
-}
 
 .tab-button:hover {
     color: var(--accent-dark);
 }
 
+.tab-box {
+    margin-top: 12px;
+}
+
+.tab-list {
+    display: block;
+    border: none;
+}
+
+.tab-button {
+    position: relative;
+    color: var(--ink);
+    font-weight: 600;
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: 1px solid #F0F0F0;
+    text-align: left;
+    border-radius: 10px;
+    background-color: #F0F0F0;
+    margin-top: 10px;
+}
+
 .tab-button::after {
-    content: "";
     position: absolute;
-    right: 5px;
-    bottom: -1px;
-    left: 5px;
-    height: 3px;
+    content: "+";
+    right: 16px;
+    bottom: auto;
+    left: auto;
+    top: 50%;
+    width: auto;
+    height: auto;
     background: transparent;
+    transform: translateY(-50%);
+    font-size: 30px;
+    font-weight: 400;
 }
 
 .tab-button.is-active {
-    color: var(--accent-dark);
+    color: #fff;
     font-weight: 600;
+    background-color: var(--accent-dark);
 }
 
 .tab-button.is-active::after {
-    background: #171717;
+    content: "−";
+    background: transparent;
+}
+
+.tab-panels {
+    display: contents;
+}
+
+.tab-panel {
+    border: none;
+    border-top: 0;
+    border-bottom: 0;
+    margin-bottom: 10px;
+    margin-top: 5px;
+    box-shadow: 0px 0px 10px #bbb;
+    border-radius: 10px;
+    padding: 18px 16px;
+
+}
+
+.tab-panel:last-child {
+    border-bottom: none;
 }
 
 .tab-panel {
@@ -1818,6 +1865,7 @@ header.is-scrolled {
 
 .tab-list button {
     width: 100%;
+    text-align: start;
 }
 
 .product-gallery {
@@ -1996,10 +2044,9 @@ header.is-scrolled {
 }
 
 .productHeading {
-    font-weight: 700;
+    font-weight: 800;
     font-size: 40px;
-    font-family: 'IntegralCF', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    letter-spacing: 2px;
+    font-family: "Oswald", sans-serif;
 }
 
 .single-product-detail-box .product-price {
@@ -2042,7 +2089,7 @@ header.is-scrolled {
     height: 52px;
     width: 180px;
     justify-content: space-between;
-    border-radius: 62px;
+    border-radius: 10px;
     overflow: hidden;
 }
 
@@ -2088,10 +2135,27 @@ input[type="number"] {
     appearance: textfield;
 }
 
+.product-trust-badge {
+    background-color: #fff2ed;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+.product-trust-badge span {
+    font-size: 30px;
+    margin-bottom: -20px;
+    display: inline-block;
+}
+
+.trust-title {
+    font-size: 12px;
+    font-weight: 500;
+}
+
 .doozoBtn1 {
     color: #fff;
     background-color: #000;
-    border-radius: 62px;
+    border-radius: 10px;
     display: flex;
     flex-grow: 1;
     text-align: center;
@@ -2789,23 +2853,24 @@ input[type="number"] {
 
 .faq-box {
     box-shadow: 5px 5px 10px #bbb;
-    border-radius: 10px;
+    border-radius: 6px;
     overflow: hidden;
     height: stretch;
-    margin-top: 15px;
+    margin-top: 20px;
 }
 
+.faq-box .accordion-header .accordion-button,
 .faq-box .question {
-    padding: 8px 15px;
+    padding: 12px 15px;
     background: #ddd;
-    font-size: 20px;
     font-weight: 600;
+    box-shadow: none;
 }
 
-.faq-box .answer {
-    padding: 8px 10px;
-    color: var(--muted);
+.accordion-button:not(.collapsed) {
+    color: #a32c00;
 }
+
 
 /* ---------- Responsive ---------- */
 
@@ -3144,71 +3209,7 @@ input[type="number"] {
         font-size: 30px;
     }
 
-    .tab-box {
-        margin-top: 12px;
-    }
 
-    .tab-list {
-        display: block;
-        border: none;
-    }
-
-    .tab-button {
-        display: block;
-        width: 100%;
-        min-height: 52px;
-        padding: 14px 16px;
-        border: 1px solid #F0F0F0;
-        text-align: left;
-        border-radius: 40px;
-        background-color: #F0F0F0;
-        margin-top: 10px;
-    }
-
-    .tab-button::after {
-        content: "+";
-        right: 16px;
-        bottom: auto;
-        left: auto;
-        top: 50%;
-        width: auto;
-        height: auto;
-        background: transparent;
-        transform: translateY(-50%);
-        font-size: 30px;
-        font-weight: 400;
-    }
-
-    .tab-button.is-active {
-        color: #fff;
-        font-weight: 500;
-        background-color: var(--accent-dark);
-    }
-
-    .tab-button.is-active::after {
-        content: "−";
-        background: transparent;
-    }
-
-    .tab-panels {
-        display: contents;
-    }
-
-    .tab-panel {
-        border: none;
-        border-top: 0;
-        border-bottom: 0;
-        margin-bottom: 10px;
-        margin-top: 5px;
-        box-shadow: 0px 0px 10px #bbb;
-        border-radius: 10px;
-        padding: 18px 16px;
-
-    }
-
-    .tab-panel:last-child {
-        border-bottom: none;
-    }
 
     .review-image-box {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3350,7 +3351,6 @@ input[type="number"] {
 @media(max-width:575.98px) {
     .section-heading {
         font-size: 30px;
-        letter-spacing: 1px;
     }
 
     .navSearch {

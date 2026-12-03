@@ -32,12 +32,12 @@
             <div class="container-fluid">
                 <a class="navbar-brand" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
 
-
                 <div class="mobileDrawer" id="mainMenu" aria-label="Mobile menu">
                     <div class="drawerHead">
                         <a class="navbar-brand m-0" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
-                        <button type="button" class="drawerClose" id="menuClose" aria-label="Close menu">
-                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        <button type="button" class="drawerClose d-flex align-items-center justify-content-center"
+                            id="menuClose" aria-label="Close menu">
+                            <i aria-hidden="true" class="ph ph-x"></i>
                         </button>
                     </div>
                     <div class="drawerBody">
@@ -69,7 +69,8 @@
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
                             <button class="btn p-0 m-0" type="submit" aria-label="Search">
-                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
                             </button>
                             <input class="form-control ms-3 p-0 bg-transparent border-0" type="search"
                                 placeholder="Search for caps" aria-label="Search" />
@@ -89,23 +90,23 @@
                 <div class="drawerScrim" id="menuScrim"></div>
 
                 <div class="d-flex align-items-center navLinks">
-                    <button class="btn d-lg-none d-block p-0" type="button" data-bs-toggle="modal"
+                    <button class="btn d-lg-none fs-5 d-block p-0" type="button" data-bs-toggle="modal"
                         data-bs-target="#searchBox" aria-label="Search">
-                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                     <button class="btn d-lg-flex d-none p-0" type="button" data-bs-toggle="modal"
                         data-bs-target="#loginModal" aria-label="login">
-                        <i class="fas fa-circle-user" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
                     </button>
                     <a href="cart.html" aria-label="Cart" class="position-relative d-lg-flex d-none">
-                        <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-bag" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
                             9
                             <span class="visually-hidden">Cart Items</span>
                         </span>
                     </a>
                     <a href="wishlist.html" aria-label="Wishlist" class="position-relative d-lg-flex d-none">
-                        <i class="fas fa-heart" aria-hidden="true"></i>
+                        <i class="ph-duotone ph-heart" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
                             17
                             <span class="visually-hidden">Wishlisted Items</span>
@@ -118,30 +119,35 @@
         <nav class="navbar-mobile border-top d-lg-none bg-light" aria-label="Mobile">
             <div class="container">
                 <div class="mob-nav-box">
-                    <button class="navbar-toggler border-0" type="button" id="menuOpen" aria-controls="mainMenu"
-                        aria-expanded="false" aria-label="Open menu">
+                    <button class="navbar-toggler border-0 position-relative" type="button" id="menuOpen"
+                        aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
                         <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                        <span class="menu-name text-dark mt-1">Menu</span>
                     </button>
-                    <a href="./" aria-label="Home">
-                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <a href="./" class="position-relative" aria-label="Home">
+                        <i class="ph ph-house " aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Home</span>
                     </a>
                     <a href="cart.html" aria-label="Cart" class="position-relative">
-                        <i class="fas fa-bag-shopping" aria-hidden="true"></i>
-                        <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-black">
+                        <i class="ph-duotone ph-bag" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Bag</span>
+                        <span class="position-absolute start-100 translate-middle badge rounded-pill bg-black">
                             9
                             <span class="visually-hidden">Cart Items</span>
                         </span>
                     </a>
                     <a href="wishlist.html" aria-label="Wishlist" class="position-relative">
-                        <i class="fas fa-heart" aria-hidden="true"></i>
-                        <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-black">
+                        <i class="ph-duotone ph-heart" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Wishlist</span>
+                        <span class="position-absolute start-100 translate-middle badge rounded-pill bg-black">
                             17
                             <span class="visually-hidden">Wishlisted Items</span>
                         </span>
                     </a>
-                    <button class="btn p-0" type="button" data-bs-toggle="modal" data-bs-target="#loginModal"
-                        aria-label="login">
-                        <i class="fas fa-circle-user" aria-hidden="true"></i>
+                    <button class="btn p-0 position-relative" type="button" data-bs-toggle="modal"
+                        data-bs-target="#loginModal" aria-label="login">
+                        <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
+                        <span class="menu-name text-dark">Login</span>
                     </button>
                 </div>
             </div>
@@ -792,7 +798,7 @@
                                         class="form-control px-0 border-0 shadow-none"
                                         placeholder="Enter your email address" autocomplete="email" required>
                                 </div>
-                                <button type="submit" class="btn-doozo btn shadow-none subscBtn bg-white">
+                                <button type="submit" class="w-100 btn-doozo btn shadow-none subscBtn bg-white">
                                     Subscribe to Newsletter
                                 </button>
                             </form>
@@ -1018,7 +1024,7 @@
                 <div class="modal-body">
                     <form class="navSearch mx-0" role="search">
                         <button class="btn p-0 m-0" type="submit" aria-label="Search">
-                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
                         <input class="form-control ms-3 p-0 bg-transparent border-0" type="search"
                             placeholder="Type here..." aria-label="Search" />
@@ -1045,10 +1051,10 @@
                     <!-- LOGIN SECTION -->
                     <section class="auth-panel auth-panel--login" aria-labelledby="loginModalLabel">
 
-                        <header class="auth-modal__header">
+                        <div class="auth-modal__header">
                             <h2 id="loginModalLabel">Welcome Back!</h2>
                             <p>Login to continue your journey with Doozo.</p>
-                        </header>
+                        </div>
 
                         <form id="loginForm" novalidate aria-label="Login form">
 
@@ -1120,17 +1126,18 @@
 
                         <div class="auth-social" role="group" aria-label="Social login options">
 
-                            <button type="button" class="btn btn-doozo shadow-none border-1 border-black w-50 fs-5"
-                                aria-label="Continue with Google">
+                            <button type="button" class="btn btn-doozo1 shadow-none border-1 border-black w-50 fs-5"
+                                aria-label="Continue with Google" title="Continue with Google">
 
                                 <i class="fa-brands fa-google" aria-hidden="true"></i>
                             </button>
 
-                            <button type="button" class="btn btn-doozo shadow-none border-1 border-black w-50 fs-5"
-                                aria-label="Continue with Apple">
+                            <button type="button" class="btn btn-doozo1 shadow-none border-1 border-black w-50 fs-5"
+                                aria-label="Continue with Apple" title="Continue with Apple">
 
                                 <i class="fa-brands fa-apple" aria-hidden="true"></i>
                             </button>
+
 
                         </div>
 
@@ -1150,10 +1157,10 @@
                     <section class="auth-panel auth-panel--register" aria-labelledby="registerModalLabel"
                         aria-hidden="true">
 
-                        <header class="auth-modal__header">
+                        <div class="auth-modal__header">
                             <h2 id="registerModalLabel">Create Account</h2>
                             <p>Join Doozo and discover something new.</p>
-                        </header>
+                        </div>
 
                         <form id="registerForm" novalidate aria-label="Registration form">
 
@@ -1362,7 +1369,7 @@
                                 </div>
 
                                 <div class="d-flex gap-2 mt-2">
-                                    <button type="button" class="btn btn-doozo shadow-none border-1 border-black w-50"
+                                    <button type="button" class="btn btn-doozo1 shadow-none border-1 border-black w-50"
                                         data-bs-dismiss="modal">
                                         <i class="fa-solid fa-arrow-left me-2"></i>
                                         Maybe Later
@@ -1384,7 +1391,7 @@
             </div>
         </div>
     </div>
-
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="assets/js/jQuery.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/slick.min.js"></script>
