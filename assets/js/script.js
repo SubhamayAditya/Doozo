@@ -2379,6 +2379,39 @@
     });
   }
 
+  // cart counter
+  function cartCounter() {
+    $(".cart-item-right").each(function () {
+      const $counter = $(this);
+      const $wrapper = $counter.closest(".d-flex");
+      const $price = $wrapper.find(".cartItemPrice");
+      const $quantity = $counter.find('input[type="number"]');
+
+      // Store original price
+      const originalPrice =
+        parseFloat(
+          $price.attr("data-price") || $price.text().replace(/[^\d.]/g, ""),
+        ) || 0;
+
+      $price.attr("data-price", originalPrice);
+
+      function updatePrice() {
+        let qty = parseInt($quantity.val(), 10) || 1;
+        qty = Math.max(1, qty);
+
+        $quantity.val(qty);
+
+        const totalPrice = originalPrice * qty;
+
+        $price.text("₹" + totalPrice.toLocaleString("en-IN"));
+      }
+
+      $quantity.on("input change", updatePrice);
+
+      updatePrice();
+    });
+  }
+
   //   Boot
   $(function () {
     [
@@ -2402,6 +2435,7 @@
       reviewGallery,
       customerReviewList,
       initContact,
+      cartCounter,
     ].forEach((init) => {
       try {
         init();
