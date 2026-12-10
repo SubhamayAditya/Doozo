@@ -2412,6 +2412,39 @@
     });
   }
 
+  // move to wishlist button
+  function moveToWishlist() {
+    const $checkboxes = $('input[name="moveToWishList"]');
+    const $wishlistBtn = $(".wshlstBttn-1");
+
+    function toggleWishlistButton() {
+      const isChecked = $checkboxes.is(":checked");
+
+      $wishlistBtn.toggle(isChecked);
+    }
+
+    // Check when checkbox state changes
+    $checkboxes.on("change", toggleWishlistButton);
+
+    // Initial state
+    toggleWishlistButton();
+  }
+
+  // wishlist toggle
+  function productWishlist() {
+    $(document).on("click", ".product-wishlist", function () {
+      const $icon = $(this).find("i");
+
+      $icon.toggleClass("far fas");
+
+      const isAdded = $icon.hasClass("fas");
+
+      $(this).attr(
+        "aria-label",
+        isAdded ? "Remove from wishlist" : "Add to wishlist",
+      );
+    });
+  }
   //   Boot
   $(function () {
     [
@@ -2436,6 +2469,8 @@
       customerReviewList,
       initContact,
       cartCounter,
+      moveToWishlist,
+      productWishlist,
     ].forEach((init) => {
       try {
         init();

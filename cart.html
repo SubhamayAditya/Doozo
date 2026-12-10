@@ -9,12 +9,12 @@
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/css/slick.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" />
     <link rel="icon" type="image/x-icon" href="assets/images/Icons/favicon.png" />
 
     <link rel="stylesheet" href="assets/css/style.css" />
 
-    <title>Your Cart | Orders, Shipping &amp; Returns | DOOZO</title>
+    <title>Your Cart | DOOZO</title>
     <meta name="description"
         content="Find answers to common DOOZO questions about orders, payments, shipping, returns, product sizing, and customer support." />
     <link rel="canonical" href="./faqs.html" />
@@ -32,7 +32,6 @@
         <nav class="navbar navbar-expand-lg bg-light" aria-label="Main">
             <div class="container-fluid">
                 <a class="navbar-brand" href="./"><img src="assets/images/Icons/logo.png" alt="DOOZO" /></a>
-
 
                 <div class="mobileDrawer" id="mainMenu" role="region" aria-label="Mobile menu">
                     <div class="drawerHead">
@@ -74,6 +73,11 @@
                             <li class="nav-item d-block d-lg-none">
                                 <a class="nav-link" href="contact.html">Contact Us</a>
                             </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <button class="nav-link">
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                    Logout</button>
+                            </li>
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
                             <button class="btn p-0 m-0" type="submit" aria-label="Search">
@@ -107,14 +111,14 @@
                     <a href="cart.html" aria-label="Cart" class="position-relative d-lg-flex d-none">
                         <i class="ph-duotone ph-bag" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
-                            9
+                            4
                             <span class="visually-hidden">Cart Items</span>
                         </span>
                     </a>
                     <a href="wishlist.html" aria-label="Wishlist" class="position-relative d-lg-flex d-none">
                         <i class="ph-duotone ph-heart" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
-                            17
+                            5
                             <span class="visually-hidden">Wishlisted Items</span>
                         </span>
                     </a>
@@ -131,7 +135,7 @@
                         <span class="menu-name text-dark mt-1">Menu</span>
                     </button>
                     <a href="./" class="position-relative" aria-label="Home">
-                        <i class="ph ph-house " aria-hidden="true"></i>
+                        <i class="ph ph-house" aria-hidden="true"></i>
                         <span class="menu-name text-dark">Home</span>
                     </a>
                     <a href="cart.html" aria-label="Cart" class="position-relative">
@@ -150,11 +154,10 @@
                             <span class="visually-hidden">Wishlisted Items</span>
                         </span>
                     </a>
-                    <button class="btn p-0 position-relative" type="button" data-bs-toggle="modal"
-                        data-bs-target="#loginModal" aria-label="login">
-                        <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
+                    <a href="profile.html" class="position-relative" aria-label="Profile">
+                        <i class="ph ph-house " aria-hidden="true"></i>
                         <span class="menu-name text-dark">Profile</span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </nav>
@@ -181,33 +184,35 @@
         <!-- section cart  -->
         <section class="cart-section">
             <div class="container">
-                <h1 class="section-heading text-lg-center mb-3 mb-lg-4">
-                    Your Cart
-                </h1>
+                <h1 class="section-heading text-lg-center mb-3 mb-lg-4">Your Cart</h1>
 
                 <div class="row">
                     <div class="col-lg-6 col-xl-7">
                         <div class="cartBox">
-                            <div class="cart-item">
+                            <button class="btn-doozo1 wshlstBttn-1 mb-3 mx-0 shadow-none">
+                                <i class="ph-bold ph-arrow-left me-2"></i>
+                                Move to wishlist
+                            </button>
+                            <div class="cart-item position-relative">
                                 <a href="product.html" class="cart-img">
                                     <img src="assets/images/products/product/Passion.png" alt="Product image"
-                                        loading="lazy" class="w-100 h-100 object-fit-cover">
+                                        loading="lazy" class="w-100 h-100 object-fit-cover" />
                                 </a>
-                                <div class="flex-1  w-100 ">
+                                <div class="flex-1 w-100">
                                     <div class="cart-item-left d-flex flex-column justify-content-between h-100">
                                         <div>
-                                            <div class="d-flex  justify-content-between">
+                                            <div class="d-flex justify-content-between">
                                                 <h2 class="text-ellipsis flex-1 mb-0">
-                                                    <a href="product.html">
-                                                        Player by Passion
-                                                    </a>
+                                                    <a href="product.html"> Player by Passion </a>
                                                 </h2>
                                                 <button
                                                     class="cart-item-right text-danger p-0 border-0 bg-transparent dlt-btn">
                                                     <i class="ph-bold ph-trash"></i>
                                                 </button>
                                             </div>
-                                            <p class="m-0 text-muted"><strong>Price:</strong> ₹899</p>
+                                            <p class="m-0 text-muted">
+                                                <strong>Price:</strong> ₹899
+                                            </p>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-end">
                                             <div class="price cartItemPrice">₹899</div>
@@ -220,7 +225,7 @@
 
                                                 <label class="visually-hidden">Quantity</label>
 
-                                                <input type="number" name="quantity" min="1" value="1">
+                                                <input type="number" name="quantity" min="1" value="1" />
 
                                                 <button type="button" class="quantity-plus"
                                                     aria-label="Increase quantity">
@@ -230,30 +235,33 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="form-check position-absolute start-0 top-0">
+                                    <input type="checkbox" name="moveToWishList" id="cart001"
+                                        class="form-check-input border-1 border-secondary" />
+                                </div>
                             </div>
 
-                            <div class="cart-item">
+                            <div class="cart-item position-relative">
                                 <a href="product.html" class="cart-img">
                                     <img src="assets/images/products/Rockstar Trucker/Rockstar_02.png"
                                         alt="Rockstar Trucker image" loading="lazy"
-                                        class="w-100 h-100 object-fit-cover">
+                                        class="w-100 h-100 object-fit-cover" />
                                 </a>
-                                <div class="flex-1  w-100 ">
+                                <div class="flex-1 w-100">
                                     <div class="cart-item-left d-flex flex-column justify-content-between h-100">
                                         <div>
-                                            <div class="d-flex  justify-content-between">
+                                            <div class="d-flex justify-content-between">
                                                 <h2 class="text-ellipsis flex-1 mb-0">
-                                                    <a href="product.html">
-
-                                                        Rockstar Trucker
-                                                    </a>
+                                                    <a href="product.html"> Rockstar Trucker </a>
                                                 </h2>
                                                 <button
                                                     class="cart-item-right text-danger p-0 border-0 bg-transparent dlt-btn">
                                                     <i class="ph-bold ph-trash"></i>
                                                 </button>
                                             </div>
-                                            <p class="m-0 text-muted"><strong>Price:</strong> ₹899</p>
+                                            <p class="m-0 text-muted">
+                                                <strong>Price:</strong> ₹899
+                                            </p>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-end">
                                             <div class="price cartItemPrice">₹899</div>
@@ -266,7 +274,7 @@
 
                                                 <label class="visually-hidden">Quantity</label>
 
-                                                <input type="number" name="quantity" min="1" value="1">
+                                                <input type="number" name="quantity" min="1" value="1" />
 
                                                 <button type="button" class="quantity-plus"
                                                     aria-label="Increase quantity">
@@ -276,28 +284,32 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="form-check position-absolute start-0 top-0">
+                                    <input type="checkbox" name="moveToWishList" id="cart002"
+                                        class="form-check-input border-1 border-secondary" />
+                                </div>
                             </div>
 
-                            <div class="cart-item">
+                            <div class="cart-item position-relative">
                                 <a href="product.html" class="cart-img">
                                     <img src="assets/images/products/product/Passion.png" alt="Product image"
-                                        loading="lazy" class="w-100 h-100 object-fit-cover">
+                                        loading="lazy" class="w-100 h-100 object-fit-cover" />
                                 </a>
-                                <div class="flex-1  w-100 ">
+                                <div class="flex-1 w-100">
                                     <div class="cart-item-left d-flex flex-column justify-content-between h-100">
                                         <div>
-                                            <div class="d-flex  justify-content-between">
+                                            <div class="d-flex justify-content-between">
                                                 <h2 class="text-ellipsis flex-1 mb-0">
-                                                    <a href="product.html">
-                                                        Player by Passion
-                                                    </a>
+                                                    <a href="product.html"> Player by Passion </a>
                                                 </h2>
                                                 <button
                                                     class="cart-item-right text-danger p-0 border-0 bg-transparent dlt-btn">
                                                     <i class="ph-bold ph-trash"></i>
                                                 </button>
                                             </div>
-                                            <p class="m-0 text-muted"><strong>Price:</strong> ₹899</p>
+                                            <p class="m-0 text-muted">
+                                                <strong>Price:</strong> ₹899
+                                            </p>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-end">
                                             <div class="price cartItemPrice">₹899</div>
@@ -310,7 +322,7 @@
 
                                                 <label class="visually-hidden">Quantity</label>
 
-                                                <input type="number" name="quantity" min="1" value="1">
+                                                <input type="number" name="quantity" min="1" value="1" />
 
                                                 <button type="button" class="quantity-plus"
                                                     aria-label="Increase quantity">
@@ -320,30 +332,33 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="form-check position-absolute start-0 top-0">
+                                    <input type="checkbox" name="moveToWishList" id="cart003"
+                                        class="form-check-input border-1 border-secondary" />
+                                </div>
                             </div>
 
-                            <div class="cart-item">
+                            <div class="cart-item position-relative">
                                 <a href="product.html" class="cart-img">
                                     <img src="assets/images/products/Rockstar Trucker/Rockstar_02.png"
                                         alt="Rockstar Trucker image" loading="lazy"
-                                        class="w-100 h-100 object-fit-cover">
+                                        class="w-100 h-100 object-fit-cover" />
                                 </a>
-                                <div class="flex-1  w-100 ">
+                                <div class="flex-1 w-100">
                                     <div class="cart-item-left d-flex flex-column justify-content-between h-100">
                                         <div>
-                                            <div class="d-flex  justify-content-between">
+                                            <div class="d-flex justify-content-between">
                                                 <h2 class="text-ellipsis flex-1 mb-0">
-                                                    <a href="product.html">
-
-                                                        Rockstar Trucker
-                                                    </a>
+                                                    <a href="product.html"> Rockstar Trucker </a>
                                                 </h2>
                                                 <button
                                                     class="cart-item-right text-danger p-0 border-0 bg-transparent dlt-btn">
                                                     <i class="ph-bold ph-trash"></i>
                                                 </button>
                                             </div>
-                                            <p class="m-0 text-muted"><strong>Price:</strong> ₹899</p>
+                                            <p class="m-0 text-muted">
+                                                <strong>Price:</strong> ₹899
+                                            </p>
                                         </div>
                                         <div class="d-flex justify-content-between align-items-end">
                                             <div class="price cartItemPrice">₹899</div>
@@ -356,7 +371,7 @@
 
                                                 <label class="visually-hidden">Quantity</label>
 
-                                                <input type="number" name="quantity" min="1" value="1">
+                                                <input type="number" name="quantity" min="1" value="1" />
 
                                                 <button type="button" class="quantity-plus"
                                                     aria-label="Increase quantity">
@@ -365,28 +380,34 @@
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                                <div class="form-check position-absolute start-0 top-0">
+                                    <input type="checkbox" name="moveToWishList" id="cart004"
+                                        class="form-check-input border-1 border-secondary" />
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-6 col-xl-5">
-                        <div class="cartBox ">
+                        <div class="cartBox">
                             <h3 class="order-head">Order Summary</h3>
 
                             <div class="calculation-box">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="text-muted">Total MRP</span> <strong>₹1,299</strong>
+                                    <span class="text-muted">Total MRP</span>
+                                    <strong>₹1,299</strong>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="text-muted">Discount on MRP</span> <strong class="text-success">-
-                                        ₹300</strong>
+                                    <span class="text-muted">Discount on MRP</span>
+                                    <strong class="text-success">- ₹300</strong>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="text-muted">Coupon Discount</span> <strong class="text-success">-
-                                        ₹100</strong>
+                                    <span class="text-muted">Coupon Discount</span>
+                                    <strong class="text-success">- ₹100</strong>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="text-muted">Platform Fee</span> <strong>₹30</strong>
+                                    <span class="text-muted">Platform Fee</span>
+                                    <strong>₹30</strong>
                                 </div>
                                 <div class="d-flex justify-content-between border-top pt-3 align-items-center">
                                     <span class="">Total</span> <strong>₹929</strong>
@@ -402,13 +423,11 @@
             </div>
         </section>
         <!-- section cart end -->
-
-
     </main>
 
     <footer class="siteFooter">
         <div class="container">
-            <div class="row g-4 ">
+            <div class="row g-4">
                 <div class="col-md-4 col-lg-3 col-6 footUl text-start text-md-start">
                     <h3 class="mb-4">Shop</h3>
                     <nav aria-label="Shop">
@@ -476,18 +495,19 @@
                                     fill="none"></rect>
                                 <path
                                     d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z"
-                                    fill="#0071CE"
-                                    style="fill:#0071CE;fill:color(display-p3 0.0000 0.4431 0.8078);fill-opacity:1;">
-                                </path>
+                                    fill="#0071CE" style="
+                      fill: #0071ce;
+                      fill: color(display-p3 0 0.4431 0.8078);
+                      fill-opacity: 1;
+                    "></path>
                                 <path
                                     d="M3 0.5H35C36.3348 0.5 37.5 1.58692 37.5 3V21C37.5 22.4239 36.4239 23.5 35 23.5H3C1.66524 23.5 0.5 22.4131 0.5 21V3C0.5 1.57614 1.57614 0.5 3 0.5Z"
-                                    stroke="black" stroke-opacity="0.07" style="stroke:black;stroke-opacity:0.07;">
+                                    stroke="black" stroke-opacity="0.07" style="stroke: black; stroke-opacity: 0.07">
                                 </path>
                                 <path
                                     d="M25.8662 6.33203V3H31L31.8662 5.5332L32.7334 3H37V14.2002H36.7998L34.8672 16.2656L36.7998 18.3594H37V21.2666H33.5996L31.9336 19.3994L30.2002 21.2666H19.4668V12.666H16L20.2666 3H24.4004L25.8662 6.33203ZM20.5996 20.2656H27V18.5322H22.666V17.3994H26.8662V15.666H22.666V14.5322H27V12.7988H20.5996V20.2656ZM30.5332 16.5322L27 20.2656H29.5996L31.8662 17.8662L34.0664 20.2656H36.7324L33.1992 16.4658L36.7324 12.7988H34.1328L31.8662 15.1992L29.7324 12.7988H27L30.5332 16.5322ZM17.666 11.7324H19.9326L20.5332 10.1992H23.999L24.666 11.7324H26.999L23.666 4.19922H20.999L17.666 11.7324ZM33.5996 4.19922L31.9326 8.86621L30.1992 4.19922H27V11.666H29.0664V6.39941L31 11.666H32.7998L34.7324 6.39941V11.666H36.7324V4.13281L33.5996 4.19922ZM23.2656 8.46582H21.2656L22.2656 5.99902L23.2656 8.46582Z"
-                                    fill="white" style="fill:white;fill-opacity:1;"></path>
+                                    fill="white" style="fill: white; fill-opacity: 1"></path>
                             </svg>
-
                         </li>
                         <li class="m-0 p-1">
                             <svg class="icon icon--full-color" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg"
@@ -529,31 +549,40 @@
                                     fill="none"></rect>
                                 <path
                                     d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z"
-                                    fill="#1C1C1C"
-                                    style="fill:#1C1C1C;fill:color(display-p3 0.1098 0.1098 0.1098);fill-opacity:1;">
-                                </path>
+                                    fill="#1C1C1C" style="
+                      fill: #1c1c1c;
+                      fill: color(display-p3 0.1098 0.1098 0.1098);
+                      fill-opacity: 1;
+                    "></path>
                                 <path
                                     d="M35 1C36.1 1 37 1.9 37 3V21C37 22.1 36.1 23 35 23H3C1.9 23 1 22.1 1 21V3C1 1.9 1.9 1 3 1H35Z"
-                                    fill="#232323"
-                                    style="fill:#232323;fill:color(display-p3 0.1373 0.1373 0.1373);fill-opacity:1;">
-                                </path>
+                                    fill="#232323" style="
+                      fill: #232323;
+                      fill: color(display-p3 0.1373 0.1373 0.1373);
+                      fill-opacity: 1;
+                    "></path>
                                 <path
                                     d="M14.6364 19.2727C18.8538 19.2727 22.2727 15.8538 22.2727 11.6364C22.2727 7.41892 18.8538 4 14.6364 4C10.4189 4 7 7.41892 7 11.6364C7 15.8538 10.4189 19.2727 14.6364 19.2727Z"
-                                    fill="#EB001B"
-                                    style="fill:#EB001B;fill:color(display-p3 0.9216 0.0000 0.1059);fill-opacity:1;">
-                                </path>
+                                    fill="#EB001B" style="
+                      fill: #eb001b;
+                      fill: color(display-p3 0.9216 0 0.1059);
+                      fill-opacity: 1;
+                    "></path>
                                 <path
                                     d="M23.3637 19.2727C27.5811 19.2727 31 15.8538 31 11.6364C31 7.41892 27.5811 4 23.3637 4C19.1462 4 15.7273 7.41892 15.7273 11.6364C15.7273 15.8538 19.1462 19.2727 23.3637 19.2727Z"
-                                    fill="#F79E1B"
-                                    style="fill:#F79E1B;fill:color(display-p3 0.9686 0.6196 0.1059);fill-opacity:1;">
-                                </path>
+                                    fill="#F79E1B" style="
+                      fill: #f79e1b;
+                      fill: color(display-p3 0.9686 0.6196 0.1059);
+                      fill-opacity: 1;
+                    "></path>
                                 <path
                                     d="M22.2727 11.6362C22.2727 9.01797 20.9637 6.72706 19 5.41797C17.0364 6.83615 15.7273 9.12706 15.7273 11.6362C15.7273 14.1452 17.0364 16.5452 19 17.8543C20.9637 16.5452 22.2727 14.2543 22.2727 11.6362Z"
-                                    fill="#FF5F00"
-                                    style="fill:#FF5F00;fill:color(display-p3 1.0000 0.3725 0.0000);fill-opacity:1;">
-                                </path>
+                                    fill="#FF5F00" style="
+                      fill: #ff5f00;
+                      fill: color(display-p3 1 0.3725 0);
+                      fill-opacity: 1;
+                    "></path>
                             </svg>
-
                         </li>
                         <li class="m-0 p-1">
                             <svg class="icon icon--full-color" viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg"
@@ -578,19 +607,22 @@
                                     fill="none"></rect>
                                 <path
                                     d="M35 0H3C1.3 0 0 1.3 0 3V21C0 22.7 1.4 24 3 24H35C36.7 24 38 22.7 38 21V3C38 1.3 36.6 0 35 0Z"
-                                    fill="#142FBD"
-                                    style="fill:#142FBD;fill:color(display-p3 0.0784 0.1843 0.7412);fill-opacity:1;">
-                                </path>
+                                    fill="#142FBD" style="
+                      fill: #142fbd;
+                      fill: color(display-p3 0.0784 0.1843 0.7412);
+                      fill-opacity: 1;
+                    "></path>
                                 <path
                                     d="M35 1C36.1 1 37 1.9 37 3V21C37 22.1 36.1 23 35 23H3C1.9 23 1 22.1 1 21V3C1 1.9 1.9 1 3 1H35Z"
-                                    fill="#1532CB"
-                                    style="fill:#1532CB;fill:color(display-p3 0.0824 0.1961 0.7961);fill-opacity:1;">
-                                </path>
+                                    fill="#1532CB" style="
+                      fill: #1532cb;
+                      fill: color(display-p3 0.0824 0.1961 0.7961);
+                      fill-opacity: 1;
+                    "></path>
                                 <path
                                     d="M29.5944 10.2167H29.2778C28.8556 11.2722 28.5389 11.8 28.2222 13.3833H30.2278C29.9111 11.8 29.9111 11.0611 29.5944 10.2167V10.2167ZM32.6556 16.4444H30.8611C30.7556 16.4444 30.7556 16.4444 30.65 16.3389L30.4389 15.3889L30.3333 15.1778H27.8C27.6944 15.1778 27.5889 15.1778 27.5889 15.3889L27.2722 16.3389C27.2722 16.4444 27.1667 16.4444 27.1667 16.4444H24.95L25.1611 15.9167L28.2222 8.73889C28.2222 8.21111 28.5389 8 29.0667 8H30.65C30.7556 8 30.8611 8 30.8611 8.21111L32.3389 15.0722C32.4444 15.4944 32.55 15.8111 32.55 16.2333C32.6556 16.3389 32.6556 16.3389 32.6556 16.4444V16.4444ZM18.5111 16.1278L18.9333 14.2278C19.0389 14.2278 19.1444 14.3333 19.1444 14.3333C19.8833 14.65 20.6222 14.8611 21.3611 14.7556C21.5722 14.7556 21.8889 14.65 22.1 14.5444C22.6278 14.3333 22.6278 13.8056 22.2056 13.3833C21.9944 13.1722 21.6778 13.0667 21.3611 12.8556C20.9389 12.6444 20.5167 12.4333 20.2 12.1167C18.9333 11.0611 19.3556 9.58333 20.0944 8.84444C20.7278 8.42222 21.0444 8 21.8889 8C23.1556 8 24.5278 8 25.1611 8.21111H25.2667C25.1611 8.84444 25.0556 9.37222 24.8444 10.0056C24.3167 9.79444 23.7889 9.58333 23.2611 9.58333C22.9444 9.58333 22.6278 9.58333 22.3111 9.68889C22.1 9.68889 21.9944 9.79444 21.8889 9.9C21.6778 10.1111 21.6778 10.4278 21.8889 10.6389L22.4167 11.0611C22.8389 11.2722 23.2611 11.4833 23.5778 11.6944C24.1056 12.0111 24.6333 12.5389 24.7389 13.1722C24.95 14.1222 24.6333 14.9667 23.7889 15.6C23.2611 16.0222 23.05 16.2333 22.3111 16.2333C20.8333 16.2333 19.6722 16.3389 18.7222 16.0222C18.6167 16.2333 18.6167 16.2333 18.5111 16.1278V16.1278ZM14.8167 16.4444C14.9222 15.7056 14.9222 15.7056 15.0278 15.3889C15.5556 13.0667 16.0833 10.6389 16.5056 8.31667C16.6111 8.10556 16.6111 8 16.8222 8H18.7222C18.5111 9.26667 18.3 10.2167 17.9833 11.3778C17.6667 12.9611 17.35 14.5444 16.9278 16.1278C16.9278 16.3389 16.8222 16.3389 16.6111 16.3389L14.8167 16.4444ZM5 8.21111C5 8.10556 5.21111 8 5.31667 8H8.90556C9.43333 8 9.85556 8.31667 9.96111 8.84444L10.9111 13.4889C10.9111 13.5944 10.9111 13.5944 11.0167 13.7C11.0167 13.5944 11.1222 13.5944 11.1222 13.5944L13.3389 8.21111C13.2333 8.10556 13.3389 8 13.4444 8H15.6611C15.6611 8.10556 15.6611 8.10556 15.5556 8.21111L12.2833 15.9167C12.1778 16.1278 12.1778 16.2333 12.0722 16.3389C11.9667 16.4444 11.7556 16.3389 11.5444 16.3389H9.96111C9.85556 16.3389 9.75 16.3389 9.75 16.1278L8.06111 9.58333C7.85 9.37222 7.53333 9.05556 7.11111 8.95C6.47778 8.63333 5.31667 8.42222 5.10556 8.42222L5 8.21111Z"
-                                    fill="white" style="fill:white;fill-opacity:1;"></path>
+                                    fill="white" style="fill: white; fill-opacity: 1"></path>
                             </svg>
-
                         </li>
                     </ul>
                 </div>

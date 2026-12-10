@@ -74,6 +74,11 @@
                             <li class="nav-item d-block d-lg-none">
                                 <a class="nav-link" href="contact.html">Contact Us</a>
                             </li>
+                            <li class="nav-item d-block d-lg-none">
+                                <button class="nav-link">
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                    Logout</button>
+                            </li>
                         </ul>
                         <form class="d-none d-lg-flex navSearch" role="search">
                             <button class="btn p-0 m-0" type="submit" aria-label="Search">
@@ -107,14 +112,14 @@
                     <a href="cart.html" aria-label="Cart" class="position-relative d-lg-flex d-none">
                         <i class="ph-duotone ph-bag" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
-                            9
+                            4
                             <span class="visually-hidden">Cart Items</span>
                         </span>
                     </a>
                     <a href="wishlist.html" aria-label="Wishlist" class="position-relative d-lg-flex d-none">
                         <i class="ph-duotone ph-heart" aria-hidden="true"></i>
                         <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-dark">
-                            17
+                            5
                             <span class="visually-hidden">Wishlisted Items</span>
                         </span>
                     </a>
@@ -150,11 +155,10 @@
                             <span class="visually-hidden">Wishlisted Items</span>
                         </span>
                     </a>
-                    <button class="btn p-0 position-relative" type="button" data-bs-toggle="modal"
-                        data-bs-target="#loginModal" aria-label="login">
-                        <i class="ph-duotone ph-user-circle" aria-hidden="true"></i>
+                    <a href="profile.html" class="position-relative" aria-label="Profile">
+                        <i class="ph ph-house " aria-hidden="true"></i>
                         <span class="menu-name text-dark">Profile</span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </nav>
@@ -550,8 +554,8 @@
                                 3.5
                             </div>
                             <div>
-                                <div class="stars review-rating d-flex align-items-center"
-                                    role="img" aria-label="3.5 out of 5 stars">
+                                <div class="stars review-rating d-flex align-items-center" role="img"
+                                    aria-label="3.5 out of 5 stars">
                                     <i class="fas fa-star" aria-hidden="true"></i>
                                     <i class="fas fa-star" aria-hidden="true"></i>
                                     <i class="fas fa-star" aria-hidden="true"></i>
@@ -1132,7 +1136,8 @@
                                 <span class="review-modal__eyebrow fw-bold" id="reviewRatingValue">
                                     5
                                 </span>
-                                <div class="review-modal__rating" id="reviewRating" role="img" aria-label="5 out of 5 stars">
+                                <div class="review-modal__rating" id="reviewRating" role="img"
+                                    aria-label="5 out of 5 stars">
                                     ★★★★★
                                 </div>
                             </div>

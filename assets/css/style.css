@@ -1096,6 +1096,12 @@ header.is-scrolled {
     background-color: var(--text);
 }
 
+.product-details-box .add-to-cart:disabled {
+    background-color: #ffd1c2;
+    color: var(--secondary);
+    cursor: unset;
+}
+
 .product-details-box:hover .cart-btn {
     bottom: 10px;
     transition: bottom 0.2s ease-in-out;
@@ -1185,6 +1191,11 @@ header.is-scrolled {
 .btn-doozo:hover {
     background-color: var(--text);
     color: var(--accent);
+}
+
+.btn-doozo1:hover i {
+    transform: translateX(-3px);
+    transition: all 0.3s ease;
 }
 
 .categoryBox {
@@ -2174,6 +2185,15 @@ input[type="number"] {
     background-color: var(--accent-dark);
 }
 
+.doozoBtn1:hover i {
+    transform: translateX(3px);
+    transition: all 0.3s ease;
+}
+
+.transform-none:hover i {
+    transform: none !important;
+}
+
 .product-tag {
     background: #ffe9e1;
     padding: 5px 10px;
@@ -2883,6 +2903,7 @@ textarea,
     border-radius: 10px;
 }
 
+.wishlist-section,
 .policy-section,
 .contact-section {
     padding-bottom: 130px;
@@ -3032,6 +3053,28 @@ textarea,
 .order-head {
     font-size: 24px;
     margin-bottom: 20px;
+}
+
+/* cart page  */
+.wshlstBttn-1 {
+    width: 35%;
+    min-width: 200px;
+    min-height: 40px;
+    display: none;
+}
+
+/* wishlist page  */
+.wishlist-add {
+    display: none;
+}
+
+/* profile page  */
+.profile-pic-box {
+    width: 150px;
+    height: 150px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    overflow: hidden;
 }
 
 /* ---------- Responsive ---------- */
@@ -3584,7 +3627,7 @@ textarea,
     }
 
     .tag {
-        font-size: 12px;
+        font-size: 10px;
         top: 8px;
     }
 
@@ -3654,7 +3697,7 @@ textarea,
 
     .new span,
     .sale span {
-        top: 31px;
+        top: 28px;
     }
 
     .product-section-area {
@@ -3678,11 +3721,11 @@ textarea,
 
     .product-link-share,
     .product-wishlist {
-        top: 10px;
-        right: 10px;
-        width: 35px;
-        height: 35px;
-        font-size: 15px;
+        top: 5px;
+        right: 5px;
+        width: 30px;
+        height: 30px;
+        font-size: 12px !important;
     }
 
     .product-link-share {
@@ -3835,6 +3878,15 @@ textarea,
 
     .cartBox {
         padding: 14px;
+    }
+
+    .wishlist-add {
+        display: flex;
+        min-height: 40px;
+        font-size: 14px;
+        font-weight: 500 !important;
+        min-width: 120px;
+        margin: auto;
     }
 }
 
