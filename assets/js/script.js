@@ -2387,7 +2387,6 @@
       const $price = $wrapper.find(".cartItemPrice");
       const $quantity = $counter.find('input[type="number"]');
 
-      // Store original price
       const originalPrice =
         parseFloat(
           $price.attr("data-price") || $price.text().replace(/[^\d.]/g, ""),
@@ -2423,10 +2422,8 @@
       $wishlistBtn.toggle(isChecked);
     }
 
-    // Check when checkbox state changes
     $checkboxes.on("change", toggleWishlistButton);
 
-    // Initial state
     toggleWishlistButton();
   }
 
@@ -2445,6 +2442,382 @@
       );
     });
   }
+
+  // profile details changes
+  function profileEdit() {
+    const $details = $(".profile-details");
+    const $formBox = $(".profile-edit-form");
+    const $form = $("#profileForm");
+
+    const $image = $(".profileImage");
+    const $upload = $("#profileUpload");
+
+    const $firstName = $("#profileFirstName");
+    const $lastName = $("#profileLastName");
+    const $email = $("#profileEmail");
+    const $phone = $("#profilePhone");
+    const $gender = $("#profileGender");
+
+    const $submit = $("#profileSubmit");
+
+    const defaultImage = "assets/images/Icons/profile.jpg";
+    const femaleImage = "assets/images/Icons/female.jpg";
+    const maleImage = "assets/images/Icons/male.jpg";
+
+    let currentImage = $image.attr("src");
+    let uploadedImage = false;
+    let previewURL = null;
+
+    $("#editProfile").on("click", function () {
+      const fullName = $(".profile-name").text().trim().split(/\s+/);
+
+      $firstName.val(fullName.shift() || "");
+      $lastName.val(fullName.join(" "));
+
+      $email.val($(".profile-email span").text().trim());
+      $phone.val($(".profile-phone span").text().trim());
+
+      const currentGender = $(".profile-gender span")
+        .text()
+        .trim()
+        .toLowerCase();
+
+      $gender.val(currentGender || "");
+
+      $details.addClass("d-none");
+      $formBox.removeClass("d-none");
+    });
+
+    $upload.on("change", function () {
+      const file = this.files[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        this.value = "";
+        return;
+      }
+
+      if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+      }
+
+      previewURL = URL.createObjectURL(file);
+
+      $image.attr("src", previewURL);
+
+      uploadedImage = true;
+    });
+
+    $gender.on("change", function () {
+      const gender = $(this).val();
+
+      if (!uploadedImage && currentImage === defaultImage) {
+        if (gender === "female") {
+          $image.attr("src", femaleImage);
+        } else if (gender === "male") {
+          $image.attr("src", maleImage);
+        } else {
+          $image.attr("src", defaultImage);
+        }
+      }
+    });
+
+    $form.on("submit", function (e) {
+      e.preventDefault();
+
+      if (!$form[0].checkValidity()) {
+        $form[0].reportValidity();
+        return;
+      }
+
+      const firstName = $firstName.val().trim();
+      const lastName = $lastName.val().trim();
+      const email = $email.val().trim();
+      const phone = $phone.val().trim();
+      const gender = $gender.val();
+
+      $submit.prop("disabled", true);
+
+      $submit.html(`
+            Updating..
+            <i class="fa-solid fa-spinner fa-spin ms-1"></i>
+        `);
+
+      setTimeout(function () {
+        $(".profile-name").text(firstName + " " + lastName);
+        $(".profile-email span").text(email);
+        $(".profile-phone span").text(phone);
+
+        if (gender) {
+          $(".profile-gender span").text(
+            gender.charAt(0).toUpperCase() + gender.slice(1),
+          );
+
+          $(".profile-gender").removeClass("d-none");
+        } else {
+          $(".profile-gender").addClass("d-none");
+        }
+
+        currentImage = $image.attr("src");
+
+        $submit.prop("disabled", false);
+
+        $submit.html(`
+                Update Profile
+                <i class="fa-solid fa-user-check ms-1"></i>
+            `);
+
+        $formBox.addClass("d-none");
+        $details.removeClass("d-none");
+      }, 1000);
+    });
+  }
+
+  // profile page address buttons
+  function toggleAddress() {
+    $(".address-box").on("click", function (e) {
+      if ($(e.target).closest(".address-btn").length) return;
+
+      const $current = $(this);
+
+      $(".address-box").not($current).addClass("closed");
+
+      $current.toggleClass("closed");
+    });
+  }
+
+  // delete address at profile page
+  function deleteAddress() {
+    const $modal = $("#addressDeleteModal");
+    const $confirm = $("#addressDeleteConfirm");
+    const $success = $("#addressDeleteSuccess");
+    const $deleteBtn = $("#confirmAddressDelete");
+
+    let deleteTimer;
+
+    $(document).on(
+      "click",
+      ".address-box .address-btn button.doozoBtn1",
+      function (e) {
+        e.stopPropagation();
+
+        $confirm.removeClass("d-none");
+        $success.addClass("d-none");
+
+        $deleteBtn.prop("disabled", false).html(`
+            Delete <i class="ph-duotone ph-trash ms-1"></i>
+        `);
+
+        $modal.modal("show");
+      },
+    );
+
+    $deleteBtn.on("click", function () {
+      if ($(this).prop("disabled")) return;
+
+      $(this).prop("disabled", true).html(`
+            Deleting... <i class="fa-solid fa-spinner fa-spin ms-1"></i>
+        `);
+
+      deleteTimer = setTimeout(function () {
+        $confirm.addClass("d-none");
+        $success.removeClass("d-none");
+      }, 1000);
+    });
+
+    $modal.on("hidden.bs.modal", function () {
+      clearTimeout(deleteTimer);
+
+      $confirm.removeClass("d-none");
+      $success.addClass("d-none");
+
+      $deleteBtn.prop("disabled", false).html(`
+            Delete <i class="ph-duotone ph-trash ms-1"></i>
+        `);
+    });
+  }
+
+  //  add address
+
+  function initAddAddress() {
+    const $form = $("#addressAddForm");
+
+    if (!$form.length) return;
+
+    const $button = $("#addressAddSubmit");
+    const $modal = $("#addAddressModal");
+
+    let submitTimer;
+
+    function validateField($input) {
+      const value = $input.val().trim();
+      const name = $input.attr("name");
+
+      let error = "";
+
+      if ($input.prop("required") && !value) {
+        error = "This field is required.";
+      }
+
+      if (!error && ["firstName", "lastName"].includes(name) && value) {
+        if (value.length < 2) {
+          error = "Please enter at least 2 characters.";
+        } else if (!/^[\p{L}\s'-]+$/u.test(value)) {
+          error = "Please enter a valid name.";
+        }
+      }
+
+      if (!error && name === "phone" && value) {
+        const phone = value.replace(/[\s()-]/g, "");
+
+        if (!/^(?:\+91)?[6-9]\d{9}$/.test(phone)) {
+          error = "Please enter a valid 10-digit mobile number.";
+        }
+      }
+
+      if (!error && name === "pincode" && value) {
+        if (!/^[1-9]\d{5}$/.test(value)) {
+          error = "Please enter a valid 6-digit pincode.";
+        }
+      }
+
+      if (!error && name === "town" && value) {
+        if (value.length < 2) {
+          error = "Locality must contain at least 2 characters.";
+        }
+      }
+
+      if (!error && name === "address" && value) {
+        if (value.length < 5) {
+          error = "Please enter a complete address.";
+        } else if (value.length > 200) {
+          error = "Address cannot exceed 200 characters.";
+        }
+      }
+
+      if (!error && name === "landmark" && value) {
+        if (value.length < 2) {
+          error = "Landmark must contain at least 2 characters.";
+        } else if (value.length > 100) {
+          error = "Landmark cannot exceed 100 characters.";
+        }
+      }
+
+      const $field = $input.closest(".auth-field");
+      const $error = $("#" + $input.attr("id") + "Error");
+
+      if (error) {
+        $field.removeClass("is-valid").addClass("is-invalid");
+
+        $error.text(error);
+
+        $input.attr("aria-invalid", "true");
+
+        return false;
+      }
+
+      $field.removeClass("is-invalid");
+
+      $error.text("");
+
+      $field.toggleClass("is-valid", !!value);
+
+      $input.attr("aria-invalid", "false");
+
+      return true;
+    }
+
+    $form.on("input blur", "input:not([type=checkbox])", function () {
+      const $input = $(this);
+      const $field = $input.closest(".auth-field");
+
+      if ($field.hasClass("is-invalid") || $field.hasClass("is-valid")) {
+        validateField($input);
+      }
+    });
+
+    $form.on("submit", function (e) {
+      e.preventDefault();
+
+      if ($button.prop("disabled")) return;
+
+      clearTimeout(submitTimer);
+
+      let isValid = true;
+
+      $form.find("input:not([type=checkbox])").each(function () {
+        if (!validateField($(this))) {
+          isValid = false;
+        }
+      });
+
+      if (!isValid) {
+        $form
+          .find(".is-invalid")
+          .first()
+          .find("input")
+          .first()
+          .trigger("focus");
+
+        return;
+      }
+
+      const originalText = $button.html();
+
+      $button.prop("disabled", true);
+
+      $button.html(`
+        Adding...
+        <i class="fa-solid fa-spinner fa-spin me-1"
+            aria-hidden="true"></i>
+        `);
+
+      submitTimer = setTimeout(function () {
+        $button.prop("disabled", false).html(originalText);
+
+        $form[0].reset();
+
+        $form.find(".auth-field").removeClass("is-valid is-invalid");
+
+        $form.find("input").removeAttr("aria-invalid");
+
+        $form.find(".field-error").text("");
+
+        $modal.modal("hide");
+      }, 1000);
+    });
+
+    $form.on("reset", function () {
+      clearTimeout(submitTimer);
+
+      setTimeout(function () {
+        $form.find(".auth-field").removeClass("is-valid is-invalid");
+
+        $form.find("input").removeAttr("aria-invalid");
+
+        $form.find(".field-error").text("");
+
+        $button.prop("disabled", false).html(`
+                Save Address
+                <i class="fa-solid fa-location-dot ms-1"></i>
+            `);
+      }, 0);
+    });
+
+    $modal.on("hidden.bs.modal", function () {
+      if ($button.prop("disabled")) {
+        clearTimeout(submitTimer);
+
+        $button.prop("disabled", false).html(`
+                Save Address
+                <i class="fa-solid fa-location-dot ms-1"></i>
+            `);
+      }
+    });
+  }
+
   //   Boot
   $(function () {
     [
@@ -2471,6 +2844,10 @@
       cartCounter,
       moveToWishlist,
       productWishlist,
+      profileEdit,
+      toggleAddress,
+      deleteAddress,
+      initAddAddress,
     ].forEach((init) => {
       try {
         init();

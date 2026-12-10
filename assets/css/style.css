@@ -580,11 +580,13 @@ header.is-scrolled {
     margin-bottom: 20px;
 }
 
+.input-form select:focus-visible,
 .input-form input:focus-visible {
     outline: none;
     width: stretch;
 }
 
+.input-form select,
 .input-form input {
     box-shadow: none !important;
 }
@@ -677,6 +679,7 @@ header.is-scrolled {
     flex-shrink: 0;
 }
 
+.input-form select,
 .input-form input {
     width: 100%;
     min-width: 0;
@@ -689,6 +692,7 @@ header.is-scrolled {
     font-size: 14px;
 }
 
+.input-form select::placeholder,
 .input-form input::placeholder {
     color: #aaa;
 }
@@ -3069,12 +3073,107 @@ textarea,
 }
 
 /* profile page  */
+.profile-name {
+    font-size: 26px;
+}
+
 .profile-pic-box {
-    width: 150px;
-    height: 150px;
+    width: 120px;
+    height: 120px;
     aspect-ratio: 1/1;
     border-radius: 50%;
+    border: 1px solid var(--ink);
+    padding: 4px;
+}
+
+.edit-profile-img {
+    border: 1px solid;
+    padding: 5px;
+    border-radius: 4px;
+    border-color: var(--ink);
+    color: #fff;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.edit-profile-img:hover {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: var(--ink);
+}
+
+.editProfile {
+    max-width: 100px;
+}
+
+#addressarea i,
+.profile-overview a,
+.profile-overview h4 i {
+    color: var(--accent-dark);
+}
+
+.profile-overview a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.profile-overview a:hover {
+    color: var(--accent);
+}
+
+.address-box {
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.address-box:last-child {
+    margin-bottom: 0;
+}
+
+.address-btn button {
+    width: 50%;
+    max-width: 50%;
+}
+
+.address-btn {
+    display: flex;
+    gap: 20px;
+}
+
+.address-box.closed {
+    cursor: pointer;
+}
+
+.address-box.closed:hover {
+    box-shadow: 0px 0px 8px #bbb;
+}
+
+.address-box.closed .address {
     overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.address-box.closed .address-btn,
+.address-box.closed .address-mobile {
+    display: none;
+}
+
+.delete-address-icon {
+    font-size: 34px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    color: var(--redish);
+    background-color: #ffcaca;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* ---------- Responsive ---------- */
@@ -3463,6 +3562,7 @@ textarea,
 
     .cartBox {
         padding: 18px;
+        margin-bottom: 20px;
     }
 
     .cart-item-left h2 {
@@ -3878,6 +3978,7 @@ textarea,
 
     .cartBox {
         padding: 14px;
+        margin-bottom: 15px;
     }
 
     .wishlist-add {
@@ -3887,6 +3988,15 @@ textarea,
         font-weight: 500 !important;
         min-width: 120px;
         margin: auto;
+    }
+
+    .profile-pic-box {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-name {
+        font-size: 20px;
     }
 }
 
