@@ -205,8 +205,6 @@
         $modal.addClass("is-register");
       } else if (action === "login") {
         $modal.removeClass("is-register");
-      } else if (action === "forgot") {
-        alert("Forgot password functionality coming soon!");
       }
     });
 
@@ -421,6 +419,257 @@
 
         $(this).find("i").removeClass("fa-eye-slash").addClass("fa-eye");
       });
+    });
+  }
+
+  // forgot password
+  function initPasswordRecovery() {
+    const $emailBox = $("#recoveryEmailBox");
+
+    const $otpBox = $("#recoveryOtpBox");
+    const $successBox = $("#recoverySuccessBox");
+
+    const $email = $("#recoveryEmail");
+    const $emailError = $("#recoveryEmailError");
+    const $emailBtn = $("#recoveryEmailSubmit");
+
+    const $otpDigits = $(".recovery-otp-digit");
+    const $otpError = $("#recoveryOTPError");
+    const $otpBtn = $("#recoveryOTPSubmit");
+
+    const $emailDisplay = $("#recoveryEmailDisplay");
+    const $resendBtn = $("#resendRecoveryOTP");
+
+    let resendTimer = null;
+    let resendCountdown = 30;
+    function buttonLoading($button, loading, loadingText, defaultText) {
+      if (loading) {
+        $button
+          .prop("disabled", true)
+          .html(
+            `<i class="fa-solid fa-spinner fa-spin me-1"></i>${loadingText}`,
+          );
+      } else {
+        $button.prop("disabled", false).html(defaultText);
+      }
+    }
+
+    function validateEmail() {
+      const emailValue = $.trim($email.val());
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      $email.removeClass("is-valid is-invalid");
+      $emailError.text("");
+
+      if (!emailValue) {
+        $email.addClass("is-invalid");
+        $emailError.text("Please enter your email address.");
+        return false;
+      }
+
+      if (!emailPattern.test(emailValue)) {
+        $email.addClass("is-invalid");
+        $emailError.text("Please enter a valid email address.");
+        return false;
+      }
+
+      $email.addClass("is-valid");
+      return true;
+    }
+
+    $email.on("input blur", function () {
+      validateEmail();
+    });
+
+    $emailBtn.off("click").on("click", function (e) {
+      e.preventDefault();
+
+      if (!validateEmail()) return;
+
+      const emailValue = $.trim($email.val());
+
+      buttonLoading($emailBtn, true, "Sending...", "Send Verification Code");
+
+      setTimeout(function () {
+        buttonLoading($emailBtn, false, "", "Send Verification Code");
+
+        $emailDisplay.text(emailValue);
+
+        $emailBox.addClass("d-none");
+        $otpBox.removeClass("d-none");
+        $successBox.addClass("d-none");
+
+        $otpDigits.val("").removeClass("is-filled is-invalid is-valid");
+        $otpError.text("");
+
+        $otpDigits.first().trigger("focus");
+
+        startResendTimer();
+      }, 1000);
+    });
+
+    function getOTP() {
+      return $otpDigits
+        .map(function () {
+          return $(this).val();
+        })
+        .get()
+        .join("");
+    }
+
+    function validateOTP() {
+      const otpValue = getOTP();
+
+      $otpDigits.removeClass("is-invalid is-valid");
+      $otpError.text("");
+
+      if (otpValue.length !== 6 || !/^\d{6}$/.test(otpValue)) {
+        $otpDigits.addClass("is-invalid");
+        $otpError.text("Please enter the complete 6-digit verification code.");
+
+        return false;
+      }
+
+      $otpDigits.addClass("is-valid");
+      return true;
+    }
+
+    $otpDigits.each(function (index) {
+      $(this).on("input", function () {
+        let value = $(this).val().replace(/\D/g, "");
+
+        $(this).val(value.slice(-1));
+
+        if (value.length) {
+          $(this).addClass("is-filled");
+          $(this).removeClass("is-invalid is-valid");
+
+          if (index < $otpDigits.length - 1) {
+            $otpDigits.eq(index + 1).trigger("focus");
+          }
+        } else {
+          $(this).removeClass("is-filled");
+        }
+
+        $otpError.text("");
+        $otpDigits.removeClass("is-invalid is-valid");
+      });
+
+      $(this).on("keydown", function (e) {
+        if (e.key === "Backspace" && !$(this).val() && index > 0) {
+          $otpDigits
+            .eq(index - 1)
+            .trigger("focus")
+            .val("")
+            .removeClass("is-filled");
+        }
+
+        if (e.key === "ArrowLeft" && index > 0) {
+          $otpDigits.eq(index - 1).trigger("focus");
+        }
+
+        if (e.key === "ArrowRight" && index < $otpDigits.length - 1) {
+          $otpDigits.eq(index + 1).trigger("focus");
+        }
+      });
+    });
+
+    $otpDigits.first().on("paste", function (e) {
+      e.preventDefault();
+
+      const clipboardData = e.originalEvent.clipboardData.getData("text");
+      const pastedOTP = clipboardData.replace(/\D/g, "").slice(0, 6);
+
+      $otpDigits.val("").removeClass("is-filled is-invalid is-valid");
+
+      pastedOTP.split("").forEach(function (digit, index) {
+        $otpDigits.eq(index).val(digit).addClass("is-filled");
+      });
+
+      $otpDigits.eq(Math.min(pastedOTP.length, 5)).trigger("focus");
+
+      $otpError.text("");
+    });
+
+    $otpBtn.off("click").on("click", function (e) {
+      e.preventDefault();
+
+      if (!validateOTP()) return;
+
+      buttonLoading($otpBtn, true, "Verifying...", "Verify Code");
+
+      setTimeout(function () {
+        buttonLoading($otpBtn, false, "", "Verify Code");
+
+        $otpBox.addClass("d-none");
+        $successBox.removeClass("d-none");
+
+        clearInterval(resendTimer);
+      }, 1000);
+    });
+
+    function startResendTimer() {
+      clearInterval(resendTimer);
+
+      resendCountdown = 30;
+
+      $resendBtn.addClass("disabled").prop("disabled", true);
+
+      updateResendText();
+
+      resendTimer = setInterval(function () {
+        resendCountdown--;
+
+        updateResendText();
+
+        if (resendCountdown <= 0) {
+          clearInterval(resendTimer);
+
+          $resendBtn
+            .removeClass("disabled")
+            .prop("disabled", false)
+            .text("Resend Code");
+        }
+      }, 1000);
+    }
+
+    function updateResendText() {
+      $resendBtn.text("Resend Code (" + resendCountdown + "s)");
+    }
+
+    $resendBtn.off("click").on("click", function (e) {
+      e.preventDefault();
+
+      if (resendCountdown > 0) return;
+
+      $resendBtn
+        .prop("disabled", true)
+        .html('<i class="fa-solid fa-spinner fa-spin me-1"></i>Sending...');
+
+      setTimeout(function () {
+        $otpDigits.val("").removeClass("is-filled is-invalid is-valid");
+        $otpError.text("");
+
+        $resendBtn.prop("disabled", false);
+
+        $otpDigits.first().trigger("focus");
+
+        startResendTimer();
+      }, 1000);
+    });
+
+    $email.on("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        $emailBtn.trigger("click");
+      }
+    });
+
+    $otpDigits.on("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        $otpBtn.trigger("click");
+      }
     });
   }
 
@@ -2419,7 +2668,7 @@
     function toggleWishlistButton() {
       const isChecked = $checkboxes.is(":checked");
 
-      $wishlistBtn.toggle(isChecked);
+      $wishlistBtn.css("display", isChecked ? "flex" : "none");
     }
 
     $checkboxes.on("change", toggleWishlistButton);
@@ -2449,6 +2698,8 @@
     const $formBox = $(".profile-edit-form");
     const $form = $("#profileForm");
 
+    if (!$form.length) return;
+
     const $image = $(".profileImage");
     const $upload = $("#profileUpload");
 
@@ -2459,6 +2710,7 @@
     const $gender = $("#profileGender");
 
     const $submit = $("#profileSubmit");
+    const $fields = $form.find(".auth-field");
 
     const defaultImage = "assets/images/Icons/profile.jpg";
     const femaleImage = "assets/images/Icons/female.jpg";
@@ -2524,11 +2776,96 @@
       }
     });
 
+    function validateProfileField($field) {
+      const $input = $field.find("input, select").first();
+
+      if (!$input.length) return true;
+
+      const value = String($input.val() || "").trim();
+      const name = $input.attr("name");
+
+      let error = "";
+
+      if ($input.prop("required") && !value) {
+        error = "This field is required.";
+      }
+
+      if (!error && ["firstName", "lastName"].includes(name) && value) {
+        if (value.length < 2) {
+          error = "Please enter at least 2 characters.";
+        }
+      }
+
+      if (!error && name === "email" && value) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(value)) {
+          error = "Please enter a valid email address.";
+        }
+      }
+
+      if (!error && name === "phone" && value) {
+        if (!/^[0-9]{10,15}$/.test(value)) {
+          error = "Please enter a valid phone number.";
+        }
+      }
+
+      const $error = $field.find(".field-error");
+
+      if (error) {
+        $field.removeClass("is-valid").addClass("is-invalid");
+
+        $error.text(error);
+
+        $input.attr("aria-invalid", "true");
+
+        return false;
+      }
+
+      $field.removeClass("is-invalid");
+
+      $error.text("");
+
+      if (value) {
+        $field.addClass("is-valid");
+      } else {
+        $field.removeClass("is-valid");
+      }
+
+      $input.attr("aria-invalid", "false");
+
+      return true;
+    }
+
+    $form.on("input change blur", "input, select", function () {
+      const $field = $(this).closest(".auth-field");
+
+      if ($field.hasClass("is-invalid") || $field.hasClass("is-valid")) {
+        validateProfileField($field);
+      }
+    });
+
     $form.on("submit", function (e) {
       e.preventDefault();
 
-      if (!$form[0].checkValidity()) {
-        $form[0].reportValidity();
+      if ($submit.prop("disabled")) return;
+
+      let isValid = true;
+
+      $fields.each(function () {
+        if (!validateProfileField($(this))) {
+          isValid = false;
+        }
+      });
+
+      if (!isValid) {
+        $form
+          .find(".is-invalid")
+          .first()
+          .find("input, select")
+          .first()
+          .trigger("focus");
+
         return;
       }
 
@@ -2538,16 +2875,20 @@
       const phone = $phone.val().trim();
       const gender = $gender.val();
 
+      const originalText = $submit.html();
+
       $submit.prop("disabled", true);
 
       $submit.html(`
-            Updating..
-            <i class="fa-solid fa-spinner fa-spin ms-1"></i>
+            <i class="fa-solid fa-spinner fa-spin me-1"></i>
+            Updating...
         `);
 
       setTimeout(function () {
-        $(".profile-name").text(firstName + " " + lastName);
+        $(".profile-name").text(`${firstName} ${lastName}`.trim());
+
         $(".profile-email span").text(email);
+
         $(".profile-phone span").text(phone);
 
         if (gender) {
@@ -2564,12 +2905,16 @@
 
         $submit.prop("disabled", false);
 
-        $submit.html(`
-                Update Profile
-                <i class="fa-solid fa-user-check ms-1"></i>
-            `);
+        $submit.html(originalText);
+
+        $fields.removeClass("is-valid is-invalid");
+
+        $fields.find(".field-error").text("");
+
+        $fields.find("input, select").removeAttr("aria-invalid");
 
         $formBox.addClass("d-none");
+
         $details.removeClass("d-none");
       }, 1000);
     });
@@ -2640,7 +2985,6 @@
   }
 
   //  add address
-
   function initAddAddress() {
     const $form = $("#addressAddForm");
 
@@ -2818,6 +3162,247 @@
     });
   }
 
+  // password change
+  function initChangePassword() {
+    const $form = $("#changePasswordForm");
+
+    if (!$form.length) return;
+
+    const $fields = $form.find(".auth-field");
+    const $button = $form.find(".auth-submit");
+    const $message = $form.find(".auth-message");
+
+    function validateField($field) {
+      const $input = $field.find("input").first();
+
+      if (!$input.length) return true;
+
+      const value = $input.val().trim();
+      const id = $input.attr("id");
+
+      let error = "";
+
+      if (!value) {
+        error = "This field is required.";
+      }
+
+      if (!error && id === "oldPassword") {
+        if (value.length < 8) {
+          error = "Old password must be at least 8 characters.";
+        }
+      }
+
+      if (!error && id === "newPassword") {
+        const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8}$/;
+
+        if (!passwordRegex.test(value)) {
+          error =
+            "Password must be exactly 8 characters with letters and numbers.";
+        }
+
+        if (!error && value === $("#oldPassword").val().trim()) {
+          error = "New password must be different from old password.";
+        }
+      }
+
+      if (!error && id === "confPassword") {
+        if (value !== $("#newPassword").val().trim()) {
+          error = "New passwords do not match.";
+        }
+      }
+
+      const $error = $field.find(".field-error");
+
+      if (error) {
+        $field.removeClass("is-valid").addClass("is-invalid");
+
+        $error.text(error);
+
+        $input.attr("aria-invalid", "true");
+
+        return false;
+      }
+
+      $field.removeClass("is-invalid").addClass("is-valid");
+
+      $error.text("");
+
+      $input.attr("aria-invalid", "false");
+
+      return true;
+    }
+
+    $form.on("input blur", "input", function () {
+      const id = this.id;
+
+      const $field = $(this).closest(".auth-field");
+
+      if ($field.hasClass("is-invalid") || $field.hasClass("is-valid")) {
+        validateField($field);
+      }
+
+      if (id === "oldPassword" && $("#newPassword").val()) {
+        validateField($("#newPassword").closest(".auth-field"));
+      }
+
+      if (id === "newPassword") {
+        if ($("#confPassword").val()) {
+          validateField($("#confPassword").closest(".auth-field"));
+        }
+      }
+    });
+
+    $form.on("submit", function (e) {
+      e.preventDefault();
+
+      if ($button.prop("disabled")) return;
+
+      let isValid = true;
+
+      $message.removeClass("is-success is-error").hide().empty();
+
+      $fields.each(function () {
+        if (!validateField($(this))) {
+          isValid = false;
+        }
+      });
+
+      if (!isValid) {
+        $form.find(".is-invalid").first().find("input").trigger("focus");
+
+        return;
+      }
+
+      const originalText = $button.html();
+
+      $button.prop("disabled", true);
+
+      $button.html(`
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Submitting...
+        `);
+
+      setTimeout(function () {
+        $button.prop("disabled", false);
+
+        $button.html(originalText);
+
+        $message
+          .removeClass("is-error")
+          .addClass("is-success")
+          .html(
+            `
+                    <i class="fa-solid fa-circle-check"></i>
+                    Password changed successfully!
+                `,
+          )
+          .fadeIn(200);
+
+        $form[0].reset();
+
+        $fields.removeClass("is-valid is-invalid");
+
+        $fields.find(".field-error").text("");
+
+        $fields.find("input").removeAttr("aria-invalid");
+      }, 1000);
+    });
+  }
+
+  // account delete
+  function deleteAccount() {
+    const $modal = $("#deleteAccountModal");
+    const $confirm = $("#accountDeleteConfirm");
+    const $success = $("#accountDeleteSuccess");
+    const $deleteBtn = $("#confirmAccountDelete");
+
+    let deleteTimer;
+
+    $("#deleteAccount").on("click", function () {
+      $confirm.removeClass("d-none");
+      $success.addClass("d-none");
+
+      $deleteBtn.prop("disabled", false).html(`
+            Delete <i class="ph-duotone ph-trash ms-1"></i>
+        `);
+
+      $modal.modal("show");
+    });
+
+    $deleteBtn.on("click", function () {
+      if ($(this).prop("disabled")) return;
+
+      $(this).prop("disabled", true).html(`
+            Deleting... <i class="fa-solid fa-spinner fa-spin ms-1"></i>
+        `);
+
+      deleteTimer = setTimeout(function () {
+        $confirm.addClass("d-none");
+
+        $success.removeClass("d-none");
+      }, 1000);
+    });
+
+    $modal.on("hidden.bs.modal", function () {
+      clearTimeout(deleteTimer);
+
+      $confirm.removeClass("d-none");
+
+      $success.addClass("d-none");
+
+      $deleteBtn.prop("disabled", false).html(`
+            Delete <i class="ph-duotone ph-trash ms-1"></i>
+        `);
+    });
+  }
+
+  // logoutmodal
+  function deleteAccount() {
+    const $modal = $("#deleteAccountModal");
+    const $confirm = $("#accountDeleteConfirm");
+    const $success = $("#accountDeleteSuccess");
+    const $deleteBtn = $("#confirmAccountDelete");
+
+    let deleteTimer;
+
+    $("#deleteAccount").on("click", function () {
+      $confirm.removeClass("d-none");
+      $success.addClass("d-none");
+
+      $deleteBtn.prop("disabled", false).html(`
+            Delete <i class="ph-duotone ph-trash ms-1"></i>
+        `);
+
+      $modal.modal("show");
+    });
+
+    $deleteBtn.on("click", function () {
+      if ($(this).prop("disabled")) return;
+
+      $(this).prop("disabled", true).html(`
+            Deleting... <i class="fa-solid fa-spinner fa-spin ms-1"></i>
+        `);
+
+      deleteTimer = setTimeout(function () {
+        $confirm.addClass("d-none");
+
+        $success.removeClass("d-none");
+      }, 1000);
+    });
+
+    $modal.on("hidden.bs.modal", function () {
+      clearTimeout(deleteTimer);
+
+      $confirm.removeClass("d-none");
+
+      $success.addClass("d-none");
+
+      $deleteBtn.prop("disabled", false).html(`
+            Delete <i class="ph-duotone ph-trash ms-1"></i>
+        `);
+    });
+  }
+
   //   Boot
   $(function () {
     [
@@ -2830,6 +3415,7 @@
       setActiveFooterLink,
       initPromotionModal,
       initDoozoAuth,
+      initPasswordRecovery,
       initSliders,
       initVideoControl,
       initSortIcon,
@@ -2848,6 +3434,8 @@
       toggleAddress,
       deleteAddress,
       initAddAddress,
+      initChangePassword,
+      deleteAccount,
     ].forEach((init) => {
       try {
         init();

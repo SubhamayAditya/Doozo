@@ -5,6 +5,7 @@
     --muted: #6b6b6b;
     --surface: #f0f0f0;
     --line: #e6e6e6;
+    --warnRed: #f3291a;
     --accent: #ff5619;
     --accent-dark: #d43900;
     --redish: #FF3333;
@@ -1056,7 +1057,7 @@ header.is-scrolled {
     color: var(--redish);
     font-weight: 600;
     font-size: 12px;
-    background-color: #FF33331A;
+    background-color: #ffeaea;
     border-radius: 62px;
     padding: 6px 14px;
     display: flex;
@@ -2075,7 +2076,7 @@ header.is-scrolled {
 
 .single-product-detail-box .product-price .discount {
     color: var(--redish);
-    background-color: #FF33331A;
+    background-color: #ffeaea;
     border-radius: 62px;
     font-size: 16px;
     padding: 8px 14px;
@@ -2907,6 +2908,8 @@ textarea,
     border-radius: 10px;
 }
 
+.forgot-password-section,
+.profile-section,
 .wishlist-section,
 .policy-section,
 .contact-section {
@@ -3175,6 +3178,148 @@ textarea,
     align-items: center;
     justify-content: center;
 }
+
+.boozoredBtn1 {
+    background-color: var(--warnRed) !important;
+    color: #fff !important;
+    border: 1px solid var(--warnRed) !important;
+
+}
+
+.boozoredBtn {
+    background-color: #fff !important;
+    color: var(--warnRed) !important;
+    border: 1px solid var(--warnRed) !important;
+}
+
+.boozoredBtn:hover {
+    background-color: var(--warnRed) !important;
+    color: #fff !important;
+}
+
+.boozoredBtn1:hover {
+    color: var(--warnRed) !important;
+    background-color: #ffe0dd !important;
+    border: 1px solid var(--warnRed) !important;
+
+}
+
+.sticky-125 {
+    position: sticky;
+    top: 125px;
+}
+
+/* forgot password page  */
+
+.recovery-otp-card {
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.recovery-otp-icon {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffeaea;
+    color: var(--ink);
+    font-size: 34px;
+}
+
+.recovery-otp-header h2 {
+    letter-spacing: -0.5px;
+    color: var(--accent-dark);
+}
+
+.recovery-otp-header p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.recovery-email-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 9px 14px;
+    border-radius: 50px;
+    background: #ffeaea;
+    font-size: 13px;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.recovery-otp-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.recovery-otp-digit {
+    width: 100%;
+    max-width: 54px;
+    height: 58px;
+    border: 1px solid #dedede;
+    border-radius: 10px;
+    background: #fff;
+    color: #171717;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    transition: all 0.25s ease;
+    caret-color: #171717;
+}
+
+.recovery-otp-digit:focus {
+    border-color: #171717;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.recovery-otp-digit.is-filled {
+    border-color: #171717;
+    background: #fff;
+}
+
+.recovery-otp-digit.is-invalid {
+    border-color: #dc3545;
+    background: #fff8f8;
+}
+
+.recovery-resend-btn {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    transition: opacity 0.2s ease;
+}
+
+.recovery-resend-btn:hover {
+    opacity: 0.65;
+    color: var(--accent-dark);
+}
+
+.recovery-resend-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.recovery-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 15px;
+    border-top: 1px solid #e5e5e5;
+    color: #777;
+    font-size: 12px;
+}
+
+
 
 /* ---------- Responsive ---------- */
 
@@ -3997,6 +4142,26 @@ textarea,
 
     .profile-name {
         font-size: 20px;
+    }
+
+    .recovery-otp-card {
+        padding: 20px 15px;
+    }
+
+    .recovery-otp-inputs {
+        gap: 7px;
+    }
+
+    .recovery-otp-digit {
+        height: 49px;
+        max-width: 48px;
+        font-size: 19px;
+        border-radius: 8px;
+    }
+
+    .success-checkmark {
+        width: 65px;
+        height: 65px;
     }
 }
 

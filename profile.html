@@ -16,8 +16,8 @@
 
     <title>Profile | DOOZO</title>
     <meta name="description"
-        content="Find answers to common DOOZO questions about orders, payments, shipping, returns, product sizing, and customer support." />
-    <link rel="canonical" href="./faqs.html" />
+        content="Manage your DOOZO account profile, personal details, addresses, and password." />
+    <link rel="canonical" href="./profile.html" />
 </head>
 
 <body>
@@ -183,9 +183,9 @@
         <!-- breadcrumb end -->
 
         <!-- profile area  -->
-        <section class="profile-section">
+        <section class="profile-section position-relative">
             <div class="container">
-                <h1 class="section-heading text-lg-center mb-3 mb-lg-4">
+                <h1 class="section-heading text-center mb-3 mb-lg-4">
                     Hello Abhishek
                 </h1>
                 <div class="row">
@@ -194,7 +194,8 @@
                             <div
                                 class="profile-area d-flex gap-3 flex-column flex-sm-row align-items-center align-items-sm-start">
                                 <div class="profile-pic-box position-relative">
-                                    <img src="assets/images/Icons/profile.jpg" alt="Profile picture"
+                                    <img src="assets/images/Icons/profile.jpg" alt="Profile picture" width="954"
+                                        height="954"
                                         class="profileImage w-100 h-100 object-fit-cover rounded-circle" />
                                     <label for="profileUpload" class="edit-profile-img position-absolute end-0 bottom-0"
                                         aria-label="Change profile picture">
@@ -217,7 +218,6 @@
                                                 <span>0123456789</span>
                                             </p>
 
-                                            <!-- Hidden initially -->
                                             <p class="text-secondary mb-0 profile-gender d-none">
                                                 <strong>Gender :</strong>
                                                 <span></span>
@@ -233,109 +233,127 @@
                                 </div>
 
                                 <div class="profile-edit-form d-none">
-                                    <form id="profileForm">
+
+                                    <form id="profileForm" novalidate>
                                         <div class="row g-2">
-                                            <!-- First Name -->
+
                                             <div class="col-md-6">
                                                 <div class="auth-field mb-0">
-                                                    <label for="profileFirstName" aria-label="First name"
-                                                        class="fw-bold">
+                                                    <label for="profileFirstName" class="fw-bold">
                                                         First name
                                                     </label>
+
                                                     <div class="input-form form-control">
-                                                        <label for="profileFirstName" aria-label="First name">
+                                                        <label for="profileFirstName">
                                                             <i class="fa-regular fa-user"></i>
                                                         </label>
                                                         <input type="text" id="profileFirstName" name="firstName"
                                                             placeholder="First name" autocomplete="given-name"
                                                             required />
                                                     </div>
+
+                                                    <small id="profileFirstNameError"
+                                                        class="text-danger d-block mt-1 field-error"
+                                                        aria-live="polite"></small>
                                                 </div>
                                             </div>
 
-                                            <!-- Last Name -->
                                             <div class="col-md-6">
                                                 <div class="auth-field mb-0">
-                                                    <label for="profileLastName" aria-label="Last name" class="fw-bold">
+                                                    <label for="profileLastName" class="fw-bold">
                                                         Last name
                                                     </label>
+
                                                     <div class="input-form form-control">
-                                                        <label for="profileLastName" aria-label="Last name">
+                                                        <label for="profileLastName">
                                                             <i class="fa-regular fa-user"></i>
                                                         </label>
                                                         <input type="text" id="profileLastName" name="lastName"
                                                             placeholder="Last name" autocomplete="family-name"
                                                             required />
                                                     </div>
+
+                                                    <small id="profileLastNameError"
+                                                        class="text-danger d-block mt-1 field-error"
+                                                        aria-live="polite"></small>
                                                 </div>
                                             </div>
 
-                                            <!-- Email -->
                                             <div class="col-12">
                                                 <div class="auth-field mb-0">
-                                                    <label for="profileEmail" aria-label="Email address"
-                                                        class="fw-bold">
+                                                    <label for="profileEmail" class="fw-bold">
                                                         Email address
                                                     </label>
+
                                                     <div class="input-form form-control">
-                                                        <label for="profileEmail" aria-label="Email address">
+                                                        <label for="profileEmail">
                                                             <i class="fa-regular fa-envelope"></i>
                                                         </label>
                                                         <input type="email" id="profileEmail" name="email"
                                                             placeholder="Email address" autocomplete="email" readonly />
                                                     </div>
+
+                                                    <small id="profileEmailError"
+                                                        class="text-danger d-block mt-1 field-error"
+                                                        aria-live="polite"></small>
                                                 </div>
                                             </div>
 
-                                            <!-- Phone -->
                                             <div class="col-md-6">
                                                 <div class="auth-field mb-0">
-                                                    <label for="profilePhone" aria-label="Phone number" class="fw-bold">
+                                                    <label for="profilePhone" class="fw-bold">
                                                         Phone number
                                                     </label>
+
                                                     <div class="input-form form-control">
-                                                        <label for="profilePhone" aria-label="Phone number">
+                                                        <label for="profilePhone">
                                                             <i class="fa-solid fa-phone"></i>
                                                         </label>
-
-                                                        <input type="number" id="profilePhone" name="phone"
+                                                        <input type="tel" id="profilePhone" name="phone"
                                                             placeholder="Phone number" autocomplete="tel" required />
                                                     </div>
+
+                                                    <small id="profilePhoneError"
+                                                        class="text-danger d-block mt-1 field-error"
+                                                        aria-live="polite"></small>
                                                 </div>
                                             </div>
 
-                                            <!-- Gender -->
                                             <div class="col-md-6">
                                                 <div class="auth-field mb-0">
-                                                    <label for="profileGender" aria-label="Gender" class="fw-bold">
+                                                    <label for="profileGender" class="fw-bold">
                                                         Gender
                                                     </label>
+
                                                     <div class="input-form form-control">
-                                                        <label for="profileGender" aria-label="Gender">
+                                                        <label for="profileGender">
                                                             <i class="fa-solid fa-venus-mars"></i>
                                                         </label>
 
                                                         <select id="profileGender" name="gender">
-                                                            <option value="" selected disabled>
-                                                                Select
-                                                            </option>
+                                                            <option value="" selected>Select</option>
                                                             <option value="male">Male</option>
                                                             <option value="female">Female</option>
                                                             <option value="other">Other</option>
                                                         </select>
                                                     </div>
+
+                                                    <small id="profileGenderError"
+                                                        class="text-danger d-block mt-1 field-error"
+                                                        aria-live="polite"></small>
                                                 </div>
                                             </div>
 
-                                            <!-- Submit -->
                                             <div class="col-12 mt-2">
                                                 <button type="submit" class="doozoBtn1 btn w-100" id="profileSubmit">
                                                     Update Profile
                                                     <i class="fa-solid fa-user-check ms-1"></i>
                                                 </button>
                                             </div>
+
                                         </div>
                                     </form>
+
                                 </div>
                             </div>
                         </div>
@@ -367,93 +385,258 @@
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="">
-                            <div class="accordion" id="">
-                                <div class="accordion-item faq-box mt-0 mb-3 shadow-none">
-                                    <h3 class="accordion-header" id="addressarea">
-                                        <button class="accordion-button collapsed fs-4 d-flex align-items-center gap-3"
-                                            type="button" data-bs-toggle="collapse" data-bs-target="#addressbox"
-                                            aria-expanded="false" aria-controls="addressbox">
-                                            <i class="ph-duotone ph-map-pin"></i>
-                                            Addresses
-                                        </button>
-                                    </h3>
-                                    <div id="addressbox" class="accordion-collapse collapse"
-                                        aria-labelledby="addressarea" data-bs-parent="#faqAccordion">
-                                        <div class="accordion-body px-sm-3 px-2 py-2 py-sm-3">
-                                            <div class="address-view">
-                                                <div class="address-box closed">
-                                                    <div class="fs-5 fw-bold mb-2">
-                                                        Abhishek Tripathi
-                                                    </div>
-                                                    <p class="mb-1 text-muted address">
-                                                        Phulera Gram Panchayat Office
-                                                    </p>
-                                                    <p class="mb-1 text-muted address-area">Phulera</p>
-                                                    <p class="mb-1 text-muted address-town-pin">
-                                                        Ballia - 277001
-                                                    </p>
-                                                    <p class="mb-1 text-muted address-mobile">
-                                                        986541237
-                                                    </p>
-                                                    <div class="address-btn mt-3">
-                                                        <button type="button"
-                                                            class="btn btn-doozo1 shadow-none border-1 border-black mx-0">
-                                                            <i class="ph-duotone ph-pencil me-2"></i>
-                                                            Edit
-                                                        </button>
-                                                        <button type="button" class="doozoBtn1 btn px-2"
-                                                            data-bs-toggle="modal" data-bs-target="#deleteAddressModal"
-                                                            aria-label="Address Delete">
-                                                            Delete
-                                                            <i class="ph-duotone ph-trash"></i>
-                                                        </button>
-                                                    </div>
+                        <div class="accordion sticky-125 mt-2" id="">
+                            <div class="accordion-item faq-box mt-0 mb-3 shadow-none">
+                                <h3 class="accordion-header" id="addressarea">
+                                    <button class="accordion-button collapsed fs-4 d-flex align-items-center gap-3"
+                                        type="button" data-bs-toggle="collapse" data-bs-target="#addressbox"
+                                        aria-expanded="false" aria-controls="addressbox">
+                                        <i class="ph-duotone ph-map-pin"></i>
+                                        Addresses
+                                    </button>
+                                </h3>
+                                <div id="addressbox" class="accordion-collapse collapse" aria-labelledby="addressarea">
+                                    <div class="accordion-body px-sm-3 px-2 py-2 py-sm-3">
+                                        <div class="address-view">
+                                            <div class="address-box closed">
+                                                <div class="fs-5 fw-bold mb-2">
+                                                    Abhishek Tripathi
                                                 </div>
-                                                <div class="address-box closed">
-                                                    <div class="fs-5 fw-bold mb-2">
-                                                        Abhishek Tripathi
-                                                    </div>
-                                                    <p class="mb-1 text-muted address">Unknown place</p>
-                                                    <p class="mb-1 text-muted address-area">Delhi</p>
-                                                    <p class="mb-1 text-muted address-town-pin">
-                                                        Delhi - 110001
-                                                    </p>
-                                                    <p class="mb-1 text-muted address-mobile">
-                                                        986541237
-                                                    </p>
-                                                    <div class="address-btn mt-3">
-                                                        <button type="button"
-                                                            class="btn btn-doozo1 shadow-none border-1 border-black mx-0">
-                                                            <i class="ph-duotone ph-pencil me-2"></i>
-                                                            Edit
-                                                        </button>
-                                                        <button type="button" class="doozoBtn1 btn px-2"
-                                                            data-bs-toggle="modal" data-bs-target="#deleteAddressModal"
-                                                            aria-label="Address Delete">
-                                                            Delete
-                                                            <i class="ph-duotone ph-trash"></i>
-                                                        </button>
-                                                    </div>
+                                                <p class="mb-1 text-muted address">
+                                                    Phulera Gram Panchayat Office
+                                                </p>
+                                                <p class="mb-1 text-muted address-area">Phulera</p>
+                                                <p class="mb-1 text-muted address-town-pin">
+                                                    Ballia - 277001
+                                                </p>
+                                                <p class="mb-1 text-muted address-mobile">
+                                                    986541237
+                                                </p>
+                                                <div class="address-btn mt-3">
+                                                    <button type="button"
+                                                        class="btn btn-doozo1 shadow-none border-1 border-black mx-0">
+                                                        <i class="ph-duotone ph-pencil me-2"></i>
+                                                        Edit
+                                                    </button>
+                                                    <button type="button" class="doozoBtn1 btn px-2 boozoredBtn1"
+                                                        data-bs-toggle="modal" data-bs-target="#deleteAddressModal"
+                                                        aria-label="Address Delete">
+                                                        Delete
+                                                        <i class="ph-duotone ph-trash"></i>
+                                                    </button>
+                                                    <button type="button"
+                                                        class="btn btn-doozo1 shadow-none border-1 border-black mx-0">
+                                                        <i class="ph-duotone ph-pencil me-2"></i>
+                                                        Set as default
+                                                    </button>
                                                 </div>
                                             </div>
-                                            <div class="text-center">
-                                                <button type="button" class="doozoBtn1 btn mx-auto mt-2 px-3"
-                                                    data-bs-toggle="modal" data-bs-target="#addAddressModal"
-                                                    aria-label="Address add">
-                                                    Add address <i class="fa-solid fa-plus"></i>
-                                                </button>
+                                            <div class="address-box closed">
+                                                <div class="fs-5 fw-bold mb-2">
+                                                    Abhishek Tripathi
+                                                </div>
+                                                <p class="mb-1 text-muted address">Unknown place</p>
+                                                <p class="mb-1 text-muted address-area">Delhi</p>
+                                                <p class="mb-1 text-muted address-town-pin">
+                                                    Delhi - 110001
+                                                </p>
+                                                <p class="mb-1 text-muted address-mobile">
+                                                    986541237
+                                                </p>
+                                                <div class="address-btn mt-3">
+                                                    <button type="button"
+                                                        class="btn btn-doozo1 shadow-none border-1 border-black mx-0">
+                                                        <i class="ph-duotone ph-pencil me-2"></i>
+                                                        Edit
+                                                    </button>
+                                                    <button type="button" class="doozoBtn1 btn px-2 boozoredBtn1"
+                                                        data-bs-toggle="modal" data-bs-target="#deleteAddressModal"
+                                                        aria-label="Address Delete">
+                                                        Delete
+                                                        <i class="ph-duotone ph-trash"></i>
+                                                    </button>
+                                                    <button type="button"
+                                                        class="btn btn-doozo1 shadow-none border-1 border-black mx-0">
+                                                        <i class="ph-duotone ph-pencil me-2"></i>
+                                                        Set as default
+                                                    </button>
+                                                </div>
                                             </div>
+                                        </div>
+                                        <div class="text-center">
+                                            <button type="button" class="doozoBtn1 btn mx-auto mt-2 px-3"
+                                                data-bs-toggle="modal" data-bs-target="#addAddressModal"
+                                                aria-label="Address add">
+                                                Add address <i class="fa-solid fa-plus"></i>
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    <div class="col-lg-6">
+                        <div class="accordion sticky-125 mt-2" id="">
+                            <div class="accordion-item faq-box mt-0 mb-3 shadow-none">
+                                <h3 class="accordion-header" id="addressarea">
+                                    <button class="accordion-button collapsed fs-4 d-flex align-items-center gap-3"
+                                        type="button" data-bs-toggle="collapse" data-bs-target="#passwordbx"
+                                        aria-expanded="false" aria-controls="passwordbx">
+                                        <i class="ph-duotone ph-map-pin"></i>
+                                        Change Password
+                                    </button>
+                                </h3>
+                                <div id="passwordbx" class="accordion-collapse collapse" aria-labelledby="addressarea">
+                                    <div class="accordion-body px-sm-3 px-2 py-2 py-sm-3">
+
+                                        <form id="changePasswordForm" class="row" novalidate
+                                            aria-label="Change password form">
+
+                                            <div class="col-12">
+                                                <div class="auth-field">
+                                                    <label for="oldPassword">Old Password</label>
+
+                                                    <div class="input-form form-control">
+                                                        <label for="oldPassword" aria-label="Password">
+                                                            <i class="ph-bold ph-lock-simple" aria-hidden="true"></i>
+                                                        </label>
+
+                                                        <input type="password" id="oldPassword" name="oldPassword"
+                                                            placeholder="Enter old password"
+                                                            autocomplete="current-password"
+                                                            aria-describedby="oldPasswordError" required>
+
+                                                        <button type="button" class="password-toggle"
+                                                            data-target="oldPassword" aria-label="Show password"
+                                                            aria-controls="oldPassword">
+                                                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                                        </button>
+                                                    </div>
+
+                                                    <small id="oldPasswordError"
+                                                        class="text-danger d-block mt-1 field-error"
+                                                        aria-live="polite"></small>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-6">
+                                                <div class="auth-field">
+                                                    <label for="newPassword">New Password</label>
+
+                                                    <div class="input-form form-control">
+                                                        <label for="newPassword" aria-label="Password">
+                                                            <i class="ph-bold ph-lock-simple" aria-hidden="true"></i>
+                                                        </label>
+
+                                                        <input type="password" id="newPassword" name="newPassword"
+                                                            placeholder="Enter new password" autocomplete="new-password"
+                                                            aria-describedby="newPasswordError" required>
+
+                                                        <button type="button" class="password-toggle"
+                                                            data-target="newPassword" aria-label="Show password"
+                                                            aria-controls="newPassword">
+                                                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                                        </button>
+                                                    </div>
+
+                                                    <small id="newPasswordError"
+                                                        class="text-danger d-block mt-1 field-error"
+                                                        aria-live="polite"></small>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-6">
+                                                <div class="auth-field">
+                                                    <label for="confPassword">Confirm New Password</label>
+
+                                                    <div class="input-form form-control">
+                                                        <label for="confPassword" aria-label="Password">
+                                                            <i class="ph-bold ph-lock-simple" aria-hidden="true"></i>
+                                                        </label>
+
+                                                        <input type="password" id="confPassword" name="confPassword"
+                                                            placeholder="Confirm new password"
+                                                            autocomplete="new-password"
+                                                            aria-describedby="confPasswordError" required>
+
+                                                        <button type="button" class="password-toggle"
+                                                            data-target="confPassword" aria-label="Show password"
+                                                            aria-controls="confPassword">
+                                                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                                        </button>
+                                                    </div>
+
+                                                    <small id="confPasswordError"
+                                                        class="text-danger d-block mt-1 field-error"
+                                                        aria-live="polite"></small>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="auth-message" role="status" aria-live="polite"></div>
+                                            </div>
+
+                                            <div class="text-center col-12">
+                                                <button type="submit"
+                                                    class="doozoBtn1 btn mx-auto mt-2 px-3 auth-submit">
+                                                    Change Password
+                                                </button>
+                                            </div>
+
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div
+                            class="d-flex flex-column flex-md-row align-items-center justify-content-center mb-md-3 mt-3 gap-2">
+                            <a href="forgot-password.html" class="doozoBtn1 w-100">Forgot Password</a>
+                            <button class="btn-danger btn doozoBtn1 boozoredBtn boozoredBtn1 w-100"
+                                data-bs-toggle="modal" data-bs-target="#deleteAccountModal" aria-label="Account Delete">
+                                Delete account <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                            <button class="doozoBtn1 boozoredBtn1 w-100">Logout
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
         <!-- profile area end -->
+
+        <!-- subscription area  -->
+        <section class="subscription-section bg-black border-bottom border-black">
+            <div class="container">
+                <div class="subscribe-box bg-dark">
+                    <div class="row">
+                        <div class="col-12 col-lg-6">
+                            <h2 id="newsletter-heading" class="section-heading-1 section-heading text-white">
+                                STAY UPTO DATE ABOUT OUR LATEST OFFERS
+                            </h2>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <form aria-labelledby="newsletter-heading">
+                                <div class="subscribe-form-input">
+                                    <label for="subscribe-email" class="visually-hidden">Email address</label>
+                                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                    <input type="email" name="email" id="subscribe-email"
+                                        class="form-control px-0 border-0 shadow-none"
+                                        placeholder="Enter your email address" autocomplete="email" required>
+                                </div>
+                                <button type="submit" class="w-100 btn-doozo btn shadow-none subscBtn bg-white">
+                                    Subscribe to Newsletter
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- subscription area end -->
     </main>
 
     <footer class="siteFooter">
@@ -495,7 +678,8 @@
                 </div>
                 <div class="col-lg-3 col-md-12 col-6 footBrand text-lg-start text-md-center text-end">
                     <a href="./">
-                        <img src="assets/images/Icons/white_logo.png" alt="DOOZO" class="logo" />
+                        <img src="assets/images/Icons/white_logo.png" alt="DOOZO" class="logo" loading="lazy"
+                            width="150" height="38" />
                     </a>
                     <div>
                         <a target="_blank" rel="noopener noreferrer" aria-label="Shop DOOZO on Amazon"
@@ -704,9 +888,7 @@
                 </div>
 
                 <div class="modal-body px-4 pb-4">
-                    <!-- Confirmation Screen -->
                     <div id="addressDeleteConfirm">
-                        <!-- Trash Icon -->
                         <div class="delete-address-icon mx-auto mb-4">
                             <i class="ph-duotone ph-trash"></i>
                         </div>
@@ -726,14 +908,13 @@
                                 Back
                             </button>
 
-                            <button type="button" class="btn doozoBtn1 w-50" id="confirmAddressDelete">
+                            <button type="button" class="btn doozoBtn1 w-50 boozoredBtn1" id="confirmAddressDelete">
                                 Delete
                                 <i class="ph-duotone ph-trash ms-1"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Success Screen -->
                     <div class="address-delete-success text-center py-4 d-none" id="addressDeleteSuccess">
                         <div class="success-checkmark mx-auto">
                             <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -782,7 +963,6 @@
 
                         <div class="row g-2">
 
-                            <!-- First Name -->
                             <div class="col-6">
                                 <div class="auth-field mb-0">
                                     <label for="addressFirstName" class="fw-bold">First name</label>
@@ -798,7 +978,6 @@
                                 </div>
                             </div>
 
-                            <!-- Last Name -->
                             <div class="col-6">
                                 <div class="auth-field mb-0">
                                     <label for="addressLastName" class="fw-bold">Last name</label>
@@ -814,7 +993,6 @@
                                 </div>
                             </div>
 
-                            <!-- Phone -->
                             <div class="col-12">
                                 <div class="auth-field mb-0">
                                     <label for="addressPhone" class="fw-bold">Phone number</label>
@@ -830,7 +1008,6 @@
                                 </div>
                             </div>
 
-                            <!-- Pincode -->
                             <div class="col-6">
                                 <div class="auth-field mb-0">
                                     <label for="addressPincode" class="fw-bold">Pincode</label>
@@ -846,7 +1023,6 @@
                                 </div>
                             </div>
 
-                            <!-- Locality / Town -->
                             <div class="col-6">
                                 <div class="auth-field mb-0">
                                     <label for="addressTown" class="fw-bold">Locality / Town</label>
@@ -862,7 +1038,6 @@
                                 </div>
                             </div>
 
-                            <!-- Flat / House / Building -->
                             <div class="col-12">
                                 <div class="auth-field mb-0">
                                     <label for="addressDetails" class="fw-bold">
@@ -881,7 +1056,6 @@
                                 </div>
                             </div>
 
-                            <!-- Landmark -->
                             <div class="col-12">
                                 <div class="auth-field mb-0">
                                     <label for="addressLandmark" class="fw-bold">
@@ -899,7 +1073,6 @@
                                 </div>
                             </div>
 
-                            <!-- Default Address -->
                             <div class="col-12 mt-2">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="defaultAddress" name="isDefault"
@@ -911,7 +1084,6 @@
                                 </div>
                             </div>
 
-                            <!-- Submit -->
                             <div class="col-12 mt-3">
                                 <button type="submit" class="doozoBtn1 btn w-100" id="addressAddSubmit">
 
@@ -925,6 +1097,70 @@
 
                     </form>
 
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- delete account modal -->
+    <div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close review-modal__close p-0" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body px-4 pb-4">
+                    <div id="accountDeleteConfirm">
+                        <div class="delete-address-icon mx-auto mb-4">
+                            <i class="ph-duotone ph-trash"></i>
+                        </div>
+
+                        <h2 class="fs-5 mb-2 text-center" id="deleteAccountModalTitle">
+                            Are you sure you want to delete this account?
+                        </h2>
+
+                        <p class="text-muted text-center mb-0">
+                            This action cannot be undone.
+                        </p>
+
+                        <div class="address-btn mt-4">
+                            <button type="button" class="btn btn-doozo1 shadow-none border-1 border-black w-50"
+                                data-bs-dismiss="modal">
+                                <i class="fa-solid fa-arrow-left me-2"></i>
+                                Back
+                            </button>
+
+                            <button type="button" class="btn doozoBtn1 w-50 boozoredBtn1" id="confirmAccountDelete">
+                                Delete
+                                <i class="ph-duotone ph-trash ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="address-delete-success text-center py-4 d-none" id="accountDeleteSuccess">
+                        <div class="success-checkmark mx-auto">
+                            <svg viewBox="0 0 52 52" aria-hidden="true">
+                                <circle class="success-circle" cx="26" cy="26" r="24" fill="none" />
+
+                                <path class="success-check" fill="none" d="M14 27l8 8 16-18" />
+                            </svg>
+                        </div>
+
+                        <h2 class="fs-4 fw-bold mt-4 mb-2">Account Deleted!</h2>
+
+                        <p class="text-muted mb-4">
+                            Your account has been successfully deleted.
+                        </p>
+
+                        <button type="button" class="btn mx-auto doozoBtn1 px-5" id="closeAccountDelete"
+                            data-bs-dismiss="modal">
+                            Done
+                            <i class="fa-solid fa-check ms-1"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
