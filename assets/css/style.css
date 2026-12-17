@@ -3837,6 +3837,16 @@ textarea,
     .cart-item-left h2 {
         max-width: 275px;
     }
+
+    .address-btn {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .address-btn button {
+        width: 100%;
+        max-width: 100%;
+    }
 }
 
 @media(max-width:575.98px) {
