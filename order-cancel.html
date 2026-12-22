@@ -14,10 +14,10 @@
 
     <link rel="stylesheet" href="assets/css/style.css" />
 
-    <title>Canceled Order Details | DOOZO</title>
+    <title>Canceled Order &amp; Refund Details | DOOZO</title>
     <meta name="description"
-        content="Review your canceled DOOZO order, its refund updates, purchased items, and payment summary." />
-    <link rel="canonical" href="./order-cancel.html" />
+        content="Review your canceled DOOZO order, canceled items, order total, and information about any applicable refund." />
+    <meta name="robots" content="noindex, follow" />
 </head>
 
 <body>
@@ -195,19 +195,18 @@
                         <div class="col-lg-6">
                             <div class="order-status me-2 canceled">Order Canceled</div>
                             <div class="small text-muted mt-2">Canceled on Dec 16, 2026 at 2:14 PM</div>
-                            <h1 class="fs-5 my-2 d-flex gap-2 align-items-center flex-wrap">
-                                <span class="orderCode">DZ-0276-H</span>
+                            <div class="d-flex gap-2 align-items-center flex-wrap">
+                                <h1 class="fs-5 my-2">Canceled order</h1>
+                                <span class="orderCode fs-5">DZ-0276-H</span>
                                 <button type="button" class="copyBtn" aria-label="Copy order number DZ-0276-H"
                                     title="Copy order number DZ-0276-H">
                                     <i class="fas fa-clone" aria-hidden="true"></i>
                                     <span>Copy</span>
                                 </button>
-                            </h1>
+                            </div>
                             <div class="small">
-                                Your order has been canceled successfully,
-                                <strong>Abhishek</strong>. A cancellation confirmation and refund updates (if
-                                applicable) will be sent to
-                                <strong>phulera@panchayet.com</strong>.
+                                Your order was canceled, Abhishek. Review the canceled items and refund information
+                                below.
                             </div>
                         </div>
                         <div class="col-lg-6">
@@ -218,7 +217,7 @@
                                             <button
                                                 class="btn btn-doozo1 print-button shadow-none border-1 border-black mx-0 w-100"
                                                 type="button" title="Download invoice">
-                                            <i class="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
+                                                <i class="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
                                                 Download Invoice
                                             </button>
                                         </div>
@@ -240,112 +239,22 @@
 
                 <div class="row">
                     <div class="col-lg-8">
-                        <div class="cartBox ">
-                            <div class="mb-2 me-2 order-status canceled">Order Canceled</div>
-                            <div class="order-status "> Carrier:
-                                <strong class="">
-                                    FedEx Express | <span class="text-theme-darker">784920194821</span>
-                                </strong>
-                            </div>
-                            <div class="text-muted my-2">Estimated Delivery:
-                                <strong class="text-black"> Friday, Dec 18,
-                                    2026 by 8:00
-                                    PM
-                                </strong>
-                            </div>
-                            <div class="tracking-timeline mt-4">
-                                <div class="tracking-timeline-box done">
-                                    <div class="tracking-icon-box">
-                                        <i class="ph-duotone ph-package"></i>
-                                    </div>
-                                    <span class="tracking-line"></span>
-                                    <div class="tracking-status-box">
-                                        <div class="d-flex gap-2 align-items-center mb-1">
-                                            <h5 class="mb-0">Order Confirmed</h5>
-                                            <span class="status">Current</span>
-                                            <span class="status-done">
-                                                <i class="ph-duotone ph-check-circle"></i>
-                                            </span>
-                                        </div>
-                                        <p class="status-desc mb-1 text-muted">
-                                            Your order has been received and is being prepared
-                                        </p>
-                                        <div class="track-time align-items-center gap-2 small">
-                                            <i class="ph-duotone ph-clock"></i>
-                                            <span class="text-muted"> Sept 16, 2025 - 10:30 AM</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tracking-timeline-box active">
-                                    <div class="tracking-icon-box">
-                                        <i class="ph-duotone ph-truck"></i>
-                                    </div>
-                                    <span class="tracking-line"></span>
-                                    <div class="tracking-status-box">
-                                        <div class="d-flex gap-2 align-items-center mb-1">
-                                            <h5 class="mb-0">Shipped</h5>
-                                            <span class="status">Current</span>
-                                            <span class="status-done">
-                                                <i class="ph-duotone ph-check-circle"></i>
-                                            </span>
-                                        </div>
-                                        <p class="status-desc mb-1 text-muted">
-                                            Your package has left our warehouse
-                                        </p>
-                                        <div class="track-time align-items-center gap-2 small">
-                                            <i class="ph-duotone ph-clock"></i>
-                                            <span class="text-muted"> Sept 16, 2025 - 2:15 PM</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tracking-timeline-box ">
-                                    <div class="tracking-icon-box">
-                                        <i class="ph-duotone ph-map-pin"></i>
-                                    </div>
-                                    <span class="tracking-line"></span>
-                                    <div class="tracking-status-box">
-                                        <div class="d-flex gap-2 align-items-center mb-1">
-                                            <h5 class="mb-0">In Transit</h5>
-                                            <span class="status">Current</span>
-                                            <span class="status-done">
-                                                <i class="ph-duotone ph-check-circle"></i>
-                                            </span>
-                                        </div>
-                                        <p class="status-desc mb-1 text-muted">
-                                            Your package is on its way to you
-                                        </p>
-                                        <div class="track-time align-items-center gap-2 small">
-                                            <i class="ph-duotone ph-clock"></i>
-                                            <span class="text-muted"> </span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tracking-timeline-box ">
-                                    <div class="tracking-icon-box">
-                                        <i class="ph-duotone ph-seal-check"></i>
-                                    </div>
-                                    <div class="tracking-status-box">
-                                        <div class="d-flex gap-2 align-items-center mb-1">
-                                            <h5 class="mb-0">Delivered</h5>
-                                            <span class="status">Current</span>
-                                            <span class="status-done">
-                                                <i class="ph-duotone ph-check-circle"></i>
-                                            </span>
-                                        </div>
-                                        <p class="status-desc mb-1 text-muted">
-                                            Your package has been delivered
-                                        </p>
-                                        <div class="track-time align-items-center gap-2 small">
-                                            <i class="ph-duotone ph-clock"></i>
-                                            <span class="text-muted"> </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="cartBox">
+                            <section class="border bg-body-tertiary rounded px-2 px-lg-3 py-2 py-lg-3 mb-3"
+                                aria-labelledby="cancellation-update-heading">
+                                <h2 id="cancellation-update-heading"
+                                    class="order-head text-theme-darker fs-5 border-bottom pb-2">
+                                    Cancellation update
+                                </h2>
+                                <p class="mb-0 text-muted">
+                                    This order will not be shipped. Any applicable refund updates will be sent to
+                                    <strong class="text-black">phulera@panchayet.com</strong>.
+                                </p>
+                            </section>
 
                             <div class="border bg-body-tertiary rounded px-2 px-lg-3 py-2 py-lg-3">
 
-                                <h3 class="order-head text-theme-darker pb-2 border-bottom">Order Details</h3>
+                                <h3 class="order-head text-theme-darker pb-2 border-bottom">Canceled Items</h3>
 
                                 <div class="cart-item position-relative">
                                     <div class="cart-img">
@@ -384,7 +293,7 @@
                                                     Rockstar Trucker
                                                 </h2>
                                                 <p class="mb-2 text-muted">
-                                                    <strong>QTY :</strong> 2
+                                                    <strong>QTY:</strong> 2
                                                 </p>
                                             </div>
                                             <div class="d-flex justify-content-between align-items-end">
@@ -425,29 +334,25 @@
                                         <strong>₹30</strong>
                                     </div>
                                     <div class="d-flex justify-content-between border-top pt-3 align-items-center">
-                                        <span class="fs-5 fw-bold">Total</span> <strong>₹2,697</strong>
+                                        <span class="fs-5 fw-bold">Total</span> <strong>₹2,727</strong>
                                     </div>
                                 </div>
                             </div>
 
 
-                            <div
-                                class="mt-2 px-2 py-2 py-lg-3 px-lg-3 border-secondary-subtle border rounded bg-body-tertiary">
-                                <h3 class="order-head text-theme-darker fs-5 border-bottom pb-2">Shipping address</h3>
-                                <div class="fs-5 fw-bold mb-2">
-                                    Abhishek Tripathi
-                                </div>
-                                <p class="mb-1 text-muted address">
-                                    Phulera Gram Panchayat Office
+                            <section class="mt-2 px-2 py-2 py-lg-3 px-lg-3 border-secondary-subtle border rounded bg-body-tertiary"
+                                aria-labelledby="refund-information-heading">
+                                <h3 id="refund-information-heading"
+                                    class="order-head text-theme-darker fs-5 border-bottom pb-2">
+                                    Refund information
+                                </h3>
+                                <p class="mb-2 text-muted">
+                                    If this order is eligible for a refund, we’ll email the status and timing to:
                                 </p>
-                                <p class="mb-1 text-muted address-area">Phulera</p>
-                                <p class="mb-1 text-muted address-town-pin">
-                                    Ballia - 277001
+                                <p class="mb-0 fw-semibold">
+                                    phulera@panchayet.com
                                 </p>
-                                <p class="mb-1 text-muted address-mobile">
-                                    986541237
-                                </p>
-                            </div>
+                            </section>
                         </div>
                     </div>
                 </div>

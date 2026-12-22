@@ -14,10 +14,10 @@
 
     <link rel="stylesheet" href="assets/css/style.css" />
 
-    <title>Order Details &amp; Tracking | DOOZO</title>
+    <title>Order Confirmation &amp; Details | DOOZO</title>
     <meta name="description"
-        content="Track your DOOZO order's delivery progress, view its items and payment summary, and check the shipping address." />
-    <link rel="canonical" href="./order-details.html" />
+        content="Review your confirmed DOOZO order, estimated delivery, item list, and payment details." />
+    <meta name="robots" content="noindex, follow" />
 </head>
 
 <body>
@@ -180,7 +180,7 @@
                                 <i class="fa-regular fa-house" aria-hidden="true"></i>
                             </a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Order Details</li>
+                        <li class="breadcrumb-item" aria-current="page">Order Confirmed</li>
                     </ol>
                 </nav>
             </div>
@@ -194,20 +194,20 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="order-status me-2 confirmed">Order Confirmed</div>
-                            <div class="small text-muted mt-2">Placed on Dec 16, 2026 at 2:14 PM</div>
-                            <h1 class="fs-5 my-2 d-flex gap-2 align-items-center flex-wrap">
-                                <span class="orderCode">DZ-2326-K</span>
-
+                            <div class="small text-muted mt-2">Placed on Dec 22, 2026 at 2:14 PM</div>
+                            <div class="d-flex gap-2 align-items-center flex-wrap">
+                                <h1 class="fs-5 my-2">Confirmed order</h1>
+                                <span class="orderCode fs-5">DZ-2326-K</span>
                                 <button type="button" class="copyBtn" aria-label="Copy order number DZ-2326-K"
                                     title="Copy order number DZ-2326-K">
                                     <i class="fas fa-clone" aria-hidden="true"></i>
                                     <span>Copy</span>
                                 </button>
-                            </h1>
-                            <div class="small">Thank you,
-                                <strong>Abhishek</strong>! We’ve sent a confirmation receipt and live tracking updates
-                                to
-                                <strong>phulera@panchayet.com</strong>.
+                            </div>
+                            <div class="small">
+                                Thanks, <strong>Abhishek</strong> — your order is confirmed. We’ve emailed the
+                                confirmation to <strong>phulera@panchayet.com</strong>. Tracking details will be
+                                available after dispatch.
                             </div>
                         </div>
                         <div class="col-lg-6">
@@ -218,7 +218,7 @@
                                             <button
                                                 class="btn btn-doozo1 print-button shadow-none border-1 border-black mx-0 w-100"
                                                 type="button" title="Download invoice">
-                                            <i class="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
+                                                <i class="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>
                                                 Download Invoice
                                             </button>
                                         </div>
@@ -241,104 +241,100 @@
                 <div class="row">
                     <div class="col-lg-8">
                         <div class="cartBox ">
-                            <div class="mb-2 me-2 order-status placed">Order Placed — Confirmed</div>
-                            <div class="order-status "> Carrier:
-                                <strong class="">
-                                    FedEx Express | <span class="text-theme-darker">784920194821</span>
-                                </strong>
+                            <div class="order-status placed">Tracking details pending dispatch</div>
+                            <p class="text-muted my-2">
+                                Carrier and tracking information will appear here after your order ships.
+                            </p>
+                            <div class="text-muted my-2">Estimated delivery:
+                                <strong class="text-black">Sunday, Dec 27, 2026 by 8:00 PM</strong>
                             </div>
-                            <div class="text-muted my-2">Estimated Delivery:
-                                <strong class="text-black"> Friday, Dec 18,
-                                    2026 by 8:00
-                                    PM
-                                </strong>
-                            </div>
-                            <div class="tracking-timeline mt-4">
-                                <div class="tracking-timeline-box done">
-                                    <div class="tracking-icon-box">
-                                        <i class="ph-duotone ph-package"></i>
+                            <div class="tracking-timeline mt-4" role="list" aria-label="Order progress">
+                                <div class="tracking-timeline-box active" role="listitem" aria-current="step">
+                                    <div class="tracking-icon-box"><i class="ph-duotone ph-cube" aria-hidden="true"></i>
                                     </div>
-                                    <span class="tracking-line"></span>
+                                    <span class="tracking-line" aria-hidden="true"></span>
                                     <div class="tracking-status-box">
                                         <div class="d-flex gap-2 align-items-center mb-1">
-                                            <h5 class="mb-0">Order Confirmed</h5>
-                                            <span class="status">Current</span>
-                                            <span class="status-done">
-                                                <i class="ph-duotone ph-check-circle"></i>
-                                            </span>
+                                            <h5 class="mb-0">Order Confirmed</h5><span class="status">Current</span>
+                                            <span class="status-done"><i class="ph-duotone ph-check-circle"
+                                                    aria-hidden="true"></i></span>
                                         </div>
-                                        <p class="status-desc mb-1 text-muted">
-                                            Your order has been received and is being prepared
+                                        <p class="status-desc mb-1 text-muted">Your order was received and confirmed.
                                         </p>
                                         <div class="track-time align-items-center gap-2 small">
-                                            <i class="ph-duotone ph-clock"></i>
-                                            <span class="text-muted"> Sept 16, 2025 - 10:30 AM</span>
+                                            <i class="ph-duotone ph-clock" aria-hidden="true"></i>
+                                            <time class="text-muted" datetime="2026-12-22T14:14">Dec 22, 2026 at 2:14
+                                                PM</time>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="tracking-timeline-box active">
-                                    <div class="tracking-icon-box">
-                                        <i class="ph-duotone ph-truck"></i>
-                                    </div>
-                                    <span class="tracking-line"></span>
+                                <div class="tracking-timeline-box" role="listitem">
+                                    <div class="tracking-icon-box"><i class="ph-duotone ph-package"
+                                            aria-hidden="true"></i></div>
+                                    <span class="tracking-line" aria-hidden="true"></span>
                                     <div class="tracking-status-box">
                                         <div class="d-flex gap-2 align-items-center mb-1">
-                                            <h5 class="mb-0">Shipped</h5>
-                                            <span class="status">Current</span>
-                                            <span class="status-done">
-                                                <i class="ph-duotone ph-check-circle"></i>
-                                            </span>
+                                            <h5 class="mb-0">Processing</h5><span class="status">Upcoming</span>
+                                            <span class="status-done"><i class="ph-duotone ph-check-circle"
+                                                    aria-hidden="true"></i></span>
                                         </div>
-                                        <p class="status-desc mb-1 text-muted">
-                                            Your package has left our warehouse
-                                        </p>
-                                        <div class="track-time align-items-center gap-2 small">
-                                            <i class="ph-duotone ph-clock"></i>
-                                            <span class="text-muted"> Sept 16, 2025 - 2:15 PM</span>
-                                        </div>
+                                        <p class="status-desc mb-1 text-muted">Your items will be packed and prepared
+                                            for dispatch.</p>
                                     </div>
                                 </div>
-                                <div class="tracking-timeline-box ">
-                                    <div class="tracking-icon-box">
-                                        <i class="ph-duotone ph-map-pin"></i>
-                                    </div>
-                                    <span class="tracking-line"></span>
+                                <div class="tracking-timeline-box" role="listitem">
+                                    <div class="tracking-icon-box"><i class="ph-duotone ph-truck-trailer"
+                                            aria-hidden="true"></i></div>
+                                    <span class="tracking-line" aria-hidden="true"></span>
                                     <div class="tracking-status-box">
                                         <div class="d-flex gap-2 align-items-center mb-1">
-                                            <h5 class="mb-0">In Transit</h5>
-                                            <span class="status">Current</span>
-                                            <span class="status-done">
-                                                <i class="ph-duotone ph-check-circle"></i>
-                                            </span>
+                                            <h5 class="mb-0">Shipped</h5><span class="status">Upcoming</span>
+                                            <span class="status-done"><i class="ph-duotone ph-check-circle"
+                                                    aria-hidden="true"></i></span>
                                         </div>
-                                        <p class="status-desc mb-1 text-muted">
-                                            Your package is on its way to you
-                                        </p>
-                                        <div class="track-time align-items-center gap-2 small">
-                                            <i class="ph-duotone ph-clock"></i>
-                                            <span class="text-muted"> </span>
-                                        </div>
+                                        <p class="status-desc mb-1 text-muted">Your package will leave our warehouse
+                                            once it is ready.</p>
                                     </div>
                                 </div>
-                                <div class="tracking-timeline-box ">
-                                    <div class="tracking-icon-box">
-                                        <i class="ph-duotone ph-seal-check"></i>
-                                    </div>
+                                <div class="tracking-timeline-box" role="listitem">
+                                    <div class="tracking-icon-box"><i class="ph-duotone ph-map-pin"
+                                            aria-hidden="true"></i></div>
+                                    <span class="tracking-line" aria-hidden="true"></span>
                                     <div class="tracking-status-box">
                                         <div class="d-flex gap-2 align-items-center mb-1">
-                                            <h5 class="mb-0">Delivered</h5>
-                                            <span class="status">Current</span>
-                                            <span class="status-done">
-                                                <i class="ph-duotone ph-check-circle"></i>
-                                            </span>
+                                            <h5 class="mb-0">In Transit</h5><span class="status">Upcoming</span>
+                                            <span class="status-done"><i class="ph-duotone ph-check-circle"
+                                                    aria-hidden="true"></i></span>
                                         </div>
-                                        <p class="status-desc mb-1 text-muted">
-                                            Your package has been delivered
-                                        </p>
-                                        <div class="track-time align-items-center gap-2 small">
-                                            <i class="ph-duotone ph-clock"></i>
-                                            <span class="text-muted"> </span>
+                                        <p class="status-desc mb-1 text-muted">Tracking updates will appear after
+                                            dispatch.</p>
+                                    </div>
+                                </div>
+                                <div class="tracking-timeline-box" role="listitem">
+                                    <div class="tracking-icon-box"><i class="ph-duotone ph-truck"
+                                            aria-hidden="true"></i></div>
+                                    <span class="tracking-line" aria-hidden="true"></span>
+                                    <div class="tracking-status-box">
+                                        <div class="d-flex gap-2 align-items-center mb-1">
+                                            <h5 class="mb-0">Out for Delivery</h5><span class="status">Upcoming</span>
+                                            <span class="status-done"><i class="ph-duotone ph-check-circle"
+                                                    aria-hidden="true"></i></span>
                                         </div>
+                                        <p class="status-desc mb-1 text-muted">The local courier will bring your package
+                                            to the shipping address.</p>
+                                    </div>
+                                </div>
+                                <div class="tracking-timeline-box" role="listitem">
+                                    <div class="tracking-icon-box"><i class="ph-duotone ph-seal-check"
+                                            aria-hidden="true"></i></div>
+                                    <div class="tracking-status-box">
+                                        <div class="d-flex gap-2 align-items-center mb-1">
+                                            <h5 class="mb-0">Delivered</h5><span class="status">Upcoming</span>
+                                            <span class="status-done"><i class="ph-duotone ph-check-circle"
+                                                    aria-hidden="true"></i></span>
+                                        </div>
+                                        <p class="status-desc mb-1 text-muted">Your package will be delivered to the
+                                            shipping address.</p>
                                     </div>
                                 </div>
                             </div>
@@ -425,7 +421,7 @@
                                         <strong>₹30</strong>
                                     </div>
                                     <div class="d-flex justify-content-between border-top pt-3 align-items-center">
-                                        <span class="fs-5 fw-bold">Total</span> <strong>₹2,697</strong>
+                                        <span class="fs-5 fw-bold">Total</span> <strong>₹2,727</strong>
                                     </div>
                                 </div>
                             </div>
@@ -653,8 +649,7 @@
                 <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
             </button>
             <a href="https://wa.me/917719878105?text=Hi%20I%20have%20a%20question" target="_blank" class="whatsappBtn"
-                rel="noopener noreferrer" aria-label="Chat with DOOZO on WhatsApp"
-                title="Chat with DOOZO on WhatsApp">
+                rel="noopener noreferrer" aria-label="Chat with DOOZO on WhatsApp" title="Chat with DOOZO on WhatsApp">
                 <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             </a>
         </div>
