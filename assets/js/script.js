@@ -3403,6 +3403,62 @@
     });
   }
 
+  // copy button
+  function copyOrderCode() {
+    $(document).on("click", ".copyBtn", function () {
+      const $btn = $(this);
+      const $icon = $btn.find("i");
+      const $text = $btn.find("span");
+      const code = $btn.siblings(".orderCode").text().trim();
+
+      if (!code || $btn.data("copying")) return;
+
+      $btn.data("copying", true);
+
+      const success = () => {
+        $icon.removeClass("fa-clone").addClass("fa-check");
+        $text.text("Copied!");
+        $btn.addClass("copied");
+
+        setTimeout(() => {
+          $icon.removeClass("fa-check").addClass("fa-clone");
+          $text.text("Copy");
+          $btn.removeClass("copied").removeData("copying");
+        }, 2000);
+      };
+
+      const fallback = () => {
+        const textarea = document.createElement("textarea");
+        textarea.value = code;
+        textarea.style.cssText =
+          "position:fixed;opacity:0;pointer-events:none;";
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        let copied = false;
+
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {}
+
+        textarea.remove();
+
+        if (copied) {
+          success();
+        } else {
+          $btn.removeData("copying");
+          console.error("Unable to copy order code.");
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(success).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
   //   Boot
   $(function () {
     [
@@ -3436,6 +3492,7 @@
       initAddAddress,
       initChangePassword,
       deleteAccount,
+      copyOrderCode,
     ].forEach((init) => {
       try {
         init();
