@@ -14,7 +14,7 @@
 
     <link rel="stylesheet" href="assets/css/style.css" />
 
-    <title>Contact Us | DOOZO</title>
+    <title>Contact DOOZO | Customer Support</title>
     <meta name="description"
         content="Get in touch with DOOZO customer support for questions about products, orders, shipping, returns, or other assistance." />
     <link rel="canonical" href="./contact.html" />
@@ -183,146 +183,159 @@
         <!-- breadcrumb end -->
 
         <!-- section contact  -->
-        <section class="contact-section position-relative">
+        <section class="contact-section contact-page position-relative">
             <div class="container">
-                <h1 class="section-heading text-center mb-4">
-                    Contact Us
-                </h1>
+                <div class="contact-intro">
+                    <p class="contact-eyebrow">CUSTOMER CARE</p>
+                    <h1 class="section-heading">Let's get in touch.</h1>
+                    <p>Questions about a product, order, delivery, or return? Send us a message or contact our support
+                        team directly.</p>
+                </div>
 
-                <div class="row">
-                    <div class="col-lg-6">
-                        <form class="contactForm" id="formContact" novalidate>
-                            <div class="row">
-                                <!-- Name -->
-                                <div class="col-md-6">
-                                    <div class="auth-field">
-                                        <div class="input-form form-control">
-                                            <label for="contactName">
-                                                <i class="ph-bold ph-user" aria-hidden="true"></i>
-                                                <span class="visually-hidden">Full name</span>
-                                            </label>
+                <div class="row contact-layout g-4 align-items-stretch mb-4">
+                    <div class="col-lg-7">
+                        <div class="contact-card contact-form-card">
+                            <h2 class="contact-card-title" id="contact-form-heading">Send us a message</h2>
+                            <p class="contact-card-note">Share a few details. We'll open your email app so you can send
+                                your message.</p>
+                            <form class="contactForm" id="formContact" aria-labelledby="contact-form-heading"
+                                novalidate>
+                                <div class="row">
+                                    <!-- Name -->
+                                    <div class="col-md-6">
+                                        <div class="auth-field">
+                                            <div class="input-form form-control">
+                                                <label for="contactName">
+                                                    <i class="ph-bold ph-user" aria-hidden="true"></i>
+                                                    <span class="visually-hidden">Full name</span>
+                                                </label>
 
-                                            <input type="text" id="contactName" name="name"
-                                                placeholder="Enter your name" autocomplete="name" minlength="2"
-                                                maxlength="80" aria-describedby="contactNameError" required>
+                                                <input type="text" id="contactName" name="name"
+                                                    placeholder="Enter your name" autocomplete="name" minlength="2"
+                                                    maxlength="80" aria-describedby="contactNameError" required>
+                                            </div>
+
+                                            <small id="contactNameError" class="field-error text-danger d-block mt-1"
+                                                aria-live="polite"></small>
                                         </div>
+                                    </div>
 
-                                        <small id="contactNameError" class="field-error text-danger d-block mt-1"
-                                            aria-live="polite"></small>
+                                    <!-- Email -->
+                                    <div class="col-md-6">
+                                        <div class="auth-field">
+                                            <div class="input-form form-control">
+                                                <label for="contactEmail">
+                                                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                                    <span class="visually-hidden">Email address</span>
+                                                </label>
+
+                                                <input type="email" id="contactEmail" name="email"
+                                                    placeholder="Enter your email" autocomplete="email" maxlength="254"
+                                                    aria-describedby="contactEmailError" required>
+                                            </div>
+
+                                            <small id="contactEmailError" class="field-error text-danger d-block mt-1"
+                                                aria-live="polite"></small>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <!-- Email -->
-                                <div class="col-md-6">
-                                    <div class="auth-field">
-                                        <div class="input-form form-control">
-                                            <label for="contactEmail">
-                                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-                                                <span class="visually-hidden">Email address</span>
-                                            </label>
+                                <!-- Phone -->
+                                <div class="auth-field mt-md-3">
+                                    <div class="input-form form-control">
+                                        <label for="contactPhone">
+                                            <i class="ph-bold ph-phone" aria-hidden="true"></i>
+                                            <span class="visually-hidden">Phone number</span>
+                                        </label>
 
-                                            <input type="email" id="contactEmail" name="email"
-                                                placeholder="Enter your email" autocomplete="email" maxlength="254"
-                                                aria-describedby="contactEmailError" required>
-                                        </div>
-
-                                        <small id="contactEmailError" class="field-error text-danger d-block mt-1"
-                                            aria-live="polite"></small>
+                                        <input type="tel" id="contactPhone" name="phone"
+                                            placeholder="Enter your contact number" autocomplete="tel" inputmode="tel"
+                                            maxlength="20" aria-describedby="contactPhoneError" required>
                                     </div>
-                                </div>
-                            </div>
 
-                            <!-- Phone -->
-                            <div class="auth-field mt-md-3">
-                                <div class="input-form form-control">
-                                    <label for="contactPhone">
-                                        <i class="ph-bold ph-phone" aria-hidden="true"></i>
-                                        <span class="visually-hidden">Phone number</span>
+                                    <small id="contactPhoneError" class="field-error text-danger d-block mt-1"
+                                        aria-live="polite"></small>
+                                </div>
+
+                                <!-- Message -->
+                                <div class="auth-field mt-md-4">
+                                    <label for="contactComment" class="visually-hidden">
+                                        Your message
                                     </label>
 
-                                    <input type="tel" id="contactPhone" name="phone"
-                                        placeholder="Enter your contact number" autocomplete="tel" inputmode="tel"
-                                        maxlength="20" aria-describedby="contactPhoneError" required>
+                                    <textarea class="form-control" id="contactComment" name="message"
+                                        placeholder="Tell us your comments here" rows="4" minlength="10"
+                                        maxlength="1000" aria-describedby="contactCommentError" required></textarea>
+
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small id="contactCommentError" class="field-error text-danger d-block mt-1"
+                                            aria-live="polite"></small>
+
+                                        <small class="text-muted mt-1">
+                                            <span id="contactCharCount">0</span>/1000
+                                        </small>
+                                    </div>
                                 </div>
 
-                                <small id="contactPhoneError" class="field-error text-danger d-block mt-1"
-                                    aria-live="polite"></small>
-                            </div>
-
-                            <!-- Message -->
-                            <div class="auth-field mt-md-4">
-                                <label for="contactComment" class="visually-hidden">
-                                    Your message
-                                </label>
-
-                                <textarea class="form-control" id="contactComment" name="message"
-                                    placeholder="Tell us your comments here" rows="4" minlength="10" maxlength="1000"
-                                    aria-describedby="contactCommentError" required></textarea>
-
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <small id="contactCommentError" class="field-error text-danger d-block mt-1"
-                                        aria-live="polite"></small>
-
-                                    <small class="text-muted mt-1">
-                                        <span id="contactCharCount">0</span>/1000
-                                    </small>
+                                <div class="contact-message contact-email-status mt-3" id="contactMessage" role="status"
+                                    aria-live="polite" hidden>
                                 </div>
-                            </div>
 
-                            <div class="contact-message text-success mt-3 text-center" id="contactMessage" role="status"
-                                aria-live="polite" hidden>
-                            </div>
-
-                            <button type="submit" class="btn mx-auto mt-3 doozoBtn1 w-50" id="contactSubmit">
-                                <span class="submit-text">Submit</span>
-                                <i class="ph-bold ph-arrow-right"></i>
-                            </button>
-                        </form>
-                    </div>
-                    <div class="col-lg-6">
-                        <h2 class="mt-4 mt-lg-0 fs-4">CONTACT INFORMATION</h2>
-                        <p class="">
-                            We’d love to hear from you.
-                            Whether you have a question about our products, an order, our website, or simply want to
-                            share your feedback, our team is here to help. Your comments and suggestions are always
-                            appreciated.
-                        </p>
-                        <h3 class="fs-5 fw-bold ">Customer Support</h3>
-                        <div class="contact-links">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
-                                <a href="https://wa.me/917719878105?text=Hi%20I%20have%20a%20question" class=" m-0"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Chat with DOOZO on WhatsApp">+91 7719878105</a>
-                            </div>
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="fa-regular fa-envelope fs-5" aria-hidden="true"></i>
-                                <a href="mailto:contact@godoozo.com" class=" m-0"
-                                    aria-label="email us">contact@godoozo.com</a>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <i class="fa-solid fa-location-dot fs-5 mt-1" aria-hidden="true"></i>
-                                <div>
-                                    A Wing, Flat no 806
-                                    Agarwal Solitaire
-                                    Rustomjee Global City, Virar West, Vasai-Virar,
-                                    Maharashtra
-                                    401303
-                                </div>
-                            </div>
+                                <button type="submit" class="btn mx-auto mt-3 doozoBtn1 w-50" id="contactSubmit">
+                                    <span class="submit-text">Send via email</span>
+                                    <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </form>
                         </div>
-                        <p class="text-muted mt-2">
-                            For online queries, order assistance, product information, returns, exchanges, or
-                            general support, please reach out to our customer service team through WhatsApp or
-                            email.
-                        </p>
-                        <p>
-                            <strong> DOOZO<sup>®</sup></strong> — Built Different. Worn Different.
-                        </p>
-                        <p class="text-muted small">Thank you for choosing DOOZO<sup>®</sup>. We appreciate your support
-                            and
-                            look
-                            forward to hearing from you.</p>
+                    </div>
+                    <div class="col-lg-5">
+                        <aside class="contact-card contact-info-card" aria-labelledby="contact-info-heading">
+                            <p class="contact-eyebrow">HERE TO HELP</p>
+                            <h2 class="contact-card-title" id="contact-info-heading">Contact information</h2>
+                            <p class="">
+                                We’d love to hear from you.
+                                Whether you have a question about our products, an order, our website, or simply want to
+                                share your feedback, our team is here to help. Your comments and suggestions are always
+                                appreciated.
+                            </p>
+                            <h3 class="contact-subheading">Customer support</h3>
+                            <div class="contact-links">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp fs-5" aria-hidden="true"></i>
+                                    <a href="https://wa.me/917719878105?text=Hi%20I%20have%20a%20question" class=" m-0"
+                                        target="_blank" rel="noopener noreferrer"
+                                        aria-label="Chat with DOOZO on WhatsApp">+91 7719878105</a>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-envelope fs-5" aria-hidden="true"></i>
+                                    <a href="mailto:contact@godoozo.com" class=" m-0"
+                                        aria-label="Email DOOZO support">contact@godoozo.com</a>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <i class="fa-solid fa-location-dot fs-5 mt-1" aria-hidden="true"></i>
+                                    <address class="m-0">
+                                        A Wing, Flat no 806
+                                        Agarwal Solitaire
+                                        Rustomjee Global City, Virar West, Vasai-Virar,
+                                        Maharashtra
+                                        401303
+                                    </address>
+                                </div>
+                            </div>
+                            <p class="text-muted mt-2">
+                                For online queries, order assistance, product information, returns, exchanges, or
+                                general support, please reach out to our customer service team through WhatsApp or
+                                email.
+                            </p>
+                            <p>
+                                <strong> DOOZO<sup>®</sup></strong> — Built Different. Worn Different.
+                            </p>
+                            <p class="text-muted small">Thank you for choosing DOOZO<sup>®</sup>. We appreciate your
+                                support
+                                and
+                                look
+                                forward to hearing from you.</p>
+                        </aside>
                     </div>
                 </div>
             </div>
@@ -336,7 +349,7 @@
                     <div class="row">
                         <div class="col-12 col-lg-6">
                             <h2 id="newsletter-heading" class="section-heading-1 section-heading text-white">
-                                STAY UPTO DATE ABOUT OUR LATEST OFFERS
+                                STAY UP TO DATE ABOUT OUR LATEST OFFERS
                             </h2>
                         </div>
                         <div class="col-12 col-lg-6">

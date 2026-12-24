@@ -2454,9 +2454,6 @@
     const $message = $("#contactMessage");
     const $charCount = $("#contactCharCount");
 
-    let messageTimer;
-    let submitTimer;
-
     function validateField($input) {
       const value = $input.val().trim();
       const name = $input.attr("name");
@@ -2532,11 +2529,6 @@
     $form.on("submit", function (e) {
       e.preventDefault();
 
-      if ($button.prop("disabled")) return;
-
-      clearTimeout(messageTimer);
-      clearTimeout(submitTimer);
-
       $message
         .stop(true, true)
         .hide()
@@ -2563,59 +2555,28 @@
         return;
       }
 
-      const originalText = $button.html();
+      const name = $form.find('[name="name"]').val().trim();
+      const body = [
+        `Name: ${name}`,
+        `Email: ${$form.find('[name="email"]').val().trim()}`,
+        `Phone: ${$form.find('[name="phone"]').val().trim()}`,
+        "",
+        "Message:",
+        $form.find('[name="message"]').val().trim(),
+      ].join("\n");
+      const subject = encodeURIComponent(`DOOZO contact request from ${name}`);
+      const mailto = `mailto:contact@godoozo.com?subject=${subject}&body=${encodeURIComponent(body)}`;
 
-      $button.prop("disabled", true);
+      $message
+        .html(
+          'Your email app should open with your message. Review and send it there. If it does not open, <a href="mailto:contact@godoozo.com">email us directly</a>.',
+        )
+        .prop("hidden", false);
 
-      $button.html(`
-            <i class="fa-solid fa-spinner fa-spin"
-                aria-hidden="true"></i>
-            Sending...
-        `);
-
-      submitTimer = setTimeout(function () {
-        $button.prop("disabled", false);
-        $button.html(originalText);
-
-        $form[0].reset();
-
-        $form.find(".auth-field").removeClass("is-valid is-invalid");
-
-        $form.find("input, textarea").removeAttr("aria-invalid");
-
-        $form.find(".field-error").text("");
-
-        $charCount.text("0");
-
-        $message
-          .html(
-            `
-                    <i class="fa-solid fa-circle-check"
-                        aria-hidden="true"></i>
-                    Thank you! Our team will contact you soon.
-                `,
-          )
-          .removeClass("is-error")
-          .addClass("is-success")
-          .prop("hidden", false)
-          .stop(true, true)
-          .hide()
-          .fadeIn(300);
-
-        messageTimer = setTimeout(function () {
-          $message.fadeOut(300, function () {
-            $(this)
-              .empty()
-              .removeClass("is-success is-error")
-              .prop("hidden", true);
-          });
-        }, 5000);
-      }, 1000);
+      window.location.href = mailto;
     });
 
     $form.on("reset", function () {
-      clearTimeout(messageTimer);
-
       setTimeout(function () {
         $form.find(".auth-field").removeClass("is-valid is-invalid");
 

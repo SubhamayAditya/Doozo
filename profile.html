@@ -14,9 +14,10 @@
 
     <link rel="stylesheet" href="assets/css/style.css" />
 
-    <title>Profile | DOOZO</title>
-    <meta name="description" content="Manage your DOOZO account profile, personal details, addresses, and password." />
+    <title>My Account | DOOZO</title>
+    <meta name="description" content="Manage your DOOZO profile, saved addresses, orders, and account settings." />
     <link rel="canonical" href="./profile.html" />
+    <meta name="robots" content="noindex, follow" />
 </head>
 
 <body>
@@ -184,9 +185,10 @@
         <!-- profile area  -->
         <section class="profile-section position-relative">
             <div class="container">
-                <h1 class="section-heading text-center mb-3 mb-lg-4">
-                    Hello Abhishek
+                <h1 class="section-heading text-center mb-2">
+                    My Account
                 </h1>
+                <p class="account-intro">Manage your profile, saved addresses, and account preferences.</p>
                 <div class="row">
                     <div class="col-lg-6">
                         <div class="cartBox">
@@ -387,7 +389,7 @@
                     <div class="col-lg-6">
                         <div class="accordion sticky-125 mt-2" id="">
                             <div class="accordion-item faq-box mt-0 mb-3 shadow-none">
-                                <h3 class="accordion-header" id="addressarea">
+                                <h3 class="accordion-header" id="addressHeading">
                                     <button class="accordion-button collapsed fs-4 d-flex align-items-center gap-3"
                                         type="button" data-bs-toggle="collapse" data-bs-target="#addressbox"
                                         aria-expanded="false" aria-controls="addressbox">
@@ -395,7 +397,8 @@
                                         Addresses
                                     </button>
                                 </h3>
-                                <div id="addressbox" class="accordion-collapse collapse" aria-labelledby="addressarea">
+                                <div id="addressbox" class="accordion-collapse collapse"
+                                    aria-labelledby="addressHeading">
                                     <div class="accordion-body px-sm-3 px-2 py-2 py-sm-3 bg-body-tertiary">
                                         <div class="address-view">
                                             <div class="address-box closed bg-white border-secondary-subtle">
@@ -478,7 +481,7 @@
                     <div class="col-lg-6">
                         <div class="accordion sticky-125 mt-2" id="">
                             <div class="accordion-item faq-box mt-0 mb-3 shadow-none">
-                                <h3 class="accordion-header" id="addressarea">
+                                <h3 class="accordion-header" id="passwordHeading">
                                     <button class="accordion-button collapsed fs-4 d-flex align-items-center gap-3"
                                         type="button" data-bs-toggle="collapse" data-bs-target="#passwordbx"
                                         aria-expanded="false" aria-controls="passwordbx">
@@ -486,7 +489,8 @@
                                         Change Password
                                     </button>
                                 </h3>
-                                <div id="passwordbx" class="accordion-collapse collapse" aria-labelledby="addressarea">
+                                <div id="passwordbx" class="accordion-collapse collapse"
+                                    aria-labelledby="passwordHeading">
                                     <div class="accordion-body px-sm-3 px-2 py-2 py-sm-3 bg-body-tertiary">
 
                                         <form id="changePasswordForm" class="row" novalidate
@@ -615,7 +619,7 @@
                     <div class="row">
                         <div class="col-12 col-lg-6">
                             <h2 id="newsletter-heading" class="section-heading-1 section-heading text-white">
-                                STAY UPTO DATE ABOUT OUR LATEST OFFERS
+                                STAY UP TO DATE ABOUT OUR LATEST OFFERS
                             </h2>
                         </div>
                         <div class="col-12 col-lg-6">
