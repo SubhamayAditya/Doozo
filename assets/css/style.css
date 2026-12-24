@@ -3155,6 +3155,11 @@ textarea,
     background: #f6f6f4;
 }
 
+.policy-bread {
+    background: #f6f6f4;
+
+}
+
 .policy-intro {
     max-width: 780px;
     margin: 0 auto 34px;
